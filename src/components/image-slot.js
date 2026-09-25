@@ -1,0 +1,69 @@
+// Replaceable image slots (registry: src/data/image-slots.js, checklist: IMAGE-SLOTS.md).
+// If the slot's file exists in public/ (listed by the manifest, scripts/image-manifest.mjs) the photo is
+// rendered; otherwise the photo area shows only the path to put the file at. Never both, and a missing file
+// is never requested (no 404s, no broken-image icons). Adding a file needs no code change.
+// Crops: object-fit: cover with --fp-desktop / --fp-tablet / --fp-mobile (src/styles/image-slots.css).
+import { IMAGE_FILES } from '../data/image-manifest.js';
+import { SLOT } from '../data/image-slots.js';
+
+// Vite's base path in the browser build; '/' when rendered by Node (prerender).
+const BASE = ((typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) || '/').replace(/\/$/, '');
+
+const def = (id) => {
+  const s = SLOT[id];
+  if (!s) throw new Error(`Unknown image slot "${id}" (add it to src/data/image-slots.js)`);
+  return s;
+};
+
+// URL of the slot's file when it exists, otherwise null
+export const slotFile = (id) => {
+  const f = IMAGE_FILES[def(id).path.replace(/\.[a-z0-9]+$/i, '')];
+  return f ? BASE + f : null;
+};
+export const hasSlotFile = (id) => !!slotFile(id);
+
+const fp = (s) => `--fp-desktop:${s.fp[0]};--fp-tablet:${s.fp[1]};--fp-mobile:${s.fp[2]}`;
+const cx = (...c) => c.filter(Boolean).join(' ');
+
+// The missing state: just the path (and, subtly, the recommended size). Narrow areas show only the
+// filename, very small ones stay empty (their paths are listed beside the parent mockup by tinyNote()).
+function missing(id, cls, tag = 'span') {
+  const s = def(id);
+  const inner = `<span class="islot__path">${s.path}</span><span class="islot__file">${s.path.split('/').pop()}</span><span class="islot__meta">${s.master} · ${s.aspect}</span>`;
+  return `<${tag} class="${cx('islot islot--missing', `islot--${s.tone}`, s.place === 'corner' && 'islot--corner', s.tiny && 'islot--tiny', cls)}" data-image-slot="${id}" data-slot-missing title="${s.path}" aria-hidden="true" style="${fp(s)}">${inner}</${tag}>`;
+}
+
+// Photo areas that already have a sized frame (backgrounds, cards, figures): replaces the <img>.
+// attrs keeps the element's existing behaviour (loading, data-parallax-img, data-hero-img, …).
+export function slotImg(id, { cls = '', alt = '', attrs = '' } = {}) {
+  const src = slotFile(id);
+  if (!src) return missing(id, cx('islot--fill', cls));
+  return `<img ${cls ? `class="${cls}" ` : ''}src="${src}" alt="${alt}" data-image-slot="${id}" style="${fp(def(id))}" decoding="async" ${attrs}>`;
+}
+
+// Self-sized image boxes (device screens): the box keeps its size in both states.
+export function slotBox(id, cls = '', alt = '') {
+  const src = slotFile(id);
+  if (!src) return missing(id, cls);
+  return `<span class="${cx('islot', cls)}" data-image-slot="${id}" style="${fp(def(id))}"><img src="${src}" alt="${alt}" decoding="async"></span>`;
+}
+
+// Product tiles inside coded mockups (background-image spans).
+export function slotTile(id, cls = '') {
+  const src = slotFile(id);
+  if (!src) return missing(id, cx('pimg', cls));
+  return `<span class="pimg ${cls}" data-image-slot="${id}" style="background-image:url(${src});background-size:cover;background-position:${def(id).fp[0]}"></span>`;
+}
+
+// Paths of tiny slots that are still missing, shown as a small note just below the parent mockup
+// (absolutely positioned, so it never changes spacing). Empty once every file exists.
+export function tinyNote(ids) {
+  const miss = [...new Set(ids)].filter((id) => !slotFile(id));
+  return miss.length ? `<span class="islot-note" aria-hidden="true">${miss.map((id) => `<span>${def(id).path}</span>`).join('')}</span>` : '';
+}
+
+// Photo card: a rounded, clipped frame whose shape comes from its class (aspect ratio / position in the
+// section layout). Shows the photo, or the path while the file is missing; the card itself always shows.
+export function photoCard(id, cls = '', alt = '') {
+  return `<figure class="pcard ${cls}">${slotImg(id, { alt, attrs: 'loading="lazy"' })}</figure>`;
+}

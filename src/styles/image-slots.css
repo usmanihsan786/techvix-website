@@ -1,0 +1,58 @@
+/* =====================================================================
+   Replaceable image slots (registry: src/data/image-slots.js, helpers: src/components/image-slot.js).
+   Present: the photo fills its existing frame with object-fit: cover, cropped by
+   --fp-desktop / --fp-tablet (≤1023px) / --fp-mobile (≤767px).
+   Missing: the same frame shows only the path to put the file at (and, subtly, the recommended size).
+   ===================================================================== */
+img[data-image-slot] { object-fit: cover; object-position: var(--fp-desktop, 50% 50%); }
+.islot { position: relative; display: block; overflow: hidden; }
+.islot > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--fp-desktop, 50% 50%); }
+@media (max-width: 1023px) {
+  img[data-image-slot], .islot > img { object-position: var(--fp-tablet, var(--fp-desktop, 50% 50%)); }
+}
+@media (max-width: 767px) {
+  img[data-image-slot], .islot > img { object-position: var(--fp-mobile, var(--fp-tablet, var(--fp-desktop, 50% 50%))); }
+}
+
+/* ---------- missing state: "put this image here" ---------- */
+.islot--missing {
+  container-type: inline-size;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px; text-align: center;
+  background: #f2f2ef; border: 1px dashed #c8cbd2; color: #0b1020;
+  font-family: var(--mono, ui-monospace, monospace); font-style: normal; font-weight: 500; letter-spacing: 0; text-transform: none; line-height: 1.4;
+}
+.islot--dark { background: #161d31; border-color: rgba(255,255,255,.2); color: rgba(255,255,255,.78); }
+.islot--fill { width: 100%; height: 100%; border-radius: inherit; }
+.islot--corner { align-items: flex-end; justify-content: flex-end; text-align: right; padding: 16px 20px; }
+.islot__path { font-size: 11.5px; word-break: break-all; max-width: 46ch; }
+.islot__file { display: none; font-size: 10px; word-break: break-all; }
+.islot__meta { font-size: 10px; opacity: .55; }
+@container (max-width: 220px) {
+  .islot__path { font-size: 9.5px; }
+  .islot__meta { display: none; }
+}
+@container (max-width: 130px) {
+  .islot__path { display: none; }
+  .islot__file { display: block; font-size: 8.5px; }
+}
+@container (max-width: 44px) {
+  .islot__file { display: none; }
+}
+/* tiny missing thumbnails: an empty neutral square */
+.islot--missing.islot--tiny { border-style: dashed; }
+
+/* paths of tiny missing thumbnails, listed just below their mockup (absolute: no layout change) */
+.co, .ct2, .oc { position: relative; }
+.islot-note { position: absolute; left: 0; top: calc(100% + 6px); z-index: 5; display: grid; gap: 2px; padding: 5px 8px; border-radius: 5px; background: rgba(11,16,32,.86); color: rgba(255,255,255,.85); font: 500 10px/1.35 var(--mono, ui-monospace, monospace); letter-spacing: 0; text-transform: none; text-align: left; white-space: nowrap; pointer-events: none; }
+
+/* ---------- Websites & Ecommerce hero: public/images/services/websites-ecommerce/ ---------- */
+/* browser viewport: same size as the storefront it replaced (62.16em × 53.48em at the mockup's scale) */
+.islot--site-desktop { width: 100%; aspect-ratio: 62.16 / 53.48; }
+/* phone screen: fills the display under the coded status bar */
+.ph__screen > .islot--site-mobile { position: absolute; inset: 3.8em 0 0; }
+/* checkout card image: takes the coded card's place (same width, corners and shadow). The file includes a
+   little background around the card; --card-* is the card's box inside the file (px of the 1952×2206 master). */
+.islot--checkout { width: 27em; border-radius: 1.4em; background: #fff; --card-l: 30; --card-t: 70; --card-w: 1877; --card-h: 2104; --img-w: 1952; --img-h: 2206; aspect-ratio: var(--card-w) / var(--card-h); }
+.islot--checkout > img { inset: auto; left: calc(var(--card-l) / var(--card-w) * -100%); top: calc(var(--card-t) / var(--card-h) * -100%); width: calc(var(--img-w) / var(--card-w) * 100%); height: calc(var(--img-h) / var(--card-h) * 100%); }
+.islot--checkout.islot--missing { aspect-ratio: auto; height: auto; min-height: 22em; }

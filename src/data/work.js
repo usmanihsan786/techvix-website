@@ -1,0 +1,100 @@
+// Techvix portfolio. Only Techvix-owned concept / product case studies are presented.
+// Outcomes are written as design goals ("built to"), not measured client results.
+
+export const WORK = [
+  {
+    slug: 'truxpilot',
+    name: 'TruxPilot',
+    label: 'Concept / Product Case Study',
+    industry: 'Trucking & Logistics',
+    title: 'One connected system for dispatch, drivers and the road.',
+    summary:
+      'Trucking operations that ran across phone calls, text messages, spreadsheets and paper logs, rebuilt as one platform: an admin system for dispatch and a mobile app for drivers, kept in sync through APIs.',
+    challenge: {
+      title: 'Fragmented trucking operations',
+      body: 'Dispatchers assign loads by phone, drivers report status by text, mileage is logged by hand and earnings are calculated in spreadsheets. Every handoff is a chance for a missed pickup, a wrong address or a payroll dispute, and nobody has a live picture of where each job stands.',
+      points: [
+        'Jobs assigned by phone and text with no central record',
+        'Pickup and destination details re-typed and mis-typed',
+        'Status updates depend on dispatchers calling drivers',
+        'Mileage and driver earnings reconciled manually',
+        'No shared history when something goes wrong',
+      ],
+    },
+    flow: ['Dispatch', 'Driver', 'Route', 'Status', 'Mileage', 'Sync'],
+    storyTitle: 'One job, from dispatch to sync.',
+    flowDetail: [
+      ['Dispatch', 'The dispatcher creates job TX-2048 with pickup, destination and load details, and assigns the nearest available driver.', 'dispatch'],
+      ['Driver', 'Driver D-104 gets a push notification and accepts the job in the mobile app.', 'driver'],
+      ['Route', 'Pickup and destination are attached to the job; the route opens in navigation.', 'route'],
+      ['Status', 'The driver updates status from the road: at pickup, loaded, in transit, delivered.', 'status'],
+      ['Mileage', 'Trip mileage is recorded against the job and feeds the driver’s earnings.', 'mileage'],
+      ['Sync', 'Every update syncs through REST APIs, so the admin board shows the same job, live.', 'sync'],
+    ],
+    modules: [
+      ['Dispatch board', 'Create, assign and track jobs across drivers, with live status and filters.'],
+      ['Driver management', 'Driver profiles, availability, documents and job history.'],
+      ['Jobs & routes', 'Pickup, destination, stops and routing attached to every job.'],
+      ['Job status tracking', 'A clear status timeline for every load, updated from the road.'],
+      ['Mileage & earnings', 'Mileage captured per trip and driver earnings calculated from it.'],
+      ['Notifications', 'Push notifications for new jobs, changes and reminders.'],
+      ['Driver mobile app', 'Flutter app for jobs, navigation, status, mileage and earnings.'],
+      ['API sync layer', '.NET REST APIs keeping the admin system and app consistent.'],
+    ],
+    tech: ['angular', 'dotnet', 'flutter', 'rest', 'sql'],
+    outcomes: [
+      'One source of truth for every job, from assignment to delivery',
+      'Dispatchers see status without calling drivers',
+      'Mileage and earnings calculated from recorded trips, not memory',
+      'A complete history of each job for disputes and reporting',
+    ],
+  },
+  {
+    slug: 'ai-operations-platform',
+    name: 'AI Operations Platform',
+    label: 'Concept / Product Case Study',
+    industry: 'Operations & Customer Service',
+    title: 'AI that reads, routes and drafts, while people stay in control.',
+    summary:
+      'An AI operations layer that classifies incoming messages, retrieves answers from company documents, drafts grounded replies with a confidence score, and routes them for human approval, with every step written to an audit log.',
+    challenge: {
+      title: 'Teams drowning in repetitive reading and replying',
+      body: 'Operations and support teams spend their day reading emails, answering the same questions, searching shared drives for the right document, forwarding requests to the right person and drafting near-identical replies. It is slow, inconsistent and impossible to scale without hiring.',
+      points: [
+        'Hours spent reading and sorting shared inboxes',
+        'The same questions answered by hand, differently each time',
+        'Answers buried in documents people cannot find',
+        'Requests routed by guesswork and forwarded twice',
+        'No record of why a reply said what it said',
+      ],
+    },
+    flow: ['Email', 'Classify', 'Retrieve', 'Verify', 'Approve', 'Send', 'Audit'],
+    storyTitle: 'One message, from inbox to audit.',
+    flowDetail: [
+      ['Email', 'A customer email arrives in the shared inbox, connected through Microsoft 365.', 'email'],
+      ['Classify', 'The agent identifies intent, priority, customer and the team that owns it.', 'classify'],
+      ['Retrieve', 'Relevant passages are pulled from approved company documents (RAG), ranked by relevance.', 'retrieve'],
+      ['Verify', 'Sources, document versions and citations are checked, and the draft gets a confidence score. Anything low-confidence goes to a person.', 'verify'],
+      ['Approve', 'A team member sees the draft, its sources and its confidence side by side, then approves, edits or rejects it.', 'approve'],
+      ['Send', 'The approved reply is sent from the original channel, in the original thread, with its attachment.', 'send'],
+      ['Audit', 'Every input, source, draft, approver and outcome is written to an audit log.', 'audit'],
+    ],
+    modules: [
+      ['Email UI', 'A classified inbox with intent, priority and ownership on every message.'],
+      ['Chat UI', 'The same grounded answers available to customers or staff in chat.'],
+      ['Document sources', 'Approved knowledge sources indexed and searchable, with version control.'],
+      ['Approval UI', 'Draft, sources and confidence side by side, with approve, edit and reject.'],
+      ['Workflow graph', 'Configurable steps, thresholds and routing rules per request type.'],
+      ['Audit log', 'Immutable history of inputs, retrieved sources, drafts, approvers and outcomes.'],
+    ],
+    tech: ['dotnet', 'aiagents', 'rag', 'rest', 'sql', 'email'],
+    outcomes: [
+      'Repetitive messages drafted for review instead of written from scratch',
+      'Answers grounded in approved sources, with citations',
+      'People approve what matters; nothing sensitive is sent unreviewed',
+      'A full audit trail for every automated decision',
+    ],
+  },
+];
+
+export const workBySlug = (slug) => WORK.find((w) => w.slug === slug);

@@ -1,0 +1,582 @@
+{
+ "home-service-websites-ecommerce": {
+  "desktop": "299×290px",
+  "tablet": "324×220px",
+  "mobile": "338×220px"
+ },
+ "home-service-web-app-development": {
+  "desktop": "299×290px",
+  "tablet": "324×220px",
+  "mobile": "338×220px"
+ },
+ "home-service-mobile-app-development": {
+  "desktop": "299×290px",
+  "tablet": "324×220px",
+  "mobile": "338×220px"
+ },
+ "home-service-custom-software": {
+  "desktop": "299×290px",
+  "tablet": "324×220px",
+  "mobile": "338×220px"
+ },
+ "home-service-ai-automation": {
+  "desktop": "299×290px",
+  "tablet": "324×220px",
+  "mobile": "338×220px"
+ },
+ "home-service-api-integration": {
+  "desktop": "299×290px",
+  "tablet": "324×220px",
+  "mobile": "338×220px"
+ },
+ "home-service-ui-ux": {
+  "desktop": "299×290px",
+  "tablet": "324×220px",
+  "mobile": "338×220px"
+ },
+ "home-service-testing-qa": {
+  "desktop": "299×290px",
+  "tablet": "324×220px",
+  "mobile": "338×220px"
+ },
+ "home-service-devops-cloud": {
+  "desktop": "299×290px",
+  "tablet": "324×220px",
+  "mobile": "338×220px"
+ },
+ "home-service-support-maintenance": {
+  "desktop": "299×290px",
+  "tablet": "324×220px",
+  "mobile": "338×220px"
+ },
+ "home-work-truxpilot": {
+  "desktop": "668×687px",
+  "tablet": "707×583px",
+  "mobile": "358×295px"
+ },
+ "home-work-ai-operations-platform": {
+  "desktop": "668×745px",
+  "tablet": "707×583px",
+  "mobile": "358×295px"
+ },
+ "insight-when-spreadsheets-become-custom-software": {
+  "desktop": "1248×535px",
+  "tablet": "707×548px",
+  "mobile": "358×277px"
+ },
+ "insight-automate-or-hire": {
+  "desktop": "1248×535px",
+  "tablet": "768×480px",
+  "mobile": "358×269px"
+ },
+ "insight-how-ai-agents-work-in-real-businesses": {
+  "desktop": "1248×535px",
+  "tablet": "768×480px",
+  "mobile": "358×269px"
+ },
+ "home-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×595px",
+  "mobile": "390×658px"
+ },
+ "work-truxpilot-pod-photo": {
+  "desktop": "142×81px",
+  "tablet": "142×81px",
+  "mobile": "108×62px"
+ },
+ "ecom-website-desktop": {
+  "desktop": "498×428px",
+  "tablet": "563×485px",
+  "mobile": "284×245px"
+ },
+ "ecom-website-mobile": {
+  "desktop": "176×346px",
+  "tablet": "199×391px",
+  "mobile": "101×198px"
+ },
+ "ecom-website-checkout": {
+  "desktop": "216×242px",
+  "tablet": "245×274px",
+  "mobile": "124×139px"
+ },
+ "ecom-company-hero": {
+  "desktop": "273×218px",
+  "tablet": "285×228px",
+  "mobile": "144×115px"
+ },
+ "ecom-company-fleet": {
+  "desktop": "181×40px",
+  "tablet": "189×41px",
+  "mobile": "96×27px"
+ },
+ "ecom-company-warehousing": {
+  "desktop": "181×40px",
+  "tablet": "189×41px",
+  "mobile": "96×27px"
+ },
+ "ecom-company-operations": {
+  "desktop": "181×40px",
+  "tablet": "189×41px",
+  "mobile": "96×27px"
+ },
+ "ecom-store-banner": {
+  "desktop": "1110×218px",
+  "tablet": "577×114px",
+  "mobile": "277×55px"
+ },
+ "ecom-product-rack-server": {
+  "desktop": "268×281px",
+  "tablet": "139×146px",
+  "mobile": "86×86px"
+ },
+ "ecom-product-patch-kit": {
+  "desktop": "567×567px",
+  "tablet": "295×295px",
+  "mobile": "141×141px"
+ },
+ "ecom-product-shelving": {
+  "desktop": "268×281px",
+  "tablet": "139×146px",
+  "mobile": "67×70px"
+ },
+ "ecom-product-fiber-set": {
+  "desktop": "268×281px",
+  "tablet": "139×146px",
+  "mobile": "67×70px"
+ },
+ "ecom-product-experience": {
+  "desktop": "647×517px",
+  "tablet": "707×565px",
+  "mobile": "358×286px"
+ },
+ "svc-web-app-development-card": {
+  "desktop": "384×240px",
+  "tablet": "687×429px",
+  "mobile": "338×211px"
+ },
+ "svc-mobile-app-development-card": {
+  "desktop": "384×240px",
+  "tablet": "687×429px",
+  "mobile": "338×211px"
+ },
+ "svc-custom-software-card": {
+  "desktop": "384×240px",
+  "tablet": "687×429px",
+  "mobile": "338×211px"
+ },
+ "svc-websites-ecommerce-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×595px",
+  "mobile": "390×658px"
+ },
+ "webapp-hero": {
+  "desktop": "625×521px",
+  "tablet": "707×589px",
+  "mobile": "358×298px"
+ },
+ "webapp-application-types": {
+  "desktop": "753×564px",
+  "tablet": "707×530px",
+  "mobile": "358×269px"
+ },
+ "webapp-operations-team": {
+  "desktop": "796×448px",
+  "tablet": "444×250px",
+  "mobile": "358×201px"
+ },
+ "webapp-customer-portal": {
+  "desktop": "430×448px",
+  "tablet": "240×250px",
+  "mobile": "358×448px"
+ },
+ "webapp-team-workflow": {
+  "desktop": "440×550px",
+  "tablet": "440×550px",
+  "mobile": "358×448px"
+ },
+ "svc-ai-automation-card": {
+  "desktop": "384×240px",
+  "tablet": "687×429px",
+  "mobile": "338×211px"
+ },
+ "svc-web-app-development-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×595px",
+  "mobile": "390×658px"
+ },
+ "mobile-hero": {
+  "desktop": "375×484px",
+  "tablet": "424×548px",
+  "mobile": "215×277px"
+ },
+ "mobile-hands-detail": {
+  "desktop": "300×225px",
+  "tablet": "339×254px",
+  "mobile": "172×129px"
+ },
+ "mobile-business-user": {
+  "desktop": "676×507px",
+  "tablet": "707×530px",
+  "mobile": "358×269px"
+ },
+ "mobile-consumer-app": {
+  "desktop": "297×396px",
+  "tablet": "343×458px",
+  "mobile": "172×229px"
+ },
+ "mobile-booking-app": {
+  "desktop": "297×396px",
+  "tablet": "343×458px",
+  "mobile": "172×229px"
+ },
+ "mobile-retail-app": {
+  "desktop": "297×396px",
+  "tablet": "343×458px",
+  "mobile": "172×229px"
+ },
+ "mobile-business-app": {
+  "desktop": "297×396px",
+  "tablet": "343×458px",
+  "mobile": "172×229px"
+ },
+ "mobile-team": {
+  "desktop": "647×517px",
+  "tablet": "707×565px",
+  "mobile": "358×286px"
+ },
+ "svc-api-integration-card": {
+  "desktop": "384×240px",
+  "tablet": "687×429px",
+  "mobile": "338×211px"
+ },
+ "svc-mobile-app-development-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×595px",
+  "mobile": "390×658px"
+ },
+ "custom-hero": {
+  "desktop": "525×417px",
+  "tablet": "594×471px",
+  "mobile": "301×239px"
+ },
+ "custom-operations": {
+  "desktop": "542×339px",
+  "tablet": "307×192px",
+  "mobile": "155×97px"
+ },
+ "custom-workflow-team": {
+  "desktop": "647×517px",
+  "tablet": "707×565px",
+  "mobile": "358×286px"
+ },
+ "svc-ui-ux-card": {
+  "desktop": "384×240px",
+  "tablet": "687×429px",
+  "mobile": "338×211px"
+ },
+ "svc-custom-software-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×595px",
+  "mobile": "390×658px"
+ },
+ "ai-hero": {
+  "desktop": "525×426px",
+  "tablet": "594×482px",
+  "mobile": "301×244px"
+ },
+ "ai-support-team": {
+  "desktop": "676×507px",
+  "tablet": "707×530px",
+  "mobile": "358×269px"
+ },
+ "ai-human-in-the-loop": {
+  "desktop": "1248×780px",
+  "tablet": "707×442px",
+  "mobile": "358×224px"
+ },
+ "ai-document-review": {
+  "desktop": "647×517px",
+  "tablet": "707×565px",
+  "mobile": "358×286px"
+ },
+ "svc-testing-qa-card": {
+  "desktop": "384×240px",
+  "tablet": "687×429px",
+  "mobile": "338×211px"
+ },
+ "svc-ai-automation-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×595px",
+  "mobile": "390×658px"
+ },
+ "api-operations-integration": {
+  "desktop": "676×507px",
+  "tablet": "707×530px",
+  "mobile": "358×269px"
+ },
+ "api-systems-team": {
+  "desktop": "647×517px",
+  "tablet": "707×565px",
+  "mobile": "358×286px"
+ },
+ "svc-devops-cloud-card": {
+  "desktop": "384×240px",
+  "tablet": "687×429px",
+  "mobile": "338×211px"
+ },
+ "svc-api-integration-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×595px",
+  "mobile": "390×658px"
+ },
+ "uiux-hero": {
+  "desktop": "525×426px",
+  "tablet": "594×482px",
+  "mobile": "301×244px"
+ },
+ "uiux-user-testing": {
+  "desktop": "676×507px",
+  "tablet": "707×530px",
+  "mobile": "358×269px"
+ },
+ "uiux-workflow-design": {
+  "desktop": "1560×1170px",
+  "tablet": "883×662px",
+  "mobile": "448×336px"
+ },
+ "uiux-wireframes": {
+  "desktop": "1223×917px",
+  "tablet": "692×519px",
+  "mobile": "351×263px"
+ },
+ "uiux-prototype-review": {
+  "desktop": "1223×917px",
+  "tablet": "692×519px",
+  "mobile": "351×263px"
+ },
+ "uiux-design-review": {
+  "desktop": "1223×917px",
+  "tablet": "692×519px",
+  "mobile": "351×263px"
+ },
+ "uiux-responsive-states": {
+  "desktop": "1223×917px",
+  "tablet": "692×519px",
+  "mobile": "351×263px"
+ },
+ "uiux-design-system": {
+  "desktop": "647×517px",
+  "tablet": "707×565px",
+  "mobile": "358×286px"
+ },
+ "svc-support-maintenance-card": {
+  "desktop": "384×240px",
+  "tablet": "687×429px",
+  "mobile": "338×211px"
+ },
+ "svc-ui-ux-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×595px",
+  "mobile": "390×658px"
+ },
+ "qa-engineer": {
+  "desktop": "525×426px",
+  "tablet": "594×482px",
+  "mobile": "301×244px"
+ },
+ "qa-release-review": {
+  "desktop": "676×507px",
+  "tablet": "707×530px",
+  "mobile": "358×269px"
+ },
+ "qa-device-testing": {
+  "desktop": "647×517px",
+  "tablet": "707×565px",
+  "mobile": "358×286px"
+ },
+ "svc-websites-ecommerce-card": {
+  "desktop": "384×240px",
+  "tablet": "687×429px",
+  "mobile": "338×211px"
+ },
+ "svc-testing-qa-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×595px",
+  "mobile": "390×658px"
+ },
+ "devops-engineer-monitoring": {
+  "desktop": "525×426px",
+  "tablet": "594×482px",
+  "mobile": "301×244px"
+ },
+ "devops-deployment-team": {
+  "desktop": "676×507px",
+  "tablet": "707×530px",
+  "mobile": "358×269px"
+ },
+ "svc-devops-cloud-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×595px",
+  "mobile": "390×658px"
+ },
+ "support-engineer": {
+  "desktop": "525×426px",
+  "tablet": "594×482px",
+  "mobile": "301×244px"
+ },
+ "support-team-review": {
+  "desktop": "676×507px",
+  "tablet": "707×530px",
+  "mobile": "358×269px"
+ },
+ "support-platform-care": {
+  "desktop": "647×517px",
+  "tablet": "707×565px",
+  "mobile": "358×286px"
+ },
+ "svc-support-maintenance-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×595px",
+  "mobile": "390×658px"
+ },
+ "work-hero": {
+  "desktop": "1440×792px",
+  "tablet": "768×860px",
+  "mobile": "390×743px"
+ },
+ "work-truxpilot-overview": {
+  "desktop": "1248×640px",
+  "tablet": "707×601px",
+  "mobile": "358×304px"
+ },
+ "work-ai-operations-platform-overview": {
+  "desktop": "1248×640px",
+  "tablet": "707×601px",
+  "mobile": "358×304px"
+ },
+ "work-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×595px",
+  "mobile": "390×658px"
+ },
+ "work-truxpilot-hero": {
+  "desktop": "1440×828px",
+  "tablet": "768×942px",
+  "mobile": "390×841px"
+ },
+ "work-truxpilot-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×535px",
+  "mobile": "390×658px"
+ },
+ "work-ai-operations-platform-hero": {
+  "desktop": "1440×829px",
+  "tablet": "768×942px",
+  "mobile": "390×954px"
+ },
+ "work-ai-operations-platform-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×535px",
+  "mobile": "390×658px"
+ },
+ "about-problem": {
+  "desktop": "1248×702px",
+  "tablet": "707×397px",
+  "mobile": "358×201px"
+ },
+ "about-think": {
+  "desktop": "1248×702px",
+  "tablet": "707×397px",
+  "mobile": "358×201px"
+ },
+ "about-build": {
+  "desktop": "1248×702px",
+  "tablet": "707×397px",
+  "mobile": "358×201px"
+ },
+ "about-solve": {
+  "desktop": "1248×702px",
+  "tablet": "707×397px",
+  "mobile": "358×201px"
+ },
+ "about-team": {
+  "desktop": "581×639px",
+  "tablet": "707×777px",
+  "mobile": "358×394px"
+ },
+ "about-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×595px",
+  "mobile": "390×658px"
+ },
+ "insight-shopify-vs-custom-ecommerce": {
+  "desktop": "1248×535px",
+  "tablet": "768×480px",
+  "mobile": "358×269px"
+ },
+ "insight-why-disconnected-tools-get-expensive": {
+  "desktop": "1248×535px",
+  "tablet": "768×480px",
+  "mobile": "358×269px"
+ },
+ "insight-how-to-identify-processes-worth-automating": {
+  "desktop": "1248×535px",
+  "tablet": "768×480px",
+  "mobile": "358×269px"
+ },
+ "insights-cta": {
+  "desktop": "1440×903px",
+  "tablet": "768×568px",
+  "mobile": "390×678px"
+ },
+ "contact-hero": {
+  "desktop": "1440×1187px",
+  "tablet": "768×1513px",
+  "mobile": "390×1888px"
+ },
+ "not-found-hero": {
+  "desktop": "1440×792px",
+  "tablet": "768×860px",
+  "mobile": "390×743px"
+ },
+ "home-process-understand": {
+  "desktop": "625×469px (one step visible at a time)",
+  "tablet": "not shown",
+  "mobile": "not shown"
+ },
+ "home-process-map": {
+  "desktop": "625×469px (one step visible at a time)",
+  "tablet": "not shown",
+  "mobile": "not shown"
+ },
+ "home-process-design": {
+  "desktop": "625×469px (one step visible at a time)",
+  "tablet": "not shown",
+  "mobile": "not shown"
+ },
+ "home-process-build-test": {
+  "desktop": "625×469px (one step visible at a time)",
+  "tablet": "not shown",
+  "mobile": "not shown"
+ },
+ "home-process-launch-improve": {
+  "desktop": "625×469px (one step visible at a time)",
+  "tablet": "not shown",
+  "mobile": "not shown"
+ },
+ "nav-store-banner": {
+  "desktop": "373×110px (inside the open mega menu)",
+  "tablet": "not shown",
+  "mobile": "not shown"
+ },
+ "ecom-website-checkout-1": {
+  "desktop": "32×32px (only while website-checkout.webp is absent)",
+  "tablet": "36×36px",
+  "mobile": "18×18px"
+ },
+ "ecom-website-checkout-2": {
+  "desktop": "32×32px (only while website-checkout.webp is absent)",
+  "tablet": "36×36px",
+  "mobile": "18×18px"
+ }
+}

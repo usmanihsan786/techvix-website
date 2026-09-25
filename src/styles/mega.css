@@ -1,0 +1,95 @@
+/* ================= Services mega menu (desktop) ================= */
+.nav__inner { position: relative; }
+.nav__drop { position: static; }
+.nav__chev { width: 12px; height: 12px; transition: transform .3s var(--ease); }
+.nav__drop.is-open .nav__chev { transform: rotate(180deg); }
+.nav__drop.is-open > .nav__link { background: rgba(47,107,255,.12); color: var(--blue); }
+.nav[data-over='dark']:not(.is-scrolled) .nav__drop.is-open > .nav__link { background: rgba(255,255,255,.12); color: #fff; }
+
+.mega { position: absolute; top: calc(100% + 12px); left: 50%; width: min(1260px, calc(100vw - 2 * var(--gutter))); transform: translate(-50%, 8px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .28s var(--ease), transform .38s var(--ease), visibility 0s linear .38s; z-index: 10; }
+/* invisible bridge over the gap, so the pointer can travel from "Services" into the panel */
+.mega::before { content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+.nav__drop.is-open .mega { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); transition: opacity .28s var(--ease), transform .38s var(--ease), visibility 0s; }
+
+.mega__panel { display: grid; grid-template-columns: 190px minmax(0, 1fr) 430px; gap: 30px; padding: 28px; border-radius: 28px; background: linear-gradient(160deg, #111a2e 0%, var(--navy) 60%); color: #fff; box-shadow: 0 40px 90px -30px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.08); overflow: hidden; position: relative; }
+.mega__panel::before { content: ''; position: absolute; right: -80px; top: -120px; width: 520px; height: 420px; background: radial-gradient(closest-side, rgba(47,107,255,.28), transparent 70%); pointer-events: none; }
+
+.mega__intro { display: grid; align-content: space-between; gap: 18px; padding-right: 8px; border-right: 1px solid var(--line-d); }
+.mega__k { color: var(--cyan); }
+.mega__line { font-size: 20px; line-height: 1.2; letter-spacing: -0.03em; font-weight: 600; color: #fff; }
+.mega__all { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: #fff; padding: 10px 14px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line-d2); justify-self: start; transition: background .25s, box-shadow .25s; }
+.mega__all:hover, .mega__all:focus-visible { background: var(--blue); box-shadow: none; }
+.mega__all .ic { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+.mega__all:hover .ic { transform: translateX(3px); }
+
+.mega__groups { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 12px; align-content: start; }
+.mega__g:first-child { grid-row: span 2; }
+.mega__gt { color: rgba(255,255,255,.45); margin-bottom: 8px; padding-left: 14px; }
+.mega__g ul { list-style: none; display: grid; gap: 1px; }
+.mega__item { position: relative; display: flex; align-items: baseline; gap: 12px; padding: 10px 14px; border-radius: 12px; color: rgba(255,255,255,.72); transition: color .2s, background .2s; }
+.mega__item::before { content: ''; position: absolute; left: 0; top: 50%; width: 2px; height: 0; border-radius: 2px; background: var(--blue); transform: translateY(-50%); transition: height .3s var(--ease); }
+.mega__item.on, .mega__item:focus-visible { color: #fff; background: rgba(255,255,255,.06); }
+.mega__item.on::before, .mega__item:focus-visible::before { height: 60%; }
+.mega__item.is-current .mega__name::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: var(--cyan); vertical-align: middle; }
+.mega__num { font-family: var(--mono); font-size: 11px; color: var(--cyan); width: 20px; flex: none; }
+.mega__name { font-weight: 600; font-size: 14.5px; letter-spacing: -0.01em; }
+@media (min-width: 1360px) { .mega__name { white-space: nowrap; } }
+
+.mega__feature { display: grid; grid-template-rows: 1fr auto; gap: 14px; min-height: 330px; }
+.mega__stage { position: relative; border-radius: 20px; background: radial-gradient(ellipse at 60% 30%, rgba(47,107,255,.35), transparent 65%), linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); box-shadow: inset 0 0 0 1px var(--line-d); overflow: hidden; --ui: 5.8px; }
+.mega__scene { position: absolute; inset: 0; display: grid; place-items: center; padding: 18px; opacity: 0; transform: translateY(10px) scale(.98); transition: opacity .35s var(--ease), transform .45s var(--ease); pointer-events: none; }
+.mega__scene.on { opacity: 1; transform: none; }
+.mega__bw { width: 100%; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
+.mega__phone { --ui: 4.9px; }
+.mega__phones { display: flex; align-items: center; gap: 14px; }
+.mega__arrow { color: var(--cyan); font-size: 22px; }
+.mega__card { width: 92%; --ui: 6.4px; }
+.mega__card--pl { width: 100%; --ui: 5.6px; background: var(--navy-2); border-radius: 1.4em; box-shadow: inset 0 0 0 1px var(--line-d); }
+.mega__hub { width: 260px; }
+.mega__hub .hub__logo { width: 34px; }
+.mega__hub .hub__node small { font-size: 9.5px; padding: 1px 6px; }
+.mega__hub .hub__core b { font-size: 10px; } .mega__hub .hub__core small { display: none; }
+.mega__hub .hub__coreic img { width: 22px; }
+.mega__dm { width: 100%; --ui: 5px; }
+.mega__caps { position: relative; min-height: 40px; }
+.mega__cap { position: absolute; inset: 0; font-size: 13.5px; line-height: 1.45; color: var(--text-d); opacity: 0; transition: opacity .3s var(--ease); }
+.mega__cap.on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mega, .mega__scene, .mega__cap { transition: none; }
+}
+
+/* ================= Services accordion (mobile drawer) ================= */
+.macc__btn { display: flex; align-items: center; justify-content: space-between; width: 100%; font-size: clamp(38px, 10vw, 56px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.12; color: #fff; text-align: left; }
+.macc__ic { position: relative; width: 22px; height: 22px; flex: none; margin-right: 6px; }
+.macc__ic::before, .macc__ic::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--cyan); border-radius: 2px; transition: transform .35s var(--ease); }
+.macc__ic::after { transform: rotate(90deg); }
+.macc.is-open .macc__ic::after { transform: rotate(0deg); }
+.macc__panel { overflow: hidden; }
+.macc__panel:not([hidden]) { display: grid; gap: 18px; padding: 14px 0 22px; }
+.macc__g { display: grid; gap: 8px; padding-left: 16px; border-left: 1px solid var(--line-d2); }
+.macc__g .mono { color: var(--cyan); font-size: 11px; margin-bottom: 2px; }
+.macc__g a { font-size: 18px !important; font-weight: 500 !important; letter-spacing: -0.01em !important; line-height: 1.35 !important; color: var(--text-d); }
+.macc__g a:active, .macc__g a:focus-visible { color: #fff; }
+.macc__all { display: inline-flex; align-items: center; gap: 8px; font-size: 15px !important; font-weight: 600 !important; letter-spacing: 0 !important; color: #fff; padding-left: 16px; }
+.macc__all .ic { width: 16px; height: 16px; }
+
+/* AI preview: the workflow itself, with the human approval step called out */
+.mega__flow { display: flex; flex-wrap: wrap; gap: 14px 6px; align-items: center; justify-content: center; max-width: 380px; }
+.mega__flow b { width: 14px; height: 2px; background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: 2px; }
+.mega__fn { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px 8px 8px; border-radius: 99px; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px var(--line-d2); font-size: 12.5px; font-weight: 600; color: #fff; white-space: nowrap; }
+.mega__fn i { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); font-style: normal; font-size: 10.5px; }
+.mega__fn--human { background: rgba(56,216,255,.14); box-shadow: inset 0 0 0 1px rgba(56,216,255,.6); }
+.mega__fn em { position: absolute; top: -9px; right: -4px; font-style: normal; font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 99px; background: var(--cyan); color: var(--navy); }
+
+/* DevOps preview: the release path as a readable vertical pipeline */
+.mega__pipe { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 360px; display: grid; gap: 6px; position: relative; }
+.mega__pipe::before { content: ''; position: absolute; left: 13px; top: 16px; bottom: 16px; width: 2px; background: linear-gradient(var(--blue), var(--cyan)); border-radius: 2px; }
+.mega__pipe li { position: relative; display: grid; grid-template-columns: 28px 86px 1fr auto; align-items: center; gap: 8px; padding: 7px 10px 7px 0; border-radius: 10px; font-size: 12px; color: rgba(255,255,255,.62); }
+.mega__pipe i { width: 16px; height: 16px; margin-left: 6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px var(--navy-2); position: relative; z-index: 1; }
+.mega__pipe i::after { content: ''; position: absolute; left: 5px; top: 3.5px; width: 4px; height: 7px; border: solid #fff; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
+.mega__pipe b { color: #fff; font-weight: 600; font-size: 13px; }
+.mega__pipe em { font-style: normal; font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.07); color: rgba(255,255,255,.75); }
+.mega__pipe li.live { background: rgba(56,216,255,.1); box-shadow: inset 0 0 0 1px rgba(56,216,255,.45); }
+.mega__pipe li.live i { background: var(--cyan); }
+.mega__pipe li.live em { background: var(--cyan); color: var(--navy); }

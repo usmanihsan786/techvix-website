@@ -1,0 +1,116 @@
+/* =====================================================================
+   Homepage hero carousel: frame, shared step states, image slots and controls.
+   Campaign slide compositions live in hero-campaigns.css.
+   An autoplay carousel: all seven slides share one grid cell; only the active slide
+   (and the leaving one, during a transition) is visible. Nothing pins or scrolls sideways.
+   ===================================================================== */
+.rp { position: relative; background: var(--navy); color: #fff; overflow: clip; }
+
+/* ---------- shared type ---------- */
+.rpl { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.rpl > span { display: block; }
+.rpp .o { font-style: normal; color: transparent; -webkit-text-stroke: max(1.4px, .022em) var(--stroke); }
+.rpp .m { color: var(--mute); }
+.rpp .b { color: var(--blue); }
+.rpp .c { color: var(--cyan); }
+.rpk { display: flex; align-items: center; gap: 14px; margin: 0 0 clamp(14px, 2.2vh, 24px); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--sub); }
+.rpk span { flex: none; white-space: nowrap; color: var(--accent); padding: 5px 10px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line-t); letter-spacing: .08em; }
+.rpp__lead { margin: 0; font-size: clamp(15px, 1.12vw, 18px); line-height: 1.5; color: var(--sub); max-width: 42ch; }
+.rpso { display: flex; flex-direction: column; gap: 5px; margin: 0; }
+.rpso span { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--sub); }
+.rpso b { font-size: clamp(18px, 1.45vw, 23px); font-weight: 650; letter-spacing: -.025em; color: var(--fg); }
+.rpx { display: inline-flex; align-items: center; margin-left: auto; padding: .25em .7em; border-radius: 99px; font-size: .82em; white-space: nowrap; background: rgba(11,16,32,.06); color: var(--muted); }
+
+/* rails */
+.rpr { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 600; }
+.rpr li { display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px 7px 9px; border-radius: 99px; background: var(--chip); color: var(--fg); transition: background .35s, color .35s, opacity .35s, box-shadow .35s; white-space: nowrap; }
+.rpr li span { font-size: 10px; opacity: .55; }
+.rpp.is-live .rpr li:not(.is-cur):not(.is-past) { opacity: .42; }
+.rpp.is-live .rpr li.is-cur { background: var(--blue); color: #fff; box-shadow: 0 8px 24px -8px rgba(47,107,255,.8); }
+
+/* status pills (UI) */
+.rpst { display: inline-flex; align-items: center; gap: .45em; padding: .3em .75em; border-radius: 99px; font-style: normal; font-weight: 700; font-size: .92em; white-space: nowrap; background: #eef1f6; color: #4a5263; }
+.rpst::before { content: ''; width: .55em; height: .55em; border-radius: 50%; background: currentColor; }
+.rpst--orange { background: #fff1e6; color: #c2570c; }
+.rpst--amber { background: #fff7db; color: #9a6a00; }
+.rpst--blue { background: #e8efff; color: #2457d6; }
+.rpst--green { background: #e3f7ec; color: #11804a; }
+.rpst--grey { background: #eef0f3; color: #6b7280; }
+.rpst--sent { background: #eef1f6; color: #5f6673; }
+
+/* ---------- tones ---------- */
+.rpp { position: relative; overflow: hidden; color: var(--fg); --fg: #fff; --sub: rgba(255,255,255,.66); --mute: rgba(255,255,255,.3); --stroke: rgba(255,255,255,.85); --accent: var(--cyan); --line-t: rgba(255,255,255,.2); --chip: rgba(255,255,255,.1); background: var(--navy); }
+.rpp--light { --fg: var(--ink); --sub: #4d5565; --mute: rgba(11,16,32,.28); --stroke: var(--ink); --accent: var(--blue); --line-t: rgba(11,16,32,.16); --chip: rgba(11,16,32,.07); background: var(--grey); }
+
+/* ---------- live step states (added by JS; without it everything shows its final state) ---------- */
+.rpp [data-at] { transition: opacity .5s var(--ease), transform .6s var(--ease), filter .5s; }
+.rpp.is-live [data-at]:not(.is-on) { opacity: 0; transform: translateY(14px) scale(.97); pointer-events: none; }
+.rpp [data-out] { transition: opacity .5s, filter .5s, transform .6s var(--ease); }
+.rpp.is-live [data-out].is-out { opacity: .3; filter: blur(1.5px) grayscale(1); transform: scale(.96); }
+.rpp:not(.is-live) [data-until], .rpp.is-live [data-until].is-off { display: none !important; }
+
+/* ---------- image slots (placeholders until custom imagery exists) ---------- */
+.rps { position: absolute; overflow: hidden; background:
+  radial-gradient(80% 70% at 72% 28%, rgba(47,107,255,.34), transparent 62%),
+  radial-gradient(60% 60% at 18% 90%, rgba(56,216,255,.14), transparent 60%),
+  linear-gradient(160deg, #1b2640 0%, #0f1724 55%, #0b1020 100%); }
+.rps::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 46px 46px; mask-image: radial-gradient(70% 70% at 60% 40%, #000, transparent 80%); }
+.rp--slots [data-image-slot] { display: block !important; outline: 2px dashed rgba(56,216,255,.8); outline-offset: -2px; }
+.rp--slots [data-image-slot]::after { content: 'IMAGE SLOT · ' attr(data-image-slot); position: absolute; left: 14px; top: 14px; z-index: 3; padding: 6px 10px; border-radius: 6px; background: var(--cyan); color: var(--navy); font: 700 11px/1 var(--mono); letter-spacing: .04em; }
+
+/* ---------- frame: swipe carousel ---------- */
+.rp__pin { position: relative; overflow: clip; } /* clip (not hidden) so the sticky controls work */
+.rp__track { display: grid; touch-action: pan-y; }
+.rp__track > [data-slide] { grid-area: 1 / 1; min-width: 0; position: relative; }
+.rp__track > [data-slide]:not(.is-active):not(.is-leaving) { visibility: hidden; }
+.rp__track > .is-active { z-index: 2; }
+.rp__track > .is-leaving { z-index: 1; }
+.rpp { container-type: inline-size; }
+.rpp__in { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 22px; max-width: 760px; margin-inline: auto; }
+.rp__track > [data-slide] { min-height: 100vh; min-height: 100svh; }
+/* Phones/tablets: slides have different heights (slide 1 runs taller than a screen, campaign slides fit one),
+   so the track follows the active slide instead of the tallest one; inactive slides leave the flow. */
+@media (max-width: 1023px) {
+  .rp__track { position: relative; }
+  .rp__track > [data-slide]:not(.is-active):not(.is-leaving) { position: absolute; top: 0; left: 0; right: 0; }
+}
+.hxs--hero, .hxs--hero .hero { display: flex; flex-direction: column; }
+.hxs--hero .hero { flex: 1 0 auto; min-height: 0; padding-bottom: 84px; } /* keeps the original footer row clear of the slideshow controls */
+
+/* ---------- controls: pause/play, prev, 7 timed indicators, next, current slide ---------- */
+/* sticky: stays at the bottom of the screen while any part of a tall hero is in view, rests at the hero's bottom edge otherwise */
+.hx__ctl { position: sticky; z-index: 6; bottom: clamp(12px, 2.4vh, 24px); width: fit-content; height: 52px; margin: -76px auto 24px; display: flex; align-items: center; gap: 6px; padding: 6px 14px 6px 6px; border-radius: 99px; background: rgba(11,16,32,.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); color: #fff; --c-fg: #fff; --c-sub: rgba(255,255,255,.6); --c-line: rgba(255,255,255,.22); --c-acc: var(--cyan); transition: background .4s; white-space: nowrap; }
+.rp__pin[data-tone='light'] .hx__ctl { color: var(--ink); --c-fg: var(--ink); --c-sub: rgba(11,16,32,.58); --c-line: rgba(11,16,32,.16); --c-acc: var(--blue); background: rgba(255,255,255,.82); box-shadow: inset 0 0 0 1px rgba(11,16,32,.08), 0 10px 30px -14px rgba(11,16,32,.3); }
+.hx__btn { display: grid; place-items: center; width: 40px; height: 40px; flex: none; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--c-fg); cursor: pointer; transition: background .25s; }
+.hx__btn:hover { background: var(--c-line); }
+.hx__btn svg { width: 18px; height: 18px; }
+.hx__pp { background: var(--c-fg); color: var(--navy); }
+.rp__pin[data-tone='light'] .hx__pp { color: #fff; }
+.hx__pp:hover { background: var(--c-acc); color: #fff; }
+.hx__pp svg { width: 15px; height: 15px; }
+.hx__play { display: none; }
+.hx__pp.is-play .hx__play { display: grid; }
+.hx__pp.is-play .hx__pause { display: none; }
+.hx__dots { list-style: none; margin: 0 4px; padding: 0; display: flex; gap: 5px; }
+.hx__dots button { display: grid; align-items: center; width: 30px; height: 40px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.hx__dots i { display: block; height: 4px; border-radius: 4px; background: var(--c-line); overflow: hidden; }
+.hx__dots b { display: block; height: 100%; background: var(--c-acc); transform-origin: 0 50%; transform: scaleX(0); }
+.hx__dots button.on i { background: var(--c-line); box-shadow: 0 0 0 1px var(--c-line); }
+.hx__dots button:hover i { background: var(--c-sub); }
+.hx__btn:focus-visible, .hx__dots button:focus-visible { outline: 2px solid var(--c-acc); outline-offset: 2px; }
+.hx__now { margin: 0 0 0 4px; display: flex; align-items: baseline; gap: 6px; font-size: 11px; color: var(--c-sub); }
+.hx__now b { font: 600 17px/1 var(--font); color: var(--c-fg); }
+.hx__now em { font: 600 12.5px/1 var(--font); font-style: normal; color: var(--c-fg); margin-left: 6px; }
+
+
+/* Short desktop screens: fit the original hero into one screen above the slideshow controls
+   (same layout and type; only the vertical rhythm and headline size follow the viewport height). */
+@media (min-width: 1024px) and (max-height: 860px) {
+  .hxs--hero .hero { padding-top: clamp(92px, 12vh, 130px); padding-bottom: 76px; }
+  .hxs--hero .hero__title { font-size: min(9.4vw, 14vh); }
+  .hxs--hero .hero__copy { gap: clamp(14px, 2.4vh, 26px); }
+  .hxs--hero .hero__foot { margin-top: clamp(16px, 3vh, 40px); }
+  .hxs--hero .hero__visual { width: 100%; max-width: calc((100vh - 232px) * 640 / 600); justify-self: end; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

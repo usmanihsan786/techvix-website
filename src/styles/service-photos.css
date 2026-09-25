@@ -1,0 +1,120 @@
+/* =====================================================================
+   Photo cards on the photo-led service pages (prototype: Web App, Mobile App, Custom Software).
+   Each card is an image slot (src/components/image-slot.js → photoCard): the photograph, or its path
+   while the file is missing. The card keeps its shape in both states.
+   ===================================================================== */
+.pcard { position: relative; margin: 0; overflow: hidden; border-radius: var(--r-lg, 24px); }
+.pcard > img { display: block; width: 100%; height: 100%; }
+.pcard > .islot--fill { border-radius: inherit; }
+.pcard--fill { width: 100%; height: 100%; }
+
+/* ---------- Web App Development ---------- */
+.wah__photo { position: relative; }
+.pcard--webapp-hero { aspect-ratio: 6 / 5; box-shadow: 0 60px 90px -40px rgba(0,0,0,.7); }
+.wah__chip { position: absolute; left: -28px; bottom: 36px; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 14px 18px 14px 14px; border-radius: 16px; background: #fff; color: var(--ink); font-size: 13px; line-height: 1.35; box-shadow: 0 30px 60px -24px rgba(0,0,0,.6); --ui: 10px; }
+.wah__chip small { display: block; color: var(--muted); font-size: 11.5px; }
+.wah__chip b { display: block; font-size: 15px; }
+.wau__photos { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); gap: 22px; margin: 8px 0 56px; }
+.pcard--wau-wide { aspect-ratio: 16 / 9; }
+.pcard--wau-tall { height: 100%; }
+.wau__flow--icons .wau__v { width: 64px; height: 64px; border-radius: 18px; place-items: center; }
+.wau__flow--icons .wau__v > * { width: 26px; height: 26px; color: var(--cyan); }
+.wau__flow--icons .wau__v svg { width: 100%; height: 100%; }
+.pcard--waw { width: 100%; max-width: 440px; aspect-ratio: 4 / 5; margin-top: 12px; }
+
+/* ---------- Mobile App Development ---------- */
+.hv--mobile-photo .hv__a { right: 0; top: 0; width: 60%; height: 100%; }
+.hv--mobile-photo .hv__b { left: 0; bottom: 7%; width: 48%; aspect-ratio: 4 / 3; z-index: 2; }
+.hv--mobile-photo .hv__b .pcard { box-shadow: 0 50px 80px -30px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.08); }
+.pcard--spx { aspect-ratio: 16 / 12; box-shadow: var(--shadow); }
+.maw { background: var(--navy); color: #fff; }
+.maw__head { margin-bottom: clamp(32px, 4vw, 56px); }
+.maw__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.maw__c h3 { margin-top: 18px; font-size: 20px; letter-spacing: -0.02em; }
+.maw__c p { margin-top: 6px; color: var(--text-d); font-size: 15px; }
+.pcard--maw { aspect-ratio: 3 / 4; }
+
+/* ---------- Custom Software ---------- */
+.hv--custom-photo .hv__a { right: 0; top: 0; width: 84%; height: 86%; }
+.hv--custom-photo .hv__a .pcard { box-shadow: var(--shadow); }
+.hv--custom-photo .hv__b { left: 0; bottom: 0; width: 50%; z-index: 2; }
+.cx__app--photo { width: 70%; }
+.pcard--cx { aspect-ratio: 16 / 10; box-shadow: var(--shadow); }
+
+/* "What we build" as a photograph (optionally with one coded card over it) */
+.sbx__comp--photo { background: none; box-shadow: none; overflow: visible; }
+.sbx__comp--photo > .pcard { position: absolute; inset: 0; }
+.sbx__over { position: absolute; right: -3%; bottom: 7%; width: 48%; z-index: 2; --ui: calc(100cqw / 72); box-shadow: 0 40px 70px -30px rgba(0,0,0,.7); border-radius: 1.2em; }
+
+@media (max-width: 1023px) {
+  .maw__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wah__chip { left: 12px; bottom: 16px; }
+}
+@media (max-width: 767px) {
+  .wau__photos { grid-template-columns: minmax(0, 1fr); margin-bottom: 36px; }
+  .pcard--wau-tall { height: auto; aspect-ratio: 4 / 5; }
+  .maw__grid { gap: 14px; }
+  .maw__c h3 { font-size: 16px; margin-top: 12px; }
+  .maw__c p { font-size: 13px; }
+  .sbx__over { right: 4%; width: 60%; }
+}
+
+/* =====================================================================
+   Second pass: shared photo hero + photo-led internal sections (all service pages)
+   ===================================================================== */
+/* photo hero: the photograph dominates; one small coded element over its lower-left corner */
+.hv--photo .hv__a { right: 0; top: 0; width: 84%; height: 88%; }
+.hv--photo .hv__a .pcard { box-shadow: 0 50px 80px -40px rgba(0,0,0,.55); }
+.hv--photo .hv__b { left: 0; bottom: 0; width: 44%; z-index: 2; }
+.hv--photo .hv__b > .ui, .hv--photo .hv__b .hp__chart { box-shadow: 0 40px 70px -30px rgba(0,0,0,.6); }
+
+/* Web App · "Seven kinds": one photograph, a small label naming the selected kind */
+.seq__vis--photo { position: relative; }
+.pcard--seq { aspect-ratio: 4 / 3; }
+.seq__chips { position: absolute; left: 20px; bottom: 20px; display: grid; z-index: 2; }
+.seq__chip { grid-area: 1 / 1; display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 14px; border-radius: 14px; background: #fff; color: var(--ink); box-shadow: 0 24px 50px -20px rgba(0,0,0,.6); font-size: 14px; }
+.seq__chip small { display: block; font-size: 11px; color: var(--muted); }
+.seq__chip b { display: block; font-size: 15px; }
+.seq__chipdot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(47,107,255,.18); flex: none; }
+
+/* AI · human in the loop: the workflow graph stays small on the left; step captions sit on the photo */
+.ag__right--photo { position: relative; display: block; }
+.pcard--ag { aspect-ratio: 4 / 4.6; }
+.ag__chips { position: absolute; left: 20px; right: 20px; bottom: 20px; display: grid; z-index: 2; }
+.ag__chip { grid-area: 1 / 1; padding: 14px 18px; border-radius: 16px; background: rgba(11,16,32,.86); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.ag__chip .ag__cap { font-size: 14.5px; }
+.ag__chip .ag__cap b { font-size: 17px; }
+
+/* UI/UX · design stages: one photograph per stage fills the frame */
+.ux__frame--photo { background: none; box-shadow: none; }
+.ux__frame--photo .ux__l { inset: 0; }
+.ux__frame--photo .ux__l > .pcard { width: 100%; height: 100%; border-radius: var(--r-xl, 32px); }
+
+/* "What we build" overlays: right-side card, logo strip */
+.sbx__over--r { left: auto; right: -3%; }
+.sbx__over--logos { right: auto; left: 18px; bottom: 18px; width: auto; display: flex; gap: 10px; padding: 10px 12px; background: #fff; box-shadow: 0 24px 50px -20px rgba(0,0,0,.45); }
+.sbx__over--logos span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--grey); }
+.sbx__over--logos img, .sbx__over--logos svg { width: 24px; height: 24px; }
+
+@media (max-width: 767px) {
+  .hv--photo .hv__b { width: 56%; }
+  .seq__chips { left: 12px; bottom: 12px; }
+  .ag__chips { left: 12px; right: 12px; bottom: 12px; }
+  .sbx__over--logos span { width: 32px; height: 32px; }
+}
+/* AI: stacked layout (tablet/phone, reduced motion): landscape photo, steps listed underneath */
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  .pcard--ag { aspect-ratio: 16 / 10; }
+  .ag__chips { position: static; margin-top: 14px; gap: 8px; }
+  .ag__chip { grid-area: auto; background: var(--navy); }
+}
+
+/* API systems map: keep the kept diagram inside the viewport on narrow phones (1px node overhang at 375px) */
+.smx { overflow-x: clip; }
+
+/* Cards that carry a coded overlay: show the path top-left so the overlay never hides it */
+:is(.hv--photo, .hv--custom-photo, .hv--mobile-photo) .hv__a .islot--missing,
+.sbx__comp--photo .islot--missing,
+.wah__photo .islot--missing,
+.seq__vis--photo .islot--missing,
+.ag__right--photo .islot--missing { justify-content: flex-start; align-items: flex-start; text-align: left; padding: 18px 22px; }
