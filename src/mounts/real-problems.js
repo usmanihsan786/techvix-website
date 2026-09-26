@@ -65,7 +65,7 @@ export function mountRealProblems(root) {
   let cur = 0;
   let seq = null; // current slide's autoplay timeline (indicator fill + workflow steps)
   let wipe = null;
-  const why = { user: rm.matches, hover: false, focus: false, hidden: document.hidden, off: false, below: false };
+  const why = { user: rm.matches, hover: false, focus: false, hidden: document.hidden, off: false, below: false, menu: false };
   // On phones/tablets slides differ in height; never change slide while the next section is visible.
   const narrow = window.matchMedia('(max-width: 1023px)');
   const checkBelow = () => { const b = narrow.matches && rp.getBoundingClientRect().bottom < window.innerHeight - 8; if (b !== why.below) { why.below = b; applyPause(); } };
@@ -164,6 +164,10 @@ export function mountRealProblems(root) {
   $(rp, '[data-hx-prev]').addEventListener('click', () => go(cur - 1, -1), { signal: sig });
   $(rp, '[data-hx-next]').addEventListener('click', () => go(cur + 1, 1), { signal: sig });
   pp.addEventListener('click', () => { why.user = !why.user; applyPause(); }, { signal: sig });
+  // hold the slideshow while the mobile menu covers it
+  const menuWatch = new MutationObserver(() => { const m = document.body.classList.contains('menu-open'); if (m !== why.menu) { why.menu = m; applyPause(); } });
+  menuWatch.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  sig.addEventListener('abort', () => menuWatch.disconnect());
   rp.addEventListener('keydown', (e) => {
     if (!e.target.closest('[data-hx-ctl]')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1, 1); }

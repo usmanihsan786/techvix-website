@@ -295,10 +295,10 @@ export const RP_PANELS = [
   { key: 'connected', label: 'Connected systems', tone: 'dark', build: connected },
 ];
 
-// Seconds each slide stays on screen during autoplay (slide 1 is the original "Built to Solve." hero).
+// Seconds each slide stays on screen during autoplay (≈5s each; slide 1 is the original "Built to Solve." hero).
 export const HERO_SLIDES = [
-  { label: 'Built to Solve.', dur: 7, tone: 'dark' },
-  ...RP_PANELS.map((p, i) => ({ label: p.label, dur: i === 5 ? 7 : 6, tone: p.tone })),
+  { label: 'Built to Solve.', dur: 5, tone: 'dark' },
+  ...RP_PANELS.map((p) => ({ label: p.label, dur: 5, tone: p.tone })),
 ];
 
 // Homepage hero: an autoplay carousel. Slide 1 is the original hero; slides 2–7 are the campaigns.

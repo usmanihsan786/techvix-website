@@ -1,0 +1,395 @@
+/* =====================================================================
+   Mobile & tablet art direction (loaded last). Desktop (≥1024px) is approved and is not touched:
+   every rule here sits inside a max-width media query.
+   Tablet  ≤1023px: intermediate compositions (larger UI scale, same one-screen carousel).
+   Phone   ≤767px : the carousel slides are recomposed as one-viewport posters; nav and controls
+                    are slimmer; typography uses clamp() per headline.
+   ===================================================================== */
+
+/* ---------------- navigation: a slimmer bar on phones (≈60px instead of ≈76px) ---------------- */
+@media (max-width: 767px) {
+  .nav { padding: 10px 12px 0; }
+  .nav__inner { padding: 5px 5px 5px 16px; gap: 16px; }
+  .nav__brand { height: 23px; }
+  .nav__burger { width: 40px; height: 40px; }
+  .nav__burger span { left: 12px; right: 12px; }
+  .nav__burger span:first-child { top: 15px; }
+  .nav__burger span:last-child { top: 23px; }
+  .menu-open .nav__burger span:first-child, .menu-open .nav__burger span:last-child { top: 19px; }
+}
+
+/* ---------------- carousel controls: lighter, safe-area aware ---------------- */
+@media (max-width: 767px) {
+  .hx__ctl { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); height: 42px; margin: -58px auto 16px; gap: 2px; padding: 3px 10px 3px 3px; max-width: calc(100% - 24px); }
+  .hx__btn { width: 36px; height: 36px; }
+  .hx__btn svg { width: 15px; height: 15px; }
+  .hx__pp svg { width: 12px; height: 12px; }
+  .hx__dots { gap: 3px; margin: 0 2px; }
+  .hx__dots button { width: 19px; height: 36px; }
+  .hx__dots i { height: 3px; }
+  .hx__now { margin-left: 4px; font-size: 10px; gap: 3px; }
+  .hx__now b { font-size: 13px; }
+  .hx__now em { display: none; }
+}
+
+/* =====================================================================
+   HOMEPAGE CAROUSEL: every slide is exactly one viewport (svh accounts for mobile browser UI)
+   ===================================================================== */
+@media (max-width: 1023px) {
+  .rp__track > [data-slide] { height: 100svh; min-height: 600px; }
+
+  /* ---------- 01 Built to Solve: a hero poster. Copy on top, product composition anchored low and cropped ---------- */
+  .hxs--hero .hero { height: 100%; min-height: 0; padding: 92px 0 0; justify-content: flex-start; }
+  .hxs--hero .hero__inner { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; gap: 0; }
+  .hxs--hero .hero__copy { gap: 16px; }
+  .hxs--hero .hero__title { font-size: clamp(64px, 15vw, 120px); margin-top: 0; }
+  .hxs--hero .hero__sub { font-size: clamp(18px, 3vw, 24px); max-width: 30ch; }
+  .hxs--hero .hero__body { display: none; }
+  .hxs--hero .hero__visual { flex: 1 1 auto; align-self: stretch; min-height: 0; margin: 26px calc(-1 * var(--gutter)) 0 0; overflow: hidden; }
+  .hxs--hero .hero__foot { display: none; }
+}
+@media (max-width: 767px) {
+  .hxs--hero .hero { padding-top: 76px; }
+  .hxs--hero .hero__copy { gap: 12px; }
+  .hxs--hero .hero__copy .eyebrow { font-size: 11.5px; padding: 6px 12px 6px 10px; }
+  .hxs--hero .hero__title { font-size: clamp(56px, 16.5vw, 76px); line-height: .88; }
+  .hxs--hero .hero__sub { font-size: 17px; line-height: 1.32; max-width: 26ch; }
+  .hxs--hero .hero__actions { flex-wrap: nowrap; gap: 8px; margin-top: 2px; }
+  .hxs--hero .hero__actions .btn { min-height: 46px; padding: 4px 4px 4px 16px; gap: 10px; font-size: 14px; }
+  .hxs--hero .hero__actions .btn__ic { width: 36px; height: 36px; }
+  /* the composition is shown larger than the column and cropped by the screen edge, like a poster */
+  .hxs--hero .hero__visual { margin: 18px -34% 0 0; }
+}
+
+/* ---------- campaign slides 02–07: shared phone frame ---------- */
+@media (max-width: 767px) {
+  .cmp { height: 100%; min-height: 0; padding: 72px 18px 66px; }
+  .cmp .t2, .cmp .e3, .cmp .c4, .cmp .m5, .cmp .a6, .cmp .s7 { row-gap: 12px; }
+  .cmp .cmp-kick { font-size: 9.5px; }
+  .cmp h2 { font-size: clamp(38px, 11.4vw, 48px); line-height: .92; }
+  .cmp .m5__h { font-size: clamp(34px, 10.2vw, 44px); }
+  .cmp .a6__h { font-size: clamp(31px, 9vw, 40px); }
+  .cmp .cmp-lead-m { font-size: 15.5px; line-height: 1.42; }
+  .cmp .btn { min-height: 46px; font-size: 14.5px; padding: 4px 4px 4px 18px; }
+  .cmp .btn__ic { width: 36px; height: 36px; }
+  .cmp .e3__vis { margin: 0 -18px; }
+}
+
+/* ---------- 02 TruxPilot: dashboard behind, phone overlapping, POD card in front, photo behind all ---------- */
+@media (max-width: 1023px) {
+  .cmp .t2__stage { container-type: inline-size; }
+  .cmp .t2__web { display: block; position: absolute; left: 5%; top: 7%; right: auto; bottom: auto; width: 78%; --ui: calc(78cqw / 76); }
+  .cmp .t2__web .bw { box-shadow: 0 30px 50px -24px rgba(0,0,0,.8); }
+  .cmp .t2__phone { left: auto; right: 5%; top: auto; bottom: -10%; --ui: calc(100cqw / 58); }
+  .cmp .t2__pod { left: 5%; bottom: 7%; top: auto; width: 17em; --ui: calc(100cqw / 32); padding: .9em; gap: .55em; }
+  .cmp .t2__ok { white-space: nowrap; font-size: 1.05em; }
+  .cmp .t2__podh b { font-size: 1.25em; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cmp .t2__phone { --ui: calc(100cqw / 70); bottom: -6%; }
+  .cmp .t2__pod { --ui: calc(100cqw / 44); }
+}
+
+/* ---------- 03 Ecommerce: product photo band, purchase card overlapping it ---------- */
+@media (max-width: 767px) {
+  .cmp .e3__panel { left: 18px; bottom: 14px; width: 196px; padding: 11px 13px 13px; }
+  .cmp .e3__panel h3 { font-size: 22px; }
+  .cmp .e3__row { margin: 8px 0; }
+  .cmp .e3__add { height: 38px; font-size: 12.5px; }
+  .cmp .e3__toast { display: flex; left: auto; right: 14px; top: 14px; bottom: auto; padding: 8px 12px 8px 8px; gap: 8px; }
+  .cmp .e3__toast > svg { width: 22px; height: 22px; padding: 5px; }
+  .cmp .e3__toast small { font-size: 10px; }
+  .cmp .e3__toast b { font-size: 12.5px; }
+}
+
+/* ---------- 04 Custom software: scattered tools on the photo, one navy system overlapping them ---------- */
+@media (max-width: 1023px) {
+  .cmp .c4__scene { height: 58%; }
+  .cmp .c4__before { top: 12px; left: 10px; width: 62%; gap: 8px; }
+  .cmp .c4__loose { opacity: 1 !important; }
+  .cmp .c4__loose--1 { transform: rotate(-3deg); }
+  .cmp .c4__loose--2 { transform: rotate(2.5deg) translateX(18%); }
+  .cmp .c4__after { left: 8px; right: 8px; }
+  .cmp .c4__app { box-shadow: 0 30px 60px -24px rgba(11,16,32,.55); }
+}
+
+/* ---------- 05 Mobile apps: layered trio of phones over the lifestyle photo ---------- */
+@media (max-width: 1023px) {
+  .cmp .m5__stage { container-type: inline-size; }
+  .cmp .m5__photo { width: 64%; }
+  .cmp .m5__ph { top: 50%; bottom: auto; right: auto; }
+  .cmp .m5__ph--c { display: block; left: 22%; transform: translateY(-50%); z-index: 3; --ui: calc(100cqw / 54); }
+  .cmp .m5__ph--l { display: block; left: -9%; transform: translateY(-46%) rotate(-8deg) scale(.8); z-index: 2; --ui: calc(100cqw / 54); }
+  .cmp .m5__ph--r { display: block; left: 64%; transform: translateY(-44%) rotate(8deg) scale(.74); z-index: 1; --ui: calc(100cqw / 54); }
+  .cmp .m5__push { left: -1.2em; right: -1.2em; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cmp .m5__ph--c, .cmp .m5__ph--l, .cmp .m5__ph--r { --ui: calc(100cqw / 70); }
+  .cmp .m5__ph--c { left: 32%; }
+  .cmp .m5__ph--l { left: 8%; }
+}
+
+/* ---------- 06 AI: workspace photo, a compact four-step rail, one active step card ---------- */
+@media (max-width: 1023px) {
+  .cmp .a6__vis { margin-bottom: 0; height: 62%; align-self: start; }
+  .cmp .a6__flow { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; column-gap: 6px; row-gap: 10px; padding: 12px; margin: 0 8px; align-self: end; }
+  .cmp .a6__st, .cmp .a6__st.cur { display: contents; }
+  .cmp .a6__n { grid-row: 1; display: grid; gap: 2px; align-content: start; padding: 7px 8px; border-radius: 10px; background: var(--grey); font-size: 10.5px; line-height: 1.2; font-weight: 700; color: var(--muted); }
+  .cmp .a6__n b { font-size: 9.5px; }
+  .cmp .a6__st.cur .a6__n { background: var(--navy); color: #fff; }
+  .cmp .a6__st.cur .a6__n b { color: var(--cyan); }
+  .cmp .a6__st .a6__card { display: none; }
+  .cmp .a6__st.cur .a6__card { display: flex; grid-row: 2; grid-column: 1 / -1; max-height: 132px; overflow: hidden; font-size: 12.5px; gap: 6px; }
+  .cmp .a6__card .a6__subj { font-size: 14px; }
+  .cmp .a6__card p, .cmp .a6__draft { font-size: 12.5px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cmp .a6__n { font-size: 12.5px; padding: 9px 12px; }
+  .cmp .a6__st.cur .a6__card { max-height: 180px; font-size: 14px; }
+}
+
+/* ---------- 07 Connected systems: sources → layer → destinations, over the operations photo ---------- */
+@media (max-width: 767px) {
+  .cmp .s7__photo::after { background: linear-gradient(0deg, var(--navy) 0%, rgba(11,16,32,.84) 46%, rgba(11,16,32,.1) 80%); }
+  .cmp .s7__arch { margin: 0 10px 10px; gap: 14px; }
+}
+
+/* ---------- tablet: the one-screen campaign frame with more air and larger type ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cmp { padding: 104px 40px 84px; }
+  .cmp h2 { font-size: clamp(52px, 7.6vw, 72px); }
+  .cmp .m5__h, .cmp .a6__h { font-size: clamp(46px, 6.6vw, 64px); }
+  .cmp .cmp-lead-m { font-size: 17px; max-width: 46ch; }
+  .cmp .e3__vis { margin: 0 -40px; }
+}
+
+/* =====================================================================
+   HOMEPAGE below the carousel (phones)
+   ===================================================================== */
+@media (max-width: 767px) {
+  /* "Ten ways we solve": a swipeable row of cards (native scroll-snap) instead of a 6,000px stack */
+  .svc__pin { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .svc__pin::-webkit-scrollbar { display: none; }
+  .svc__track { display: flex; width: max-content; gap: 12px; padding: 4px 18px 8px; }
+  .svcc { width: 80vw; max-width: 330px; scroll-snap-align: start; scroll-margin-left: 18px; }
+  .svcc--end { padding: 32px 26px; }
+}
+@media (max-width: 767px) {
+  /* "Related services" (service pages): a swipe row instead of three stacked full-width cards */
+  .srel__grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 8px; }
+  .srel__grid::-webkit-scrollbar { display: none; }
+  .srel__c { flex: none; width: 76vw; max-width: 310px; scroll-snap-align: start; scroll-margin-left: var(--gutter); }
+}
+
+/* =====================================================================
+   FULL RESPONSIVE PASS · phones (≤767px) unless noted
+   Pattern: a desktop grid that became a tall single column on phones becomes a native swipe row
+   (scroll-snap, vertical page scroll untouched), so the section stays one screen tall.
+   ===================================================================== */
+@media (max-width: 767px) {
+  /* shared swipe-row behaviour */
+  .why__grid, .insx__grid, .abp__grid, .ux__tabs, .ag__right--photo .ag__chips {
+    display: flex !important; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 10px; }
+  .why__grid::-webkit-scrollbar, .insx__grid::-webkit-scrollbar, .abp__grid::-webkit-scrollbar, .ux__tabs::-webkit-scrollbar, .ag__chips::-webkit-scrollbar { display: none; }
+
+  /* Homepage · "Why Techvix" bento: a swipe row of equal cards */
+  .why__grid > .bento { flex: none; width: 82vw; max-width: 340px; min-height: 360px; scroll-snap-align: start; scroll-margin-left: var(--gutter); grid-column: auto; grid-row: auto; }
+  .bento--glow { min-height: 360px; }
+  .bento--glow .bento__glow img { height: 150px !important; }
+
+  /* Homepage · insights cards */
+  .insx__grid > * { flex: none; width: 80vw; max-width: 330px; scroll-snap-align: start; scroll-margin-left: var(--gutter); }
+
+  /* About · principles */
+  .abp__grid > .abp__c { flex: none; width: 74vw; max-width: 300px; min-height: 250px; scroll-snap-align: start; scroll-margin-left: var(--gutter); }
+
+  /* UI/UX · design-stage tabs: one scrollable row instead of three wrapped lines */
+  .ux__tabs { flex-wrap: nowrap; gap: 6px; }
+  .ux__tab { flex: none; min-height: 44px; scroll-snap-align: start; }
+
+  /* AI · "person in control": the eight steps become a swipe row of step cards under the photo */
+  .ag__right--photo .ag__chips { margin-top: 14px; }
+  .ag__right--photo .ag__chip { flex: none; width: 70vw; max-width: 280px; scroll-snap-align: start; scroll-margin-left: var(--gutter); }
+
+  /* DevOps · environments: a compact stepped pipeline (Development → Staging → Production) */
+  .env__lanes { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .env__lane { padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; }
+  .env__v { font-size: 22px; }
+  .env__note { grid-column: 1 / -1; }
+
+  /* Footer: brand, then services and company side by side as compact link groups */
+  .footer__cols { grid-template-columns: 1.25fr 1fr; gap: 24px; }
+  .footer__cols div { gap: 0; }
+  .footer__cols a { display: flex; align-items: center; min-height: 40px; font-size: 14px; line-height: 1.25; }
+
+  /* touch targets: logo link and carousel indicators */
+  .nav__brand { box-sizing: content-box; padding-block: 9px; margin-block: -9px; }
+  .hx__dots { gap: 0; }
+  .hx__dots button { width: 24px; height: 40px; }
+  .hx__now { font-size: 11px; }
+
+  /* diagram and mockup labels never below 11px on phones */
+  .hub__core small { font-size: 11px; }
+  .wf__note { display: none; }
+}
+
+/* short phones (e.g. 375×667): tighten the one-screen carousel so everything still fits */
+@media (max-width: 767px) and (max-height: 700px) {
+  .rp__track > [data-slide] { min-height: 0; }
+  .hxs--hero .hero { padding-top: 70px; }
+  .hxs--hero .hero__copy { gap: 9px; }
+  .hxs--hero .hero__title { font-size: clamp(50px, 14vw, 60px); }
+  .hxs--hero .hero__sub { font-size: 15.5px; }
+  .hxs--hero .hero__copy .eyebrow { display: none; }
+  .hxs--hero .hero__actions .btn { min-height: 44px; }
+  .cmp { padding: 66px 16px 60px; }
+  .cmp .t2, .cmp .e3, .cmp .c4, .cmp .m5, .cmp .a6, .cmp .s7 { row-gap: 9px; }
+  .cmp h2 { font-size: clamp(33px, 9.6vw, 38px); }
+  .cmp .m5__h, .cmp .a6__h { font-size: clamp(29px, 8.4vw, 34px); }
+  .cmp .cmp-lead-m { font-size: 14.5px; line-height: 1.38; }
+  .cmp .btn { min-height: 44px; }
+  .cmp .cmp-kick { display: none; }
+  /* mobile menu fits short screens */
+  .mmenu { padding-top: 84px; }
+  .mmenu__links a { font-size: clamp(30px, 8.6vw, 40px); }
+}
+@media (max-width: 767px) {
+  /* small text links get a full-height tap area without changing their look */
+  .sh__crumb a, .art__crumb a, .footer__legal a, .svh__alt, .wah__alt { display: inline-flex; align-items: center; min-height: 44px; }
+  .sh__crumb, .art__crumb { line-height: 1.2; }
+  /* Field Owner mockup labels stay legible on phones */
+  .fo-win small, .fo-win em, .fo-win .mono, [class^="fo-"] small { font-size: 11px; }
+}
+@media (max-width: 767px) {
+  .svh__cta .svh__alt, .wah__cta .wah__alt { min-height: 44px; }
+  main dl dt { font-size: 11px; }
+}
+@media (max-width: 767px) {
+  .srel__head .link { display: inline-flex; align-items: center; min-height: 44px; }
+  main dl dt { font-size: 11px !important; } /* mockup record labels (Field Owner) */
+}
+@media (max-width: 767px) { .footer__cols a { padding-right: 10px; min-width: 44px; } }
+@media (max-width: 1023px) {
+  /* swipe rows must never widen their grid column (AI "person in control") */
+  .ag__wrap { grid-template-columns: minmax(0, 1fr); }
+  .ag__left, .ag__right { min-width: 0; }
+}
+
+/* =========================================================================
+   FINAL POLISH (phones): heroes connect headline → CTA → first visual
+   ========================================================================= */
+@media (max-width: 767px) {
+  /* service heroes: less dead space under the nav, CTA + "All services" on one line */
+  .svh, .wah { padding-top: 92px; padding-bottom: 40px; }
+  .svh__inner, .wah__inner { gap: 24px; }
+  .svh__copy, .wah__copy { gap: 18px; }
+  .svh__cta, .wah__cta { gap: 4px 16px; flex-wrap: wrap; }
+  .svh__cta .btn, .wah__cta .btn { flex: none; }
+  .svh__alt, .wah__alt { white-space: nowrap; }
+  .svh__copy > *, .wah__copy > * { max-width: 100%; }
+}
+@media (max-width: 400px) {
+  .svh__cta, .wah__cta { column-gap: 12px; }
+  .svh__alt .ic, .wah__alt .ic { display: none; }
+
+  /* case studies: a compact title block so the story starts sooner */
+  .csh { min-height: 0; padding: 104px 0 44px; }
+  .csh__inner { gap: 16px; }
+  .csh__t { font-size: clamp(46px, 13.6vw, 56px); line-height: .92; }
+  .csh__lead { font-size: 18px; line-height: 1.4; }
+  /* Industry + Type repeat the label row directly above; keep Stack */
+  .csh__facts { margin-top: 4px; }
+  .csh__facts > div:nth-child(-n+2) { display: none; }
+}
+@media (max-width: 767px) and (max-height: 700px) {
+  .svh__t { font-size: 34px; }
+  .wah__t { font-size: 35px; }
+  .svh__lead, .wah__lead { font-size: 15.5px; line-height: 1.5; }
+  .csh__t { font-size: 44px; }
+}
+
+/* =========================================================================
+   FINAL POLISH (phones): section rhythm sized for phones, not desktop leftovers
+   ========================================================================= */
+@media (max-width: 767px) {
+  :root { --sec: 68px; }
+  .cta { padding-block: 84px; }
+  .csx__wrap { gap: 14px; }
+  .srel__head { align-items: center; }
+  .srel__head .link { white-space: nowrap; }
+}
+
+/* mobile menu: Services submenu links get full tap areas */
+@media (max-width: 1023px) {
+  .macc__g { gap: 0; }
+  .macc__g .mono { margin-bottom: 4px; }
+  .macc__g a { display: flex; align-items: center; min-height: 42px; }
+  .macc__all { min-height: 44px; }
+}
+@media (max-width: 1023px) { .mmenu__links > a { display: flex; align-items: center; min-height: 44px; } }
+/* mobile menu: links scrolling up fade out behind the logo bar instead of colliding with it */
+@media (max-width: 1023px) {
+  .mmenu::before { content: ''; position: fixed; left: 0; right: 0; top: 0; height: 78px; z-index: 2; pointer-events: none; background: linear-gradient(var(--navy) 62%, rgba(11, 16, 32, 0)); }
+}
+/* articles: the single column never grows past the screen (wide tables/code/images scroll inside) */
+@media (max-width: 1023px) { .art__wrap { grid-template-columns: minmax(0, 1fr); } .art__body { min-width: 0; } }
+
+/* tablets are touch screens too: same tap areas as phones (layout unchanged) */
+@media (max-width: 1023px) {
+  .sh__crumb a, .art__crumb a, .csh__crumb a, .footer__legal a, .svh__alt, .wah__alt { display: inline-flex; align-items: center; min-height: 44px; }
+  .sh__crumb, .art__crumb, .csh__crumb { line-height: 1.2; }
+  .hub__core small { font-size: 11px; }
+  .wf__note { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1023px) { .footer__cols a { display: inline-flex; align-items: center; min-height: 40px; } }
+@media (max-width: 1023px) {
+  .fo-phone__id { font-size: 11px; }
+  .nav__brand { box-sizing: content-box; padding-block: 9px; margin-block: -9px; }
+  .srel__head .link { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) { .footer__cols a { min-width: 44px; } }
+/* Field Owner mockup: no label under 11px on touch screens */
+@media (max-width: 1023px) {
+  .fo-win__head small, .fo-grid > b, .fo-blk b, .fo-blk span, .fo-panel > small, .fo-panel dt, .fo-phone__in > small, .fo-phone__done small, .fo-sms small { font-size: 11px; }
+}
+/* page heroes on phones: start the content just under the nav, not at desktop depth */
+@media (max-width: 767px) {
+  .inh, .art__head { padding-top: 104px; }
+  .ct { padding-top: 112px; min-height: 0; }
+  .phero { padding-top: 112px; }
+  .abh { padding-top: 120px; }
+  .inh .wrap, .art__head { gap: 18px; }
+}
+/* About hero mark: feathered watermark on phones (no visible JPG rectangle behind the headline) */
+@media (max-width: 767px) {
+  .abh__glow { right: -22%; width: 96vw; -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); mask-image: radial-gradient(closest-side, #000 55%, transparent 100%); }
+  .abh__glow img { opacity: .32; }
+}
+/* About hero: height follows its content on phones (no empty band under the lead) */
+@media (max-width: 767px) { .abh { min-height: 0; padding-bottom: 56px; } }
+/* case studies: tighter Challenge block so the workflow story (02) follows sooner; order unchanged */
+@media (max-width: 767px) {
+  .csx__t { font-size: 30px; }
+  .csx__main { gap: 16px; }
+  .csx__pain { gap: 8px; }
+  .csx__pain li { padding: 12px 14px; gap: 12px; font-size: 15px; line-height: 1.35; }
+}
+/* small laptops: wireframe notes scale below legibility, so hide them there too; hub caption keeps 11px */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .wf__note { display: none; }
+  .hub__core small { font-size: 11px; }
+}
+
+/* "Ten ways we solve" on tablets: the same horizontal rail as desktop/phones (tablet card sizing kept) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .svc__track { display: flex; width: max-content; gap: 16px; }
+  .svcc { width: 340px; }
+}
+@media (max-width: 767px) {
+  .svc__nav { margin-top: 0; margin-bottom: 16px; gap: 8px; }
+  .svc__btn { width: 44px; height: 44px; }
+  .svc__btn .ic { width: 18px; height: 18px; }
+  .svc__pin { scroll-padding-inline: 18px; }
+  .svcc { scroll-margin-left: 0; }
+}

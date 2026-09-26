@@ -86,27 +86,100 @@ function problems(root) {
   });
 }
 
+// "Ten ways we solve": a native horizontal rail (never pinned, vertical scrolling is untouched)
+// with prev/next buttons and a gentle autoplay that always yields to the visitor.
+const SVC_STEP_MS = 5000; // autoplay interval
+const SVC_IDLE_MS = 2500; // extra quiet time after any manual interaction (next auto step ≈ 7.5s later)
 function servicesHorizontal(root) {
   const sec = $(root, '[data-svc]');
   if (!sec) return;
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-    const pin = $(sec, '[data-hscroll]');
-    const track = $(sec, '[data-hscroll-track]');
-    const dist = () => track.scrollWidth - pin.clientWidth + 40;
-    const tween = gsap.to(track, {
-      x: () => -dist(),
-      ease: 'none',
-      scrollTrigger: { trigger: pin, start: 'center center', end: () => `+=${dist()}`, pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 },
-    });
-    $$(track, '[data-svcc]').forEach((card) => {
-      const im = card.querySelector('img');
-      gsap.fromTo(im, { xPercent: -8 }, { xPercent: 8, ease: 'none', scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } });
-      gsap.fromTo(card, { rotate: 2, y: 30 }, { rotate: 0, y: 0, ease: 'none', scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'left 60%', scrub: true } });
-    });
+  const rail = $(sec, '[data-hscroll]');
+  const cards = $$(sec, '.svc__track > .svcc');
+  const prevBtn = $(sec, '[data-svc-prev]');
+  const nextBtn = $(sec, '[data-svc-next]');
+  const sig = signal();
+  const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pad = () => parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0;
+  const maxL = () => rail.scrollWidth - rail.clientWidth;
+  const stops = () => { const r0 = rail.getBoundingClientRect().left - rail.scrollLeft + pad(); return [...new Set(cards.map((c) => Math.min(maxL(), Math.max(0, Math.round(c.getBoundingClientRect().left - r0)))))]; };
+
+  let programmatic = 0;
+  let elapsed = 0; // ms of eligible autoplay time since the last step or manual input
+  const to = (left) => { programmatic = performance.now(); rail.scrollTo({ left, behavior: rm.matches ? 'auto' : 'smooth' }); };
+  const step = (dir) => {
+    const x = rail.scrollLeft, s = stops();
+    // nearest stop = the card currently in place (tolerates a few px of snap rounding)
+    const cur = s.reduce((b, p, i) => (Math.abs(p - x) < Math.abs(s[b] - x) ? i : b), 0);
+    const i = cur + dir;
+    if (i < 0 || i >= s.length || (dir > 0 && x >= maxL() - 2)) return false;
+    to(s[i]);
+    return true;
+  };
+
+  const sync = () => { prevBtn.disabled = rail.scrollLeft <= 2; nextBtn.disabled = rail.scrollLeft >= maxL() - 2; };
+  // desktop keeps the original image drift inside each card, now driven by the rail position
+  const drift = () => {
+    if (rm.matches || innerWidth < 1024) return;
+    const r = rail.getBoundingClientRect();
+    cards.forEach((c) => { const im = c.querySelector('.svcc__media img'); if (!im) return; const b = c.getBoundingClientRect(); const p = Math.min(1, Math.max(0, (b.left - r.left + b.width) / (r.width + b.width))); gsap.set(im, { xPercent: 8 - 16 * p }); });
+  };
+  let raf = 0;
+  rail.addEventListener('scroll', () => {
+    if (!programmatic || performance.now() - programmatic > 1200) { programmatic = 0; elapsed = -SVC_IDLE_MS; } // the visitor scrolled the rail
+    if (!raf) raf = requestAnimationFrame(() => { raf = 0; sync(); drift(); });
+  }, { passive: true, signal: sig });
+  window.addEventListener('resize', () => { sync(); drift(); }, { signal: sig });
+
+  /* ---- autoplay + the reasons it waits ---- */
+  const why = { off: true, hidden: document.hidden, hover: false, focus: false, menu: document.body.classList.contains('menu-open') };
+  const touch = () => { elapsed = -SVC_IDLE_MS; };
+  const tick = setInterval(() => {
+    if (rm.matches || Object.values(why).some(Boolean) || rail.classList.contains('is-drag')) return;
+    elapsed += 250;
+    if (elapsed < SVC_STEP_MS) return;
+    elapsed = 0;
+    if (!step(1)) to(0); // at the end: glide back to 01 and carry on
+  }, 250);
+  sig.addEventListener('abort', () => clearInterval(tick));
+
+  // "in view" = a third of the rail, or enough of it to fill 30% of a short phone screen
+  const io = new IntersectionObserver(([e]) => {
+    const seen = e.isIntersecting && (e.intersectionRatio >= 0.35 || e.intersectionRect.height >= innerHeight * 0.3);
+    if (why.off && seen) elapsed = Math.min(elapsed, 0);
+    why.off = !seen;
+  }, { threshold: [0, 0.1, 0.2, 0.3, 0.35, 0.5, 0.75, 1] });
+  io.observe(rail);
+  const menuWatch = new MutationObserver(() => { why.menu = document.body.classList.contains('menu-open'); });
+  menuWatch.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  sig.addEventListener('abort', () => { io.disconnect(); menuWatch.disconnect(); });
+  document.addEventListener('visibilitychange', () => { why.hidden = document.hidden; }, { signal: sig });
+
+  const hoverZone = [rail, prevBtn.parentElement];
+  hoverZone.forEach((el) => {
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') why.hover = true; }, { signal: sig });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') why.hover = false; }, { signal: sig });
   });
+  // keyboard focus (not a mouse click) inside the rail or its buttons holds autoplay
+  sec.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && (rail.contains(e.target) || e.target.closest('.svc__nav'))) why.focus = true; }, { signal: sig });
+  sec.addEventListener('focusout', (e) => { if (!sec.contains(e.relatedTarget)) why.focus = false; }, { signal: sig });
+
+  // manual input always wins
+  ['pointerdown', 'touchstart'].forEach((ev) => rail.addEventListener(ev, touch, { passive: true, signal: sig }));
+  rail.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) touch(); }, { passive: true, signal: sig });
+  prevBtn.addEventListener('click', () => { touch(); step(-1); }, { signal: sig });
+  nextBtn.addEventListener('click', () => { touch(); step(1); }, { signal: sig });
+  sec.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (!rail.contains(e.target) && !e.target.closest('.svc__nav')) return;
+    e.preventDefault(); touch(); step(e.key === 'ArrowRight' ? 1 : -1);
+  }, { signal: sig });
+
+  sync();
+  drift();
+
+  const mm = gsap.matchMedia();
   mm.add('(max-width: 1023px)', () => {
-    gsap.fromTo($$(sec, '[data-svcc]'), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, stagger: 0.05, scrollTrigger: { trigger: sec, start: 'top 70%', once: true } });
+    gsap.fromTo(cards, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, stagger: 0.05, scrollTrigger: { trigger: sec, start: 'top 70%', once: true } });
   });
 }
 

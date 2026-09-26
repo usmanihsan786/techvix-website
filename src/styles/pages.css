@@ -509,6 +509,15 @@
 .prose ol { list-style: decimal; }
 .prose ol li::marker { color: var(--blue); font-weight: 700; }
 .prose strong { color: var(--ink); }
+.prose { overflow-wrap: break-word; }
+.prose img, .prose video { max-width: 100%; height: auto; }
+.prose pre, .prose table { display: block; max-width: 100%; overflow-x: auto; }
+.prose blockquote { margin-inline: 0; padding: .2em 0 .2em 1.1em; border-left: 3px solid var(--blue); color: var(--ink); font-weight: 500; }
+.prose pre { padding: 16px 18px; border-radius: 14px; background: var(--grey); font-size: 14px; line-height: 1.6; }
+.prose table { border-collapse: collapse; font-size: 15px; line-height: 1.45; }
+.prose th, .prose td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th { color: var(--ink); white-space: nowrap; }
+.prose figcaption { margin-top: .6em; font-size: 14px; color: var(--muted); }
 .art__end { padding-bottom: var(--sec); }
 .art__endc { border-radius: var(--r-xl); background: var(--navy); color: #fff; padding: clamp(32px, 5vw, 64px); display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
 .art__endt { font-size: clamp(26px, 3vw, 42px); font-weight: 600; letter-spacing: -0.04em; max-width: 620px; line-height: 1.1; }

@@ -236,12 +236,6 @@
 .sig__ba .biz__photo { aspect-ratio: 4 / 2.8; }
 .dm__ui .jt__r { padding-block: 1.05em; }
 
-/* reduced motion: the services row cannot scroll sideways, so it wraps into a grid */
-@media (prefers-reduced-motion: reduce) {
-  .svc__track { width: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-  .svcc { width: auto; min-height: 0; }
-  .svcc__media img { width: 100%; margin-left: 0; }
-}
 /* dark lock-screen: light status bar */
 .ph__frame:has(.da--notify) .ph__status { color: #fff; }
 .ph__frame:has(.da--notify) .ph__sig i { background: #fff; }

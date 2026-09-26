@@ -99,7 +99,11 @@ function services() {
   <div class="svc__head wrap">
     ${sectionHead({ eyebrow: 'Services', title: 'Ten ways we solve.', lead: 'One team across websites, software, AI, mobile, integrations, cloud and ongoing care, so the solution fits the problem instead of the other way around.', align: 'split' })}
   </div>
-  <div class="svc__pin" data-hscroll>
+  <div class="svc__nav wrap">
+    <button type="button" class="svc__btn svc__btn--prev" data-svc-prev aria-label="Previous services" aria-controls="svc-rail">${arrowRight()}</button>
+    <button type="button" class="svc__btn" data-svc-next aria-label="Next services" aria-controls="svc-rail">${arrowRight()}</button>
+  </div>
+  <div class="svc__pin" id="svc-rail" data-hscroll data-drag-rail role="region" aria-label="Services" tabindex="-1">
     <div class="svc__track" data-hscroll-track>
       ${SERVICES.map(
         (s) => `

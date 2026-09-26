@@ -16,6 +16,7 @@ import './styles/home-campaigns.css';
 import './styles/solutions.css';
 import './styles/image-slots.css';
 import './styles/service-photos.css';
+import './styles/mobile.css';
 
 import { gsap, ScrollTrigger } from './motion/gsap.js';
 import { resolve } from './routes.js';
@@ -110,6 +111,10 @@ function setupNav() {
   });
   setupMega();
   setupMobileServices();
+  // Escape closes the mobile menu and returns focus to the burger
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { closeMenu(); burger.focus(); }
+  });
 }
 
 /* ---------------- Services mega menu (desktop) ---------------- */
@@ -169,7 +174,7 @@ function setupMobileServices() {
     btn.parentElement.classList.toggle('is-open', open);
     if (open) {
       panel.hidden = false;
-      gsap.fromTo(panel, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.5, ease: 'power3.out' });
+      gsap.fromTo(panel, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.5, ease: 'power3.out', onComplete: () => gsap.set(panel, { clearProps: 'height' }) });
     } else {
       gsap.to(panel, { height: 0, opacity: 0, duration: 0.35, ease: 'power3.inOut', onComplete: () => { panel.hidden = true; gsap.set(panel, { clearProps: 'height,opacity' }); } });
     }
