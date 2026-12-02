@@ -1,6 +1,7 @@
 import { SERVICES } from '../data/services.js';
 import { slotImg } from './image-slot.js';
 import { megaMenu, mobileServices } from './mega.js';
+import { socialIcons } from './social-icons.js';
 
 export const arrow = (cls = '') =>
   `<svg class="ic ${cls}" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -82,6 +83,7 @@ export function footer() {
       <p class="footer__tag">Built to Solve.</p>
       <p class="footer__txt">Websites, ecommerce, custom software, AI automation, mobile apps and connected systems, built around the problems holding your business back.</p>
       ${btn('Tell Us Your Problem', '/contact')}
+      ${socialIcons()}
     </div>
     <div class="footer__cols">
       <div>
@@ -102,7 +104,7 @@ export function footer() {
   <div class="footer__giant" aria-hidden="true">${mark('light', 'footer__mark')}<span>Built to Solve.</span></div>
   <div class="footer__bottom wrap">
     <span>© <span data-year>2026</span> Techvix. All rights reserved.</span>
-    <span class="footer__legal"><a href="/credits">Image credits</a></span>
+     <span class="footer__legal"><a href="/driver-app/privacy">Driver App Privacy</a> · <a href="/credits">Image credits</a></span>
   </div>
 </footer>`;
 }
