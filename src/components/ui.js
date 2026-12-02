@@ -104,7 +104,7 @@ export function footer() {
   <div class="footer__giant" aria-hidden="true">${mark('light', 'footer__mark')}<span>Built to Solve.</span></div>
   <div class="footer__bottom wrap">
     <span>© <span data-year>2026</span> Techvix. All rights reserved.</span>
-     <span class="footer__legal"><a href="/driver-app/privacy">Driver App Privacy</a> · <a href="/credits">Image credits</a></span>
+     <span class="footer__legal"><a href="/apps">App Privacy</a> · <a href="/credits">Image credits</a></span>
   </div>
 </footer>`;
 }

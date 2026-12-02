@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/driver-app/privacy", "destination": "/apps/tms-driver/privacy", "permanent": true },
+    { "source": "/driver-app/delete-account", "destination": "/apps/tms-driver/delete-account", "permanent": true }
+  ]
+}

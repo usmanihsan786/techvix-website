@@ -6,7 +6,8 @@ import about from './pages/about.js';
 import fieldOwner from './pages/solution-field-owner.js';
 import { workIndex, caseStudy } from './pages/work.js';
 import { insightsIndex, article, contact, credits, notFound } from './pages/editorial.js';
-import { driverPrivacy, driverDeleteAccount } from './pages/legal.js';
+import { appsIndex, appPrivacy, appDeleteAccount } from './pages/legal.js';
+import { APPS } from './data/apps.js';
 import { SERVICES } from './data/services.js';
 import { WORK } from './data/work.js';
 import { INSIGHTS } from './data/insights.js';
@@ -23,8 +24,9 @@ const ROUTES = [
   ['/insights/:slug', article],
   ['/contact', contact],
   ['/credits', credits],
-  ['/driver-app/privacy', driverPrivacy],
-  ['/driver-app/delete-account', driverDeleteAccount],
+  ['/apps', appsIndex],
+  ['/apps/:app/privacy', appPrivacy],
+  ['/apps/:app/delete-account', appDeleteAccount],
 ];
 
 export function resolve(pathname) {
@@ -43,7 +45,8 @@ export function resolve(pathname) {
 }
 
 export const ALL_PATHS = [
-  '/', '/services', '/work', '/solutions/field-owner-os', '/about', '/insights', '/contact', '/credits', '/driver-app/privacy', '/driver-app/delete-account',
+  '/', '/services', '/work', '/solutions/field-owner-os', '/about', '/insights', '/contact', '/credits', '/apps',
+  ...APPS.flatMap((a) => [`/apps/${a.slug}/privacy`, `/apps/${a.slug}/delete-account`]),
   ...SERVICES.map((s) => `/services/${s.slug}`),
   ...WORK.map((w) => `/work/${w.slug}`),
   ...INSIGHTS.map((a) => `/insights/${a.slug}`),
