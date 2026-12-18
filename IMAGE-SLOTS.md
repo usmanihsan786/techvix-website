@@ -2,7 +2,7 @@
 
 Master image-production checklist. Generated from `src/data/image-slots.js` and the files in `public/images` (it updates itself when you add an image; edit the registry, not this file).
 
-**128 image slots · 85 present · 43 missing**
+**128 image slots · 88 present · 40 missing**
 
 ## Homepage carousel
 
@@ -40,13 +40,13 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Contact | 1 | 0 | 1 |
 | 404 page | 1 | 0 | 1 |
 | Industry · Trucking & Freight | 2 | 1 | 1 |
-| Industry · Accounting & Bookkeeping | 2 | 0 | 2 |
-| Industry · Property Management | 2 | 0 | 2 |
-| Industry · Staffing & Recruiting | 2 | 0 | 2 |
+| Industry · Accounting & Bookkeeping | 2 | 1 | 1 |
+| Industry · Property Management | 2 | 1 | 1 |
+| Industry · Staffing & Recruiting | 2 | 1 | 1 |
 | Industries overview | 1 | 1 | 0 |
 | Real problems we solve | 1 | 0 | 1 |
 | Legacy modernization | 2 | 0 | 2 |
-| **Total** | **128** | **85** | **43** |
+| **Total** | **128** | **88** | **40** |
 
 ---
 
@@ -2730,7 +2730,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Hero background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2778,7 +2778,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Hero background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2826,7 +2826,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Hero background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|

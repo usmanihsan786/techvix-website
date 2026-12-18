@@ -164,6 +164,9 @@ export function credits() {
     ['tablet-pos', 'Blake Wisz', 'person-holding-smartphone-beside-tablet-computer-Xn5FbEM9564'],
     ['control-room', 'Miha Meglic', 'a-control-room-with-a-desk-and-two-chairs-p7Bfwn_VKRQ'],
     ['network-cabling', 'Kirill Sh', 'fiber-optic-cables-in-network-switch-eVWWr6nmDf8'],
+    ['/images/industries/accounting-bookkeeping/hero.webp', 'Kelly Sikkema', 'person-reviewing-documents-with-calculator-and-laptop-0oZpRxG5Hkk'],
+    ['/images/industries/property-management/hero.webp', 'Alexandre Lallemand', 'brown-concrete-building-under-blue-sky-during-daytime-3I8Jv3-TNro'],
+    ['/images/industries/staffing-recruiting/hero.webp', 'Vitaly Gariev', 'woman-in-suit-interviews-man-across-table-Hl1HIQ0fmQk'],
   ];
   return {
     title: 'Image credits | Techvix',
@@ -173,7 +176,7 @@ export function credits() {
     html: `
 <section class="inh" data-theme="light"><div class="wrap"><h1 class="inh__t" data-split="hero">Image credits</h1><p class="inh__lead" data-hero-fade>Photography is used under the Unsplash License. Technology logos are trademarks of their respective owners, sourced from the open-source Devicon and Simple Icons projects.</p></div></section>
 <section class="section"><div class="wrap"><div class="cred">${rows
-      .map(([f, n, h]) => `<a class="cred__r" href="https://unsplash.com/photos/${h}" target="_blank" rel="noopener"><img src="/images/${f}.jpg" alt="" loading="lazy"><span><b>${n}</b><small>Unsplash</small></span></a>`)
+      .map(([f, n, h]) => `<a class="cred__r" href="https://unsplash.com/photos/${h}" target="_blank" rel="noopener"><img src="${f.startsWith('/') ? f : `/images/${f}.jpg`}" alt="" loading="lazy"><span><b>${n}</b><small>Unsplash</small></span></a>`)
       .join('')}</div></div></section>`,
   };
 }
