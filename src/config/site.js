@@ -6,7 +6,7 @@ export const SITE = {
   url: 'https://techvix.us',
   tagline: 'Built to Solve.',
   message: 'Software and AI that remove the manual work slowing your business down.',
-  email: 'usman@techvix.us',
+  email: 'hello@techvix.us',
   // 15-minute call booking link (Cal.com or Calendly)
   bookingUrl: '{{BOOKING_URL}}',
   // e.g. https://wa.me/92XXXXXXXXXX
