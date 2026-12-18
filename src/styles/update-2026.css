@@ -304,3 +304,24 @@ a.bld__c:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--
   .hxs--hero .hero--v2 .hero__copy { min-width: 0; max-width: 100%; }
   .hxs--hero .hero--v2 .hero__actions { flex-wrap: wrap; }
 }
+
+/* Techvix TMS block on phones: the dispatch-board mockup keeps its desktop height (~430px) while its
+   frame shrinks to ~240px, so it spilled over the "We built it for trucking" line below. Give the frame
+   a taller shape and crop the mockup inside it (screens cropped at the bottom read naturally). */
+@media (max-width: 760px) {
+  .tms__vis { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r-xl); }
+  .tms__bw { width: 82%; }
+  .tms__ph { width: 38%; }
+}
+
+/* Support page step tabs: snap to each tab when swiped, like the site's other swipe strips */
+.hp__tabs { scroll-snap-type: x mandatory; }
+.hp__tab { scroll-snap-align: start; }
+
+/* Phones: text links (footer contact, service links, "See how", app policy links) were ~22-29px tall, under
+   the ~40px a fingertip needs. An invisible ::before layer extends each link's tappable area by 9px above
+   and below, so nothing moves or changes visually. */
+@media (max-width: 767px) {
+  :is(.footer a, .link, main a[href^="/apps/"], .pil__t a, .who__note a, .prb a):not(.btn) { position: relative; }
+  :is(.footer a, .link, main a[href^="/apps/"], .pil__t a, .who__note a, .prb a):not(.btn)::before { content: ''; position: absolute; inset: -9px -4px; }
+}

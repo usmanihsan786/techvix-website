@@ -166,7 +166,11 @@ export const requestsTable = (rows = 5, hi = -1, override = null) => `
 export const dispatchApp = () => appShell('Dispatch board', jobsTable(5), 1);
 
 /* ---------- Route map ---------- */
-export const routeMap = (id = 'rm') => `
+// Every drawn copy gets its own ids: the same map appears several times per page, and SVG references
+// (url(#…)) resolve to the first matching id in the document, which may sit in a hidden slide or menu.
+let uidN = 0;
+const uid = (p) => `${p}-${(++uidN).toString(36)}`;
+export const routeMap = (base = 'rm') => { const id = uid(base); return `
 <div class="ui rmap">
   <svg viewBox="0 0 400 260" class="rmap__svg" aria-hidden="true">
     <defs><pattern id="${id}-g" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="currentColor" stroke-opacity=".08"/></pattern></defs>
@@ -181,7 +185,7 @@ export const routeMap = (id = 'rm') => `
   </svg>
   <span class="rmap__lbl rmap__lbl--a">${uiIcon('pin')}Pickup · Dallas, TX</span>
   <span class="rmap__lbl rmap__lbl--b">${uiIcon('pin')}Drop · Memphis, TN</span>
-</div>`;
+</div>`; };
 
 /* ---------- Driver app (phone screen) ---------- */
 // photo: image slot for the proof-of-delivery photo on the 'offline' screen
@@ -272,6 +276,7 @@ export const flowChips = (steps) => `<ol class="fchips" data-fchips>${steps.map(
 /* ---------- Integration hub ---------- */
 export const hub = (items = [['hubspot', 'CRM'], ['quickbooks', 'Accounting'], ['msgraph', 'Microsoft 365'], ['stripe', 'Payments'], ['shopify', 'Commerce'], ['sqlserver', 'Database'], ['azure', 'Cloud'], ['rest', 'Partner API']]) => {
   const n = items.length;
+  const hid = uid('hub');
   const pts = items.map((_, i) => {
     const a = (i / n) * Math.PI * 2 - Math.PI / 2;
     return [300 + Math.cos(a) * 230, 300 + Math.sin(a) * 230];
@@ -281,8 +286,8 @@ export const hub = (items = [['hubspot', 'CRM'], ['quickbooks', 'Accounting'], [
   <svg viewBox="0 0 600 600" class="hub__svg" aria-hidden="true">
     <circle cx="300" cy="300" r="230" class="hub__ring"/>
     <circle cx="300" cy="300" r="150" class="hub__ring hub__ring--2"/>
-    ${pts.map(([x, y], i) => `<path id="hub-p${i}" d="M300 300 L${x.toFixed(1)} ${y.toFixed(1)}" class="hub__spoke" data-draw/>`).join('')}
-    ${pts.map((_, i) => `<circle r="4" class="hub__pulse" data-pulse="hub-p${i}"/>`).join('')}
+    ${pts.map(([x, y], i) => `<path id="${hid}-p${i}" d="M300 300 L${x.toFixed(1)} ${y.toFixed(1)}" class="hub__spoke" data-draw/>`).join('')}
+    ${pts.map((_, i) => `<circle r="4" class="hub__pulse" data-pulse="${hid}-p${i}"/>`).join('')}
   </svg>
   <div class="hub__core"><span class="hub__coreic">${mark('light')}</span><b>Your business</b><small>one connected system</small></div>
   ${items
