@@ -1,4 +1,5 @@
 import { btn, eyebrow, ctaBand, arrowRight, arrow, pageHero } from '../components/ui.js';
+import { SITE, EXT, mailto, bookAttrs, hasBooking, hasWhatsapp } from '../config/site.js';
 import { slotImg } from '../components/image-slot.js';
 import { INSIGHTS, insightBySlug } from '../data/insights.js';
 import { SERVICES } from '../data/services.js';
@@ -82,11 +83,20 @@ export function article({ slug }) {
   };
 }
 
+export const CONTACT_INDUSTRIES = ['Trucking & Freight', 'Accounting & Bookkeeping', 'Property Management', 'Staffing & Recruiting', 'Retail & Ecommerce', 'Healthcare', 'Professional Services', 'Other'];
+export const CONTACT_HELP = ['AI & Automation', 'Custom Software', 'Web App', 'Mobile App', 'Website / Ecommerce', 'Integrations', 'Legacy modernization', 'Not sure yet'];
+export const CONTACT_START = ['Free call first', 'Automation Audit (from $300)', 'Pilot project', 'Full project'];
+const BUDGETS = ['Under $2k', '$2k–$5k', '$5k–$10k', '$10k–$25k', '$25k+', 'Not sure yet'];
+const TIMELINES = ['As soon as possible', 'Within 1–3 months', '3–6 months', 'Just exploring'];
+
+const ic = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const options = (list, placeholder) => `<option value="">${placeholder}</option>${list.map((o) => `<option>${o}</option>`).join('')}`;
+const err = (name) => `<small class="fld__err" id="err-${name}" data-err="${name}"></small>`;
+
 export function contact() {
-  const opts = ['Website / Ecommerce', 'Web App', 'Mobile App', 'Custom Software', 'AI / Automation', 'API / Integration', 'Cloud / DevOps', 'Not Sure Yet'];
   return {
     title: 'Contact | Techvix',
-    description: 'What problem are we solving? Tell Techvix what is slowing your business down.',
+    description: 'What problem are we solving? Describe it in your own words. We reply within one US business day, personally.',
     theme: 'dark',
     mount: 'contact',
     html: `
@@ -96,32 +106,44 @@ export function contact() {
     <div class="ct__copy">
       <span data-hero-fade>${eyebrow('Contact', 'on-dark')}</span>
       <h1 class="ct__t" data-split="hero">What problem are we solving?</h1>
-      <p class="ct__lead" data-hero-fade>Describe what is slowing your business down, in your own words. No technical language needed. We read every message and reply personally.</p>
+      <p class="ct__lead" data-hero-fade>Describe it in your own words. We reply within one US business day, personally.</p>
       <ol class="ct__steps" data-hero-fade>
         <li><span class="mono">01</span><div><b>You tell us the problem</b><small>A few sentences are enough to start.</small></div></li>
         <li><span class="mono">02</span><div><b>We ask the right questions</b><small>A short conversation to understand the work.</small></div></li>
         <li><span class="mono">03</span><div><b>You get an honest recommendation</b><small>What to build, what it takes, or whether you need us at all.</small></div></li>
       </ol>
     </div>
-    <form class="form" data-contact-form novalidate data-hero-fade>
-      <fieldset class="form__set">
-        <legend class="form__lg">What do you need help with?</legend>
-        <div class="form__chips">${opts.map((o, i) => `<label class="chip"><input type="radio" name="topic" value="${o}" ${i === 7 ? 'checked' : ''}><span>${o}</span></label>`).join('')}</div>
-      </fieldset>
-      <div class="form__grid">
-        <label class="fld"><span>Name</span><input name="name" autocomplete="name" required></label>
-        <label class="fld"><span>Business Email</span><input name="email" type="email" autocomplete="email" required></label>
-        <label class="fld"><span>Company</span><input name="company" autocomplete="organization"></label>
-        <label class="fld"><span>Budget</span><select name="budget"><option value="">Select a range</option><option>Under $10k</option><option>$10k – $25k</option><option>$25k – $50k</option><option>$50k – $100k</option><option>$100k+</option><option>Not sure yet</option></select></label>
-        <label class="fld fld--full"><span>Timeline</span><select name="timeline"><option value="">When do you need this?</option><option>As soon as possible</option><option>Within 1–3 months</option><option>Within 3–6 months</option><option>6+ months / exploring</option></select></label>
-        <label class="fld fld--full"><span>Message</span><textarea name="message" rows="5" required placeholder="What is slowing your business down? What have you tried so far?"></textarea></label>
-      </div>
-      <input type="text" name="website" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="form__foot">
-        <button class="btn btn--primary" type="submit" data-magnetic><span class="btn__label">Tell Us Your Problem</span><span class="btn__ic">${arrow()}</span></button>
-        <p class="form__status" data-form-status role="status" aria-live="polite"></p>
-      </div>
-    </form>
+    <div class="ct__side" data-hero-fade>
+      <ul class="ct__opts" aria-label="Other ways to reach us">
+        ${hasBooking() ? `<li><a ${bookAttrs()}>${ic('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4')}<b>Book a 15-min call</b><small>Pick a time that suits you</small></a></li>` : ''}
+        <li><a href="${mailto}">${ic('M3 6h18v12H3zM3 7l9 6 9-6')}<b>Email</b><small>${SITE.email}</small></a></li>
+        ${hasWhatsapp() ? `<li><a href="${SITE.whatsappUrl}" ${EXT}>${ic('M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.4zM9.5 9.5c.5 2 2 3.5 4 4')}<b>WhatsApp</b><small>Message us directly</small></a></li>` : ''}
+      </ul>
+      <form class="form" data-contact-form novalidate>
+        <div class="form__grid">
+          <label class="fld"><span>Name <i aria-hidden="true">*</i></span><input name="name" autocomplete="name" required aria-describedby="err-name">${err('name')}</label>
+          <label class="fld"><span>Work email <i aria-hidden="true">*</i></span><input name="email" type="email" autocomplete="email" required aria-describedby="err-email">${err('email')}</label>
+          <label class="fld"><span>Company <i aria-hidden="true">*</i></span><input name="company" autocomplete="organization" required aria-describedby="err-company">${err('company')}</label>
+          <label class="fld"><span>Industry <i aria-hidden="true">*</i></span><select name="industry" required aria-describedby="err-industry">${options(CONTACT_INDUSTRIES, 'Select your industry')}</select>${err('industry')}</label>
+        </div>
+        <fieldset class="form__set">
+          <legend class="form__lg">What do you need help with? <small>(optional, pick any)</small></legend>
+          <div class="form__chips">${CONTACT_HELP.map((o) => `<label class="chip"><input type="checkbox" name="help" value="${o}"><span>${o}</span></label>`).join('')}</div>
+        </fieldset>
+        <div class="form__grid">
+          <label class="fld"><span>Starting point</span><select name="start">${options(CONTACT_START, 'Select one (optional)')}</select></label>
+          <label class="fld"><span>Budget</span><select name="budget">${options(BUDGETS, 'Select a range (optional)')}</select></label>
+          <label class="fld fld--full"><span>Timeline</span><select name="timeline">${options(TIMELINES, 'When do you need this? (optional)')}</select></label>
+          <label class="fld fld--full"><span>What’s slowing you down? <i aria-hidden="true">*</i></span><textarea name="message" rows="5" required aria-describedby="err-message" placeholder="e.g. We retype 200 invoices a month into QuickBooks"></textarea>${err('message')}</label>
+        </div>
+        <input type="text" name="website" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form__foot">
+          <button class="btn btn--primary" type="submit" data-magnetic><span class="btn__label">Send my problem</span><span class="btn__ic">${arrow()}</span></button>
+          <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+        </div>
+        <p class="form__req"><i aria-hidden="true">*</i> Required</p>
+      </form>
+    </div>
   </div>
 </section>`,
   };
@@ -142,6 +164,9 @@ export function credits() {
     ['tablet-pos', 'Blake Wisz', 'person-holding-smartphone-beside-tablet-computer-Xn5FbEM9564'],
     ['control-room', 'Miha Meglic', 'a-control-room-with-a-desk-and-two-chairs-p7Bfwn_VKRQ'],
     ['network-cabling', 'Kirill Sh', 'fiber-optic-cables-in-network-switch-eVWWr6nmDf8'],
+    ['/images/industries/accounting-bookkeeping/hero.webp', 'Kelly Sikkema', 'person-reviewing-documents-with-calculator-and-laptop-0oZpRxG5Hkk'],
+    ['/images/industries/property-management/hero.webp', 'Alexandre Lallemand', 'brown-concrete-building-under-blue-sky-during-daytime-3I8Jv3-TNro'],
+    ['/images/industries/staffing-recruiting/hero.webp', 'Vitaly Gariev', 'woman-in-suit-interviews-man-across-table-Hl1HIQ0fmQk'],
   ];
   return {
     title: 'Image credits | Techvix',
@@ -151,7 +176,7 @@ export function credits() {
     html: `
 <section class="inh" data-theme="light"><div class="wrap"><h1 class="inh__t" data-split="hero">Image credits</h1><p class="inh__lead" data-hero-fade>Photography is used under the Unsplash License. Technology logos are trademarks of their respective owners, sourced from the open-source Devicon and Simple Icons projects.</p></div></section>
 <section class="section"><div class="wrap"><div class="cred">${rows
-      .map(([f, n, h]) => `<a class="cred__r" href="https://unsplash.com/photos/${h}" target="_blank" rel="noopener"><img src="/images/${f}.jpg" alt="" loading="lazy"><span><b>${n}</b><small>Unsplash</small></span></a>`)
+      .map(([f, n, h]) => `<a class="cred__r" href="https://unsplash.com/photos/${h}" target="_blank" rel="noopener"><img src="${f.startsWith('/') ? f : `/images/${f}.jpg`}" alt="" loading="lazy"><span><b>${n}</b><small>Unsplash</small></span></a>`)
       .join('')}</div></div></section>`,
   };
 }

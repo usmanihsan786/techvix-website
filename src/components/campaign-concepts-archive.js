@@ -1,5 +1,5 @@
 // ARCHIVE: retired homepage campaign concepts (not rendered anywhere).
-// Original TruxPilot staircase, Field Owner OS, Estimate Recovery, Job-to-Cash, Customer Status Hub and
+// Original Techvix TMS staircase, Field Owner OS, Estimate Recovery, Job-to-Cash, Customer Status Hub and
 // Operations Watch slides, kept as internal concepts for possible future solution pages.
 // Their styles live in src/styles/hero-campaigns.css, which is no longer imported.
 // The live homepage carousel is built in src/components/real-problems.js.
@@ -18,7 +18,7 @@ const kicker = (n, text) => `<p class="rpk mono"><span>${String(n).padStart(2, '
 const sol = (kind, name) => `<p class="rpso"><span class="mono">${kind}</span><b>${name}</b></p>`;
 const example = (t = 'Example') => `<span class="rpx mono">${t}</span>`;
 
-/* ================= 02 TruxPilot: staircase headline + transit-line workflow ================= */
+/* ================= 02 Techvix TMS: staircase headline + transit-line workflow ================= */
 export function trux() {
   const stations = [
     ['Dispatch', 'Load planned and assigned'],
@@ -29,7 +29,7 @@ export function trux() {
   ];
   const doc = (t, s) => `<div class="c1__doc"><b>${t}</b><small>${s}</small><i></i><i></i><i></i></div>`;
   const scenes = [
-    `<div class="c1__scene c1__scene--dispatch" data-cur="0">${browser('TruxPilot · Dispatch', dispatchApp())}</div>`,
+    `<div class="c1__scene c1__scene--dispatch" data-cur="0">${browser('Techvix TMS · Dispatch', dispatchApp())}</div>`,
     `<div class="c1__scene c1__scene--phone" data-cur="1">${phone(driverScreen('job'))}<div class="c1__note ui">${uiIcon('bell')}<span><small>Pushed to D-104</small><b>TX-2048 · Dallas → Memphis</b></span></div></div>`,
     `<div class="c1__scene c1__scene--phone" data-cur="2">${phone(`<div class="ui c1pod"><div class="c1pod__h"><small>TX-2048 · Memphis, TN</small><b>Proof of delivery</b></div><div class="c1pod__row"><span>Pallets</span><b>22 / 22</b></div><div class="c1pod__row"><span>Received by</span><b>Dock 4</b></div><div class="c1pod__sig"><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M5 30c10-20 18-22 20-8s10 4 16-6 8 16 18 8 12-14 20-6 14 6 36-2" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="c1pod__btn">${check()}Delivered 2:14 PM</div></div>`)}</div>`,
     `<div class="c1__scene c1__scene--docs ui" data-cur="3">${doc('Bill of lading', 'Signed at pickup')}${doc('Proof of delivery', 'Signed at Dock 4')}${doc('Rate confirmation', 'Matched to load')}<span class="c1__filed">${check()}Filed to load TX-2048</span></div>`,
@@ -40,7 +40,7 @@ export function trux() {
   ${slot('hero-s2-freight-dusk', 'rps--bg c1__slot')}
   <div class="c1__shade" aria-hidden="true"></div>
   <div class="rpp__in c1">
-    ${kicker(2, 'Trucking &amp; logistics · TruxPilot')}
+    ${kicker(2, 'Trucking &amp; logistics · Techvix TMS')}
     <div class="c1__top">
       <h2 class="c1__t">
         ${L('Dispatch.', 'c1__w c1__w--1', 'data-cur="0"')}
@@ -57,7 +57,7 @@ export function trux() {
       <p class="c1__one">${L('One')}${L('<em class="o">connected</em>')}${L('operation.')}</p>
       <div class="c1__cta">
         <p class="rpp__lead">Dispatch, driver app, proof of delivery, documents and billing, engineered as one system instead of five disconnected tools.</p>
-        <div class="c1__btns">${sol('Techvix product concept', 'TruxPilot')}${btn('Explore TruxPilot', '/work/truxpilot', 'primary')}</div>
+        <div class="c1__btns">${sol('Techvix product concept', 'Techvix TMS')}${btn('Explore Techvix TMS', '/work/techvix-tms', 'primary')}</div>
       </div>
     </div>
   </div>`;

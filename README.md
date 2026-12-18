@@ -18,6 +18,10 @@ npm run preview    # serve dist/ on http://localhost:4173
 | `VITE_FORM_ENDPOINT` | URL the contact form POSTs JSON to (Formspree, a serverless function, etc.). Until it is set, the form validates but tells the visitor it is not connected. |
 | `SITE_URL` | Production origin, e.g. `https://techvix.com`. When set, `dist/sitemap.xml` is generated. |
 
+## Contact values and placeholders
+
+Booking link, WhatsApp, email, LinkedIn, founder photo and the Techvix TMS status badge live in `src/config/site.js`. Search for `{{BOOKING_URL}}` and `{{WHATSAPP_URL}}` and replace them there before launch (until then booking buttons go to the contact form and WhatsApp links are hidden). The founder photo is `public/brand/founder.webp`.
+
 ## Structure
 
 ```
@@ -34,7 +38,7 @@ public/images  photography (Unsplash License, credited at /credits)
 public/logos   technology logos (Devicon, Simple Icons)
 ```
 
-Routes: `/`, `/services`, `/services/<10 slugs>`, `/work`, `/work/truxpilot`, `/work/ai-operations-platform`, `/about`, `/insights`, `/insights/<6 slugs>`, `/contact`, `/credits`.
+Routes: `/`, `/services`, `/services/<10 slugs>`, `/industries/<4 slugs>`, `/problems`, `/legacy-modernization`, `/work`, `/work/techvix-tms` (old `/work/truxpilot` redirects), `/work/ai-operations-platform`, `/about`, `/insights`, `/insights/<6 slugs>`, `/contact`, `/credits`.
 
 ## Deploying
 
@@ -42,4 +46,4 @@ Any static host works. Serve `dist/`, and fall back to `/404.html` for unknown p
 
 ## Content rules
 
-No invented clients, testimonials, metrics, team size, years or addresses. TruxPilot and the AI Operations Platform are labelled as concept / product case studies, and their outcomes are written as design goals.
+No invented clients, testimonials, metrics, team size, years or addresses. Techvix TMS and the AI Operations Platform are labelled as concept / product case studies, and their outcomes are written as design goals.

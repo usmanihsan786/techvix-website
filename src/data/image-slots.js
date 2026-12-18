@@ -36,7 +36,7 @@ const ARTICLES = [
   ['why-disconnected-tools-get-expensive', 'Why disconnected tools get expensive', 'someone re-typing data between several applications'],
   ['how-to-identify-processes-worth-automating', 'How to identify processes worth automating', 'a team mapping a repetitive process on a whiteboard'],
 ];
-const WORK = [['truxpilot', 'TruxPilot', 'trucking dispatch and drivers'], ['ai-operations-platform', 'AI Operations Platform', 'a support/operations team with AI-assisted email']];
+const WORK = [['truxpilot', 'Techvix TMS', 'trucking dispatch and drivers'], ['ai-operations-platform', 'AI Operations Platform', 'a support/operations team with AI-assisted email']];
 const CTA = 'Heading, lead and two buttons centred over the image (image shown at 80% opacity on navy).';
 
 /* ------------------------------ Homepage (after the carousel) ------------------------------ */
@@ -91,7 +91,7 @@ for (const [slug, name, subject] of WORK) {
   add({ id: `work-${slug}-hero`, page: `Case study · ${name}`, section: 'Case study hero', name: 'Hero background', path: `/images/work/${slug}/hero.webp`, aspect: '16:9', master: '2880×1620', subject: `Hero photograph for the ${name} case study: ${subject}.`, overlay: 'Title and summary (image at 55% opacity).', tone: 'dark', place: 'corner' });
   add({ id: `work-${slug}-cta`, page: `Case study · ${name}`, section: 'Closing CTA', name: 'CTA background', path: `/images/work/${slug}/cta.webp`, aspect: '16:9', master: '2880×1620', subject: `Calm, dark photo related to ${name}.`, overlay: CTA, tone: 'dark', place: 'corner' });
 }
-add({ id: 'work-truxpilot-pod-photo', page: 'Case study · TruxPilot', section: 'Driver app · proof of delivery screen', name: 'Proof-of-delivery photo', path: '/images/work/truxpilot/pod-photo.webp', aspect: '2:1', master: '1200×600', tiny: true, subject: 'Photo a driver takes on delivery: pallets at a loading dock.', overlay: 'Coded driver-app screen around it.', show: 'TruxPilot case study and the /services portfolio carousel' });
+add({ id: 'work-truxpilot-pod-photo', page: 'Case study · Techvix TMS', section: 'Driver app · proof of delivery screen', name: 'Proof-of-delivery photo', path: '/images/work/truxpilot/pod-photo.webp', aspect: '2:1', master: '1200×600', tiny: true, subject: 'Photo a driver takes on delivery: pallets at a loading dock.', overlay: 'Coded driver-app screen around it.', show: 'Techvix TMS case study and the /services portfolio carousel' });
 
 /* ------------------------------ About ------------------------------ */
 for (const [k, label, subject] of [['problem', 'Problem', 'an operation under pressure'], ['think', 'Think', 'mapping a workflow at a whiteboard'], ['build', 'Build', 'engineers building software'], ['solve', 'Solve', 'a calm, working operation after launch']])
@@ -133,6 +133,21 @@ P('devops-deployment-team', DO, 'The problems we solve', 'Deployment team', `${S
 P('support-engineer', SU, 'Hero', 'Support engineer', `${SV('support-maintenance')}/support-engineer.webp`, '5:4', '2000×1600', 'A support engineer maintaining a live product, in contact with a client.', { overlay: 'Small coded response-time chart (lower-left).' });
 P('support-team-review', SU, 'The problems we solve', 'Team review', `${SV('support-maintenance')}/team-review.webp`, '4:3', '1600×1200', 'A team reviewing issues and priorities for a product after launch.');
 P('support-platform-care', SU, 'What we build', 'Platform care', `${SV('support-maintenance')}/platform-care.webp`, '5:4', '2000×1600', 'Engineers carefully updating and improving a live platform (long-term partnership).', { tone: 'dark' });
+
+/* ------------------------------ Industry, problems and legacy pages (Dec 2026) ------------------------------ */
+for (const [slug, name, subject] of [
+  ['trucking-freight', 'Trucking & Freight', 'a dispatcher or driver at work: trucks at a dock, a dispatch desk'],
+  ['accounting-bookkeeping', 'Accounting & Bookkeeping', 'a bookkeeper reviewing statements and receipts at a calm desk'],
+  ['property-management', 'Property Management', 'a property manager or maintenance visit at a rental building'],
+  ['staffing-recruiting', 'Staffing & Recruiting', 'a recruiter reviewing candidates or talking with an applicant'],
+]) {
+  add({ id: `industry-${slug}-hero`, page: `Industry · ${name}`, section: 'Hero', name: 'Hero background', path: `/images/industries/${slug}/hero.webp`, aspect: '16:9', master: '2880×1620', subject: `${name}: ${subject}.`, overlay: 'Heading, lead and buttons on the left (image shown dimmed on navy).', tone: 'dark', place: 'corner' });
+  add({ id: `industry-${slug}-cta`, page: `Industry · ${name}`, section: 'Closing CTA', name: 'CTA background', path: `/images/industries/${slug}/cta.webp`, aspect: '16:9', master: '2880×1620', subject: 'Calm, dark atmospheric workplace scene.', overlay: CTA, tone: 'dark', place: 'corner' });
+}
+add({ id: 'industries-hero', page: 'Industries overview', section: 'Hero', name: 'Hero background', path: '/images/industries/hero.webp', aspect: '16:9', master: '2880×1620', subject: 'Operations teams at work across several industries.', overlay: 'Heading, lead and buttons on the left (image shown dimmed on navy).', tone: 'dark', place: 'corner' });
+add({ id: 'problems-cta', page: 'Real problems we solve', section: 'Closing CTA', name: 'CTA background', path: '/images/problems/cta.webp', aspect: '16:9', master: '2880×1620', subject: 'Calm, dark atmospheric workplace scene.', overlay: CTA, tone: 'dark', place: 'corner' });
+add({ id: 'legacy-hero', page: 'Legacy modernization', section: 'Hero', name: 'Hero background', path: '/images/legacy-modernization/hero.webp', aspect: '16:9', master: '2880×1620', subject: 'An older office PC or server alongside a modern laptop running a web app.', overlay: 'Heading, lead and buttons on the left (image shown dimmed on navy).', tone: 'dark', place: 'corner' });
+add({ id: 'legacy-cta', page: 'Legacy modernization', section: 'Closing CTA', name: 'CTA background', path: '/images/legacy-modernization/cta.webp', aspect: '16:9', master: '2880×1620', subject: 'Calm, dark atmospheric workplace scene.', overlay: CTA, tone: 'dark', place: 'corner' });
 
 export const IMAGE_SLOTS = S;
 export const SLOT = Object.fromEntries(S.map((s) => [s.id, s]));

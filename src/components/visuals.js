@@ -435,12 +435,12 @@ export const syncPanel = () => `
 </div>`;
 
 export const TRUX_SCREENS = {
-  dispatch: () => `<div class="st2 st2--wide">${browser('TruxPilot · Admin', appShell('Dispatch board', jobsTable(5, 0, ['Assigning…', 'grey', '452'])), 'st2__bw')}${assignPop()}</div>`,
+  dispatch: () => `<div class="st2 st2--wide">${browser('Techvix TMS · Admin', appShell('Dispatch board', jobsTable(5, 0, ['Assigning…', 'grey', '452'])), 'st2__bw')}${assignPop()}</div>`,
   driver: () => `<div class="st2 st2--phone">${phone(driverScreen('notify'))}</div>`,
   route: () => `<div class="st2 st2--wide"><div class="ui st2__map">${routeMap('stm')}</div><div class="ui mapcard"><small>Job TX-2048 · D-104</small><b>Dallas, TX → Memphis, TN</b><div class="mapcard__r"><span><small>Status</small><i class="st st--blue">In transit</i></span><span><small>Distance</small><b>452 mi</b></span><span><small>ETA</small><b>4:20 PM</b></span></div></div></div>`,
   status: () => `<div class="st2 st2--phone">${phone(driverScreen('job'))}</div>`,
   mileage: () => `<div class="st2 st2--phone">${phone(driverScreen('earn'))}</div>`,
-  sync: () => `<div class="st2 st2--wide">${browser('TruxPilot · Admin', appShell('Dispatch board', jobsTable(4, 0, ['Delivered', 'green', '452'])), 'st2__bw st2__bw--back')}${syncPanel()}</div>`,
+  sync: () => `<div class="st2 st2--wide">${browser('Techvix TMS · Admin', appShell('Dispatch board', jobsTable(4, 0, ['Delivered', 'green', '452'])), 'st2__bw st2__bw--back')}${syncPanel()}</div>`,
 };
 
 export const classifyPanel = () => `

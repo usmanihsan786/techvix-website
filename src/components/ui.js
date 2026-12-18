@@ -2,6 +2,8 @@ import { SERVICES } from '../data/services.js';
 import { slotImg } from './image-slot.js';
 import { megaMenu, mobileServices } from './mega.js';
 import { socialIcons } from './social-icons.js';
+import { SITE, EXT, mailto, bookAttrs, hasWhatsapp } from '../config/site.js';
+import { INDUSTRIES } from '../data/industries.js';
 
 export const arrow = (cls = '') =>
   `<svg class="ic ${cls}" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -39,6 +41,12 @@ export const maskSlot = (id, alt = '', cls = '', parallax = true) =>
 export const maskImg = (src, alt = '', cls = '', parallax = true) =>
   `<figure class="mimg ${cls}" data-mask><img src="${src}" alt="${alt}" loading="lazy" decoding="async" ${parallax ? 'data-parallax-img' : ''}></figure>`;
 
+const chev = `<svg viewBox="0 0 12 12" class="nav__chev" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+
+// Primary booking button (external, new tab). variant/size follow btn().
+export const bookBtn = (label = 'Book a 15-min call', variant = 'primary', cls = '') =>
+  `<a class="btn btn--${variant} ${cls}" ${bookAttrs()} data-magnetic><span class="btn__label">${label}</span><span class="btn__ic">${arrow()}</span></a>`;
+
 export function nav() {
   return `
 <header class="nav" data-nav>
@@ -48,28 +56,45 @@ export function nav() {
       ${logo('dark', 'nav__logo nav__logo--dark')}
     </a>
     <nav class="nav__links" aria-label="Primary">
+      <div class="nav__drop nav__drop--ind" data-ind-root>
+        <button type="button" class="nav__link" data-nav-link="industries" data-ind-trigger aria-expanded="false" aria-controls="ind-menu">Industries ${chev}</button>
+        <div class="indm" id="ind-menu" data-ind-menu>
+          <ul>
+            ${INDUSTRIES.map((i) => `<li><a href="/industries/${i.slug}" data-ind-item="${i.slug}">${i.name}</a></li>`).join('')}
+            <li class="indm__all"><a href="/industries">All industries ${arrowRight()}</a><a href="/problems">All problems we solve ${arrowRight()}</a></li>
+          </ul>
+        </div>
+      </div>
       <div class="nav__drop" data-mega-root>
-        <a href="/services" class="nav__link" data-nav-link="services" data-mega-trigger aria-haspopup="true" aria-expanded="false" aria-controls="mega-services">Services <svg viewBox="0 0 12 12" class="nav__chev" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></a>
+        <a href="/services" class="nav__link" data-nav-link="services" data-mega-trigger aria-haspopup="true" aria-expanded="false" aria-controls="mega-services">Services ${chev}</a>
         ${megaMenu()}
       </div>
       <a href="/work" class="nav__link" data-nav-link="work">Work</a>
       <a href="/about" class="nav__link" data-nav-link="about">About</a>
       <a href="/insights" class="nav__link" data-nav-link="insights">Insights</a>
+      <a href="/contact" class="nav__link" data-nav-link="contact">Contact</a>
     </nav>
-    <a href="/contact" class="nav__cta btn btn--primary btn--sm" data-magnetic><span class="btn__label">Tell Us Your Problem</span><span class="btn__ic">${arrow()}</span></a>
+    ${bookBtn('Book a 15-min call', 'primary', 'nav__cta btn--sm')}
     <button class="nav__burger" aria-label="Open menu" aria-expanded="false" data-burger><span></span><span></span></button>
   </div>
 </header>
 <div class="mmenu" data-mmenu aria-hidden="true">
   <div class="mmenu__inner">
-    <nav class="mmenu__links">
+    <nav class="mmenu__links" aria-label="Mobile">
+      <div class="macc" data-macc>
+        <button class="macc__btn" type="button" aria-expanded="false" aria-controls="macc-industries" data-macc-btn>Industries<i class="macc__ic" aria-hidden="true"></i></button>
+        <div class="macc__panel" id="macc-industries" data-macc-panel hidden>
+          <div class="macc__g">${INDUSTRIES.map((i) => `<a href="/industries/${i.slug}">${i.name}</a>`).join('')}</div>
+          <a href="/problems" class="macc__all">All problems we solve ${arrowRight()}</a>
+        </div>
+      </div>
       ${mobileServices()}
       <a href="/work">Work</a>
       <a href="/about">About</a>
       <a href="/insights">Insights</a>
       <a href="/contact">Contact</a>
     </nav>
-    ${btn('Tell Us Your Problem', '/contact')}
+    ${bookBtn()}
   </div>
 </div>`;
 }
@@ -80,9 +105,14 @@ export function footer() {
   <div class="footer__top wrap">
     <div class="footer__brand">
       ${logo('light', 'footer__logo')}
-      <p class="footer__tag">Built to Solve.</p>
-      <p class="footer__txt">Websites, ecommerce, custom software, AI automation, mobile apps and connected systems, built around the problems holding your business back.</p>
-      ${btn('Tell Us Your Problem', '/contact')}
+      <p class="footer__tag">${SITE.tagline}</p>
+      <p class="footer__txt">${SITE.message}</p>
+      <ul class="footer__contact">
+        <li><a href="${mailto}">${SITE.email}</a></li>
+        ${hasWhatsapp() ? `<li><a href="${SITE.whatsappUrl}" ${EXT}>WhatsApp</a></li>` : ''}
+        <li><a href="${SITE.linkedinUrl}" ${EXT}>LinkedIn</a></li>
+      </ul>
+      ${bookBtn()}
       ${socialIcons()}
     </div>
     <div class="footer__cols">
@@ -91,13 +121,18 @@ export function footer() {
         ${SERVICES.map((s) => `<a href="/services/${s.slug}">${s.name}</a>`).join('')}
       </div>
       <div>
+        <p class="mono">Industries</p>
+        ${INDUSTRIES.map((i) => `<a href="/industries/${i.slug}">${i.name}</a>`).join('')}
+        <a href="/problems">All problems we solve</a>
+      </div>
+      <div>
         <p class="mono">Company</p>
         <a href="/about">About</a>
         <a href="/work">Work</a>
-        <a href="/work/truxpilot">TruxPilot</a>
-        <a href="/work/ai-operations-platform">AI Operations Platform</a>
+        <a href="/work/techvix-tms">Techvix TMS</a>
         <a href="/insights">Insights</a>
         <a href="/contact">Contact</a>
+        <a href="/legacy-modernization">Legacy modernization</a>
       </div>
     </div>
   </div>
@@ -121,8 +156,8 @@ export function faq(items, tone = '') {
     .join('')}</div>`;
 }
 
-// slot: the image slot for this band's background (src/data/image-slots.js); every page passes its own
-export function ctaBand({ title = 'What problem are we solving?', lead = 'Tell us what is slowing your business down. We will tell you honestly whether and how technology can fix it.', slot } = {}) {
+// Final call to action (closing band on every page). slot: the image slot for its background.
+export function ctaBand({ title = 'What’s slowing your business down?', lead = 'Tell us in plain words. We’ll reply within one US business day with an honest answer, even if the answer is that you don’t need us.', slot } = {}) {
   return `
 <section class="cta" data-theme="dark">
   <div class="cta__bg" data-mask-full>${slotImg(slot, { attrs: 'loading="lazy" data-parallax-img' })}</div>
@@ -131,8 +166,8 @@ export function ctaBand({ title = 'What problem are we solving?', lead = 'Tell u
     <h2 class="cta__title" data-split>${title}</h2>
     <p class="cta__lead" data-reveal>${lead}</p>
     <div class="cta__actions" data-reveal>
-      ${btn('Tell Us Your Problem', '/contact')}
-      ${btn('See Our Work', '/work', 'ghost-light')}
+      ${bookBtn()}
+      ${btn('Tell us your problem', '/contact', 'ghost-light')}
     </div>
   </div>
 </section>`;

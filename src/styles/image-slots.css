@@ -56,3 +56,6 @@ img[data-image-slot] { object-fit: cover; object-position: var(--fp-desktop, 50%
 .islot--checkout { width: 27em; border-radius: 1.4em; background: #fff; --card-l: 30; --card-t: 70; --card-w: 1877; --card-h: 2104; --img-w: 1952; --img-h: 2206; aspect-ratio: var(--card-w) / var(--card-h); }
 .islot--checkout > img { inset: auto; left: calc(var(--card-l) / var(--card-w) * -100%); top: calc(var(--card-t) / var(--card-h) * -100%); width: calc(var(--img-w) / var(--card-w) * 100%); height: calc(var(--img-h) / var(--card-h) * 100%); }
 .islot--checkout.islot--missing { aspect-ratio: auto; height: auto; min-height: 22em; }
+
+/* production: a missing slot renders empty (no path label), so drop the "to-do" outline */
+.islot--missing:empty { border-color: transparent; }

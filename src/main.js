@@ -17,12 +17,14 @@ import './styles/solutions.css';
 import './styles/image-slots.css';
 import './styles/service-photos.css';
 import './styles/mobile.css';
+import './styles/update-2026.css';
 
 import { gsap, ScrollTrigger } from './motion/gsap.js';
 import { resolve } from './routes.js';
 import { nav, footer } from './components/ui.js';
 import { mountCommon, heroIntro } from './motion/common.js';
 import { MOUNTS } from './mounts/index.js';
+import { SITE } from './config/site.js';
 
 document.documentElement.classList.add('js');
 const app = document.getElementById('app');
@@ -41,12 +43,28 @@ function renderShell() {
 
 function setMeta(page) {
   document.title = page.title;
-  const d = document.querySelector('meta[name="description"]');
-  if (d) d.setAttribute('content', page.description);
+  const set = (sel, v) => { const el = document.querySelector(sel); if (el) el.setAttribute('content', v); };
+  set('meta[name="description"]', page.description);
+  set('meta[property="og:title"]', page.title);
+  set('meta[property="og:description"]', page.description);
+  set('meta[property="og:url"]', SITE.url + (page.path === '/' ? '/' : page.path));
+  const can = document.querySelector('link[rel="canonical"]');
+  if (can) can.setAttribute('href', SITE.url + (page.path === '/' ? '/' : page.path));
+  // page-level structured data (FAQPage, …); the Organization block in the shell stays
+  document.querySelectorAll('script[data-page-ld]').forEach((el) => el.remove());
+  (page.jsonLd || []).forEach((obj) => {
+    const el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.dataset.pageLd = '';
+    el.textContent = JSON.stringify(obj);
+    document.head.appendChild(el);
+  });
 }
 
 function renderPage(pathname, { hydrate = false } = {}) {
   const page = resolve(pathname);
+  // moved pages (e.g. /work/techvix-tms): show the new URL in the address bar
+  if (page.path !== (pathname.replace(/\/+$/, '') || '/')) history.replaceState({}, '', page.path + location.search + location.hash);
   const main = document.getElementById('main');
   if (!hydrate) main.innerHTML = page.html;
   main.dataset.pageTheme = page.theme;
@@ -76,6 +94,7 @@ function updateNavState(page) {
   navEl.querySelectorAll('[data-nav-link]').forEach((a) => a.classList.toggle('active', a.dataset.navLink === seg));
   closeMenu();
   closeMega();
+  closeInd();
   const cur = page.path.startsWith('/services/') ? page.path.split('/')[2] : null;
   if (cur) document.querySelectorAll('[data-mega-item]').forEach((i) => i.classList.toggle('is-current', i.dataset.megaItem === cur));
 }
@@ -110,6 +129,7 @@ function setupNav() {
     if (open) gsap.fromTo('.mmenu__links > *, .mmenu .btn', { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.04, duration: 0.6, ease: 'power3.out' });
   });
   setupMega();
+  setupIndustries();
   setupMobileServices();
   // Escape closes the mobile menu and returns focus to the burger
   window.addEventListener('keydown', (e) => {
@@ -163,10 +183,32 @@ function setupMega() {
   });
 }
 
-/* ---------------- Services accordion (mobile drawer) ---------------- */
+/* ---------------- Industries dropdown (desktop) ---------------- */
+let closeInd = () => {};
+function setupIndustries() {
+  const root = document.querySelector('[data-ind-root]');
+  if (!root) return;
+  const trigger = root.querySelector('[data-ind-trigger]');
+  let timer = null;
+  const set = (open) => { clearTimeout(timer); root.classList.toggle('is-open', open); trigger.setAttribute('aria-expanded', String(open)); };
+  closeInd = () => set(false);
+  trigger.addEventListener('click', (e) => (e.pointerType === 'mouse' ? set(true) : set(!root.classList.contains('is-open'))));
+  root.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && set(true));
+  root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') timer = setTimeout(() => set(false), 160); });
+  root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) set(false); });
+  document.addEventListener('pointerdown', (e) => { if (!root.contains(e.target)) set(false); });
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && root.classList.contains('is-open')) { set(false); trigger.focus(); }
+  });
+}
+
+/* ---------------- Industries / Services accordions (mobile drawer) ---------------- */
 function setupMobileServices() {
-  const btn = document.querySelector('[data-macc-btn]');
-  const panel = document.querySelector('[data-macc-panel]');
+  document.querySelectorAll('[data-macc]').forEach(setupAccordion);
+}
+function setupAccordion(root) {
+  const btn = root.querySelector('[data-macc-btn]');
+  const panel = root.querySelector('[data-macc-panel]');
   if (!btn) return;
   btn.addEventListener('click', () => {
     const open = btn.getAttribute('aria-expanded') !== 'true';

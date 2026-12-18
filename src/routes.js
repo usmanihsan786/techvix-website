@@ -7,6 +7,10 @@ import fieldOwner from './pages/solution-field-owner.js';
 import { workIndex, caseStudy } from './pages/work.js';
 import { insightsIndex, article, contact, credits, notFound } from './pages/editorial.js';
 import { appsIndex, appPrivacy, appDeleteAccount } from './pages/legal.js';
+import industry, { industriesIndex } from './pages/industry.js';
+import problems from './pages/problems.js';
+import legacy from './pages/legacy.js';
+import { INDUSTRIES } from './data/industries.js';
 import { APPS } from './data/apps.js';
 import { SERVICES } from './data/services.js';
 import { WORK } from './data/work.js';
@@ -18,6 +22,10 @@ const ROUTES = [
   ['/services/:slug', service],
   ['/work', workIndex],
   ['/work/:slug', caseStudy],
+  ['/industries', industriesIndex],
+  ['/industries/:slug', industry],
+  ['/problems', problems],
+  ['/legacy-modernization', legacy],
   ['/solutions/field-owner-os', fieldOwner],
   ['/about', about],
   ['/insights', insightsIndex],
@@ -29,8 +37,12 @@ const ROUTES = [
   ['/apps/:app/delete-account', appDeleteAccount],
 ];
 
+// Old URLs that moved (permanent redirects; also listed in vercel.json for the server).
+export const REDIRECTS = { '/work/truxpilot': '/work/techvix-tms' };
+
 export function resolve(pathname) {
-  const path = pathname.replace(/\/+$/, '') || '/';
+  const raw = pathname.replace(/\/+$/, '') || '/';
+  const path = REDIRECTS[raw] || raw;
   for (const [pattern, render] of ROUTES) {
     const keys = [];
     const re = new RegExp('^' + pattern.replace(/:(\w+)/g, (_, k) => (keys.push(k), '([^/]+)')) + '$');
@@ -45,8 +57,9 @@ export function resolve(pathname) {
 }
 
 export const ALL_PATHS = [
-  '/', '/services', '/work', '/solutions/field-owner-os', '/about', '/insights', '/contact', '/credits', '/apps',
+  '/', '/services', '/work', '/industries', '/problems', '/legacy-modernization', '/solutions/field-owner-os', '/about', '/insights', '/contact', '/credits', '/apps',
   ...APPS.flatMap((a) => [`/apps/${a.slug}/privacy`, `/apps/${a.slug}/delete-account`]),
+  ...INDUSTRIES.map((i) => `/industries/${i.slug}`),
   ...SERVICES.map((s) => `/services/${s.slug}`),
   ...WORK.map((w) => `/work/${w.slug}`),
   ...INSIGHTS.map((a) => `/insights/${a.slug}`),

@@ -3,6 +3,7 @@ import { stepPin, signal } from '../motion/common.js';
 import { mountServicesV2 } from './services-v2.js';
 import { mountRealProblems } from './real-problems.js';
 import { mountAgency } from './solutions.js';
+import { SITE, hasBooking } from '../config/site.js';
 
 const $ = (r, s) => r.querySelector(s);
 const $$ = (r, s) => Array.from(r.querySelectorAll(s));
@@ -284,6 +285,30 @@ function techEcosystem(root) {
   signal().addEventListener('abort', () => clearInterval(timer));
 }
 
+// Techvix TMS block: dashboard and phone drift at different speeds as it scrolls past
+function tmsParallax(root) {
+  const vis = $(root, '[data-tms]');
+  if (!vis) return;
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const sc = { trigger: vis, start: 'top bottom', end: 'bottom top', scrub: true };
+    gsap.fromTo($(vis, '.tms__bw'), { y: 70 }, { y: -40, ease: 'none', scrollTrigger: sc });
+    gsap.fromTo($(vis, '.tms__ph'), { y: 160, rotate: 3 }, { y: -90, rotate: -2, ease: 'none', scrollTrigger: { ...sc } });
+  });
+}
+
+// Cards rise in a cascade with a slight tilt (industry cards, pillars, start-small steps)
+function cardCascade(root) {
+  const groups = $$(root, '.who__grid, .pil__grid, .start__grid, .bld__grid');
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    groups.forEach((g) => {
+      const items = [...g.children];
+      gsap.fromTo(items, { autoAlpha: 0, y: 80, rotateX: 8, transformPerspective: 900 }, { autoAlpha: 1, y: 0, rotateX: 0, ease: 'none', stagger: 0.06, scrollTrigger: { trigger: g, start: 'top bottom', end: 'top 55%', scrub: 0.6 } });
+    });
+  });
+}
+
 function mountHome(root) {
   mountRealProblems(root); // first: its pin spacing must exist before later pinned sections measure
   techEcosystem(root);
@@ -292,6 +317,8 @@ function mountHome(root) {
   servicesHorizontal(root);
   processPin(root);
   caseStack(root);
+  tmsParallax(root);
+  cardCascade(root);
 }
 
 /* ===================== SERVICES INDEX ===================== */
@@ -475,6 +502,7 @@ function webApp(root) {
 }
 
 function mountService(root) {
+  cardCascade(root);
   webApp(root);
   mountServicesV2(root);
   sequence(root);
@@ -586,31 +614,65 @@ function mountArticle(root) {
 // Where contact form submissions go. Set VITE_FORM_ENDPOINT (e.g. a Formspree / serverless URL) at build time.
 const FORM_ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || '';
 
+const FIELD_MSG = {
+  name: 'Please tell us your name.',
+  email: 'Please enter a work email we can reply to, like name@company.com.',
+  company: 'Please add your company name.',
+  industry: 'Please choose the closest industry, or “Other”.',
+  message: 'A sentence or two about the problem is enough.',
+};
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
 function mountContact(root) {
   const form = $(root, '[data-contact-form]');
   if (!form) return;
   const status = $(form, '[data-form-status]');
+  const params = new URLSearchParams(location.search);
+  // ?start=audit / ?start=pilot pre-selects the starting point
+  const start = { audit: 'Automation Audit (from $300)', pilot: 'Pilot project', call: 'Free call first', project: 'Full project' }[params.get('start')];
+  if (start) form.elements.start.value = start;
+  // ?service=<slug> (from service pages) pre-ticks the matching help chip
   const map = {
     'websites-ecommerce': 'Website / Ecommerce', 'web-app-development': 'Web App', 'mobile-app-development': 'Mobile App', 'custom-software': 'Custom Software',
-    'ai-automation': 'AI / Automation', 'api-integration': 'API / Integration', 'devops-cloud': 'Cloud / DevOps',
+    'ai-automation': 'AI & Automation', 'api-integration': 'Integrations', 'legacy-modernization': 'Legacy modernization',
   };
-  const pre = map[new URLSearchParams(location.search).get('service')];
-  if (pre) { const r = form.querySelector(`input[value="${pre}"]`); if (r) r.checked = true; }
+  const pre = map[params.get('service')];
+  if (pre) { const c = form.querySelector(`input[name="help"][value="${pre}"]`); if (c) c.checked = true; }
+
+  const check = (f) => {
+    const v = f.value.trim();
+    const ok = !!v && (f.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+    const fld = f.closest('.fld');
+    fld.classList.toggle('is-error', !ok);
+    f.setAttribute('aria-invalid', String(!ok));
+    const msg = fld.querySelector('[data-err]');
+    if (msg) msg.textContent = ok ? '' : FIELD_MSG[f.name] || 'Please complete this field.';
+    return ok;
+  };
+  // re-check a field once the visitor fixes it
+  form.querySelectorAll('[required]').forEach((f) => {
+    const ev = f.tagName === 'SELECT' ? 'change' : 'input';
+    f.addEventListener(ev, () => { if (f.closest('.fld').classList.contains('is-error')) check(f); });
+    f.addEventListener('blur', () => { if (f.value.trim()) check(f); });
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     status.className = 'form__status';
-    const data = Object.fromEntries(new FormData(form));
-    let bad = null;
-    form.querySelectorAll('[required]').forEach((f) => {
-      const ok = f.value.trim() && (f.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value));
-      f.closest('.fld').classList.toggle('is-error', !ok);
-      if (!ok && !bad) bad = f;
-    });
-    if (bad) { bad.focus(); status.textContent = 'Please complete the highlighted fields.'; status.classList.add('is-error'); return; }
-    if (data.website) return; // honeypot
+    const fd = new FormData(form);
+    if (fd.get('website')) return; // honeypot
+    const bad = [...form.querySelectorAll('[required]')].filter((f) => !check(f));
+    if (bad.length) {
+      bad[0].focus();
+      status.textContent = bad.length === 1 ? 'One field needs a quick fix.' : `${bad.length} fields need a quick fix.`;
+      status.classList.add('is-error');
+      return;
+    }
+    const data = Object.fromEntries(fd);
+    data.help = fd.getAll('help').join(', ');
+    delete data.website;
     if (!FORM_ENDPOINT) {
-      status.textContent = 'This form is not accepting submissions yet. Nothing has been sent.';
+      status.textContent = 'This form is not accepting submissions yet. Nothing has been sent. Please email us instead.';
       if (import.meta.env.DEV) console.warn('Contact form: set VITE_FORM_ENDPOINT to enable submissions.');
       status.classList.add('is-error');
       return;
@@ -621,11 +683,12 @@ function mountContact(root) {
     try {
       const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
       if (!res.ok) throw new Error(String(res.status));
+      const first = esc(data.name.trim().split(/\s+/)[0]);
       form.reset();
-      status.textContent = 'Thank you. Your message has been sent, and we will reply personally.';
+      status.innerHTML = `Thanks, ${first}. We’ll reply within one US business day. ${hasBooking() ? `Want to talk sooner? <a href="${SITE.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a 15-minute call</a>.` : ''}`;
       status.classList.add('is-ok');
     } catch {
-      status.textContent = 'Something went wrong sending your message. Please try again.';
+      status.textContent = 'Something went wrong sending your message. Please try again, or email us directly.';
       status.classList.add('is-error');
     } finally {
       btnEl.disabled = false;
@@ -644,5 +707,5 @@ export const MOUNTS = {
   insights: mountInsights,
   article: mountArticle,
   contact: mountContact,
-  basic: () => {},
+  basic: cardCascade,
 };

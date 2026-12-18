@@ -1,5 +1,5 @@
 // Homepage hero carousel: slide 1 is the original "Built to Solve." hero; slides 2–7 are six
-// capability campaigns (TruxPilot, ecommerce, custom software, mobile apps, AI, connected systems),
+// capability campaigns (Techvix TMS, ecommerce, custom software, mobile apps, AI, connected systems),
 // each with its own composition, product UI and a replaceable photograph slot.
 // Workflow stories are GSAP timelines in src/mounts/home-campaigns.js; without JS every slide shows
 // its finished state. Retired campaign concepts live in ./campaign-concepts-archive.js.
@@ -33,22 +33,22 @@ const leadM = (t) => `<p class="cmp-lead-m cmp-fade">${t}</p>`;
 const forLine = (t) => `<p class="cmp-for cmp-fade"><span>For</span>${t}</p>`;
 const CHECK = check();
 
-/* ================= 02 TruxPilot: logistics photograph + dispatch, driver app, proof of delivery ================= */
+/* ================= 02 Techvix TMS: logistics photograph + dispatch, driver app, proof of delivery ================= */
 function trux() {
   const stops = [['Dispatch', 'Load planned and assigned'], ['Driver app', 'Job on the driver’s phone'], ['Route', 'Directions and ETA'], ['Proof of delivery', 'Signed on site'], ['Records', 'Mileage and trip log saved']];
   return `
   <div class="rpp__in t2">
     ${photo('trux', 't2__photo', 'Loaded truck at a distribution dock at dusk')}
     <div class="t2__copy" data-cmp-copy>
-      ${kick(2, 'Trucking &amp; logistics · TruxPilot')}
+      ${kick(2, 'Trucking &amp; logistics · Techvix TMS')}
       <h2 class="t2__h">${L('From dispatch')}${L('to delivery.', 't2__to', 'data-t2-to')}</h2>
       ${lead('Dispatch, the driver app, routes, proof of delivery and mileage records, engineered as one connected system.')}
       ${leadM('Dispatchers, drivers and delivery records in one connected system for logistics teams.')}
       ${forLine('Trucking, freight and logistics operators')}
-      <div class="t2__cta"><p class="cmp-sol cmp-fade"><span>Techvix product concept</span><b>TruxPilot</b></p>${btn('Explore TruxPilot', '/work/truxpilot', 'primary')}</div>
+      <div class="t2__cta"><p class="cmp-sol cmp-fade"><span>Techvix product concept</span><b>Techvix TMS</b></p>${btn('Explore Techvix TMS', '/work/techvix-tms', 'primary')}</div>
     </div>
     <div class="t2__stage" aria-hidden="true">
-      <div class="t2__web" data-t2-web>${browser('app.truxpilot.com · Dispatch', appShell('Dispatch board', jobsTable(5, 0), 1))}</div>
+      <div class="t2__web" data-t2-web>${browser('tms.techvix.us · Dispatch', appShell('Dispatch board', jobsTable(5, 0), 1))}</div>
       <div class="t2__phone" data-t2-phone>${phone(driverScreen('job'))}</div>
       <div class="t2__pod ui" data-t2-pod>
         <div class="t2__podh"><small>TX-2048 · Memphis, TN</small><b>Proof of delivery</b></div>
@@ -287,7 +287,7 @@ const icon = (d, fill = false) => `<svg viewBox="0 0 20 20" aria-hidden="true"><
 
 // Slides 2–7. tone drives the navigation and slideshow-control treatment while the slide is showing.
 export const RP_PANELS = [
-  { key: 'trux', label: 'TruxPilot', tone: 'dark', build: trux },
+  { key: 'trux', label: 'Techvix TMS', tone: 'dark', build: trux },
   { key: 'ecom', label: 'Ecommerce', tone: 'light', build: ecom },
   { key: 'custom', label: 'Custom software', tone: 'light', build: custom },
   { key: 'mobile', label: 'Mobile apps', tone: 'dark', build: mobile },
@@ -297,7 +297,7 @@ export const RP_PANELS = [
 
 // Seconds each slide stays on screen during autoplay (≈5s each; slide 1 is the original "Built to Solve." hero).
 export const HERO_SLIDES = [
-  { label: 'Built to Solve.', dur: 5, tone: 'dark' },
+  { label: 'Less manual work.', dur: 5, tone: 'dark' },
   ...RP_PANELS.map((p) => ({ label: p.label, dur: 5, tone: p.tone })),
 ];
 
