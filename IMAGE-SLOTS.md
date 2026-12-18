@@ -33,7 +33,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | DevOps & Cloud | 4 | 3 | 1 |
 | Support & Maintenance | 5 | 4 | 1 |
 | Work | 4 | 0 | 4 |
-| Case study · TruxPilot | 3 | 0 | 3 |
+| Case study · Techvix TMS | 3 | 0 | 3 |
 | Case study · AI Operations Platform | 2 | 0 | 2 |
 | About | 6 | 5 | 1 |
 | Insights | 7 | 6 | 1 |
@@ -375,7 +375,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Should show | Launch & improve: a team reviewing a live product after launch. |
 | Visible on | Desktop only (hidden on tablet and phone) |
 
-### Case card · TruxPilot
+### Case card · Techvix TMS
 
 - [ ] **MISSING**
 
@@ -394,7 +394,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Rendered mobile (390) | 358×295px |
 | Focal point | desktop `50% 50%` · mobile `50% 50%` |
 | UI over the image | Coded product UI panels on top; image shown at 55% opacity. |
-| Should show | Atmosphere for TruxPilot: trucking dispatch and drivers. |
+| Should show | Atmosphere for Techvix TMS: trucking dispatch and drivers. |
 | Visible on | Desktop, tablet and mobile |
 
 ### Case card · AI Operations Platform
@@ -2161,14 +2161,14 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Should show | Calm, dark workplace scene. |
 | Visible on | Desktop, tablet and mobile |
 
-### TruxPilot · list photo
+### Techvix TMS · list photo
 
 - [ ] **MISSING**
 
 | | |
 |---|---|
 | Page | Work |
-| Section | /work list · TruxPilot |
+| Section | /work list · Techvix TMS |
 | Slot | `work-truxpilot-overview` |
 | Filename | `overview.webp` |
 | File path | `D:\Tech\public\images\work\truxpilot\overview.webp` |
@@ -2180,7 +2180,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Rendered mobile (390) | 358×304px |
 | Focal point | desktop `50% 50%` · mobile `50% 50%` |
 | UI over the image | Coded product visual on top (image at 50% opacity). |
-| Should show | Atmosphere for TruxPilot: trucking dispatch and drivers. |
+| Should show | Atmosphere for Techvix TMS: trucking dispatch and drivers. |
 | Visible on | Desktop, tablet and mobile |
 
 ### AI Operations Platform · list photo
@@ -2207,7 +2207,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ---
 
-## Case study · TruxPilot
+## Case study · Techvix TMS
 
 ### Hero background
 
@@ -2215,7 +2215,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 | | |
 |---|---|
-| Page | Case study · TruxPilot |
+| Page | Case study · Techvix TMS |
 | Section | Case study hero |
 | Slot | `work-truxpilot-hero` |
 | Filename | `hero.webp` |
@@ -2228,7 +2228,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Rendered mobile (390) | 390×841px |
 | Focal point | desktop `50% 50%` · mobile `50% 50%` |
 | UI over the image | Title and summary (image at 55% opacity). |
-| Should show | Hero photograph for the TruxPilot case study: trucking dispatch and drivers. |
+| Should show | Hero photograph for the Techvix TMS case study: trucking dispatch and drivers. |
 | Visible on | Desktop, tablet and mobile |
 
 ### CTA background
@@ -2237,7 +2237,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 | | |
 |---|---|
-| Page | Case study · TruxPilot |
+| Page | Case study · Techvix TMS |
 | Section | Closing CTA |
 | Slot | `work-truxpilot-cta` |
 | Filename | `cta.webp` |
@@ -2250,7 +2250,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Rendered mobile (390) | 390×658px |
 | Focal point | desktop `50% 50%` · mobile `50% 50%` |
 | UI over the image | Heading, lead and two buttons centred over the image (image shown at 80% opacity on navy). |
-| Should show | Calm, dark photo related to TruxPilot. |
+| Should show | Calm, dark photo related to Techvix TMS. |
 | Visible on | Desktop, tablet and mobile |
 
 ### Proof-of-delivery photo
@@ -2259,7 +2259,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 | | |
 |---|---|
-| Page | Case study · TruxPilot |
+| Page | Case study · Techvix TMS |
 | Section | Driver app · proof of delivery screen |
 | Slot | `work-truxpilot-pod-photo` |
 | Filename | `pod-photo.webp` |
@@ -2273,7 +2273,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Focal point | desktop `50% 50%` · mobile `50% 50%` |
 | UI over the image | Coded driver-app screen around it. |
 | Should show | Photo a driver takes on delivery: pallets at a loading dock. |
-| Visible on | TruxPilot case study and the /services portfolio carousel |
+| Visible on | Techvix TMS case study and the /services portfolio carousel |
 
 ---
 

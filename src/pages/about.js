@@ -1,6 +1,7 @@
 import { btn, eyebrow, sectionHead, ctaBand, check, maskSlot, mark } from '../components/ui.js';
 import { slotImg } from '../components/image-slot.js';
 import { CORE_STACK, techTile } from '../data/tech.js';
+import { founder } from '../components/sections.js';
 
 const PTBS = [
   ['Problem', 'Every engagement starts with what is slowing the business down: the process, the people, the cost of the status quo.'],
@@ -31,8 +32,10 @@ export default function about() {
     <span data-hero-fade>${eyebrow('About Techvix', 'on-dark')}</span>
     <h1 class="abh__t" data-split="hero">Technology is valuable only when it solves something.</h1>
     <p class="abh__lead" data-hero-fade>Techvix is a technology company that builds websites, ecommerce, custom software, AI automation, mobile apps and connected systems, always starting from the business problem, never from the technology.</p>
+    <p class="abh__team mono" data-hero-fade>Engineering team in Pakistan, working US business hours.</p>
   </div>
 </section>
+${founder({ id: 'founder' })}
 
 <section class="ptbs" data-ptbs data-theme="dark">
   <div class="ptbs__pin" data-ptbs-pin>

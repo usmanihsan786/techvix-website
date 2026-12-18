@@ -7,7 +7,7 @@ const CONTEXT = {
 };
 
 export function productStory(w, { kicker = 'The workflow', title = w.storyTitle, id = w.slug } = {}) {
-  const screens = w.slug === 'truxpilot' ? TRUX_SCREENS : AI_SCREENS;
+  const screens = w.slug === 'techvix-tms' ? TRUX_SCREENS : AI_SCREENS;
   return `
 <section class="story" data-story data-theme="dark">
   <div class="story__pin" data-story-pin>
@@ -15,7 +15,7 @@ export function productStory(w, { kicker = 'The workflow', title = w.storyTitle,
       <div class="story__head">
         <p class="mono story__k">${kicker}</p>
         <h2 class="story__t">${title}</h2>
-        <p class="story__ctx"><i></i>${CONTEXT[w.slug]}</p>
+        <p class="story__ctx"><i></i>${CONTEXT[w.imgKey || w.slug]}</p>
       </div>
       ${flowLine(w.flow, 'flow--dark flow--story', `st-${id}`)}
       <div class="story__stage">

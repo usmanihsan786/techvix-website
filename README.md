@@ -34,7 +34,7 @@ public/images  photography (Unsplash License, credited at /credits)
 public/logos   technology logos (Devicon, Simple Icons)
 ```
 
-Routes: `/`, `/services`, `/services/<10 slugs>`, `/work`, `/work/truxpilot`, `/work/ai-operations-platform`, `/about`, `/insights`, `/insights/<6 slugs>`, `/contact`, `/credits`.
+Routes: `/`, `/services`, `/services/<10 slugs>`, `/work`, `/work/techvix-tms`, `/work/ai-operations-platform`, `/about`, `/insights`, `/insights/<6 slugs>`, `/contact`, `/credits`.
 
 ## Deploying
 
@@ -42,4 +42,4 @@ Any static host works. Serve `dist/`, and fall back to `/404.html` for unknown p
 
 ## Content rules
 
-No invented clients, testimonials, metrics, team size, years or addresses. TruxPilot and the AI Operations Platform are labelled as concept / product case studies, and their outcomes are written as design goals.
+No invented clients, testimonials, metrics, team size, years or addresses. Techvix TMS and the AI Operations Platform are labelled as concept / product case studies, and their outcomes are written as design goals.

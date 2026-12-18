@@ -1,5 +1,5 @@
 // Before / after scenes for the problem-recognition section and service pages.
-import { browser, spreadsheet, appShell, jobsTable, autoCard, bizSite, hub, chat, uiIcon } from './visuals.js';
+import { browser, spreadsheet, appShell, jobsTable, autoCard, bizSite, hub, chat, uiIcon, phone, driverScreen } from './visuals.js';
 import { techLogo } from '../data/tech.js';
 
 export const beforeAfter = (before, after, { labelA = 'Before', labelB = 'With Techvix', cls = '', end = 30 } = {}) => `
@@ -35,6 +35,7 @@ const leadWait = () => `
 
 export const oldSite = () => `
 <div class="ui old">
+  <span class="old__flag">Before</span>
   <div class="old__top">WELCOME TO OUR WEBSITE!!!</div>
   <div class="old__nav"><u>Home</u> | <u>About Us</u> | <u>Services</u> | <u>Products</u> | <u>Contact</u></div>
   <div class="old__body">
@@ -87,77 +88,115 @@ const genericTool = () => `
 
 const opsApp = () => browser('ops.yourcompany.com', appShell('Orders', jobsTable(4), 0, 'Synced'));
 
+// Hours lost following up by hand
+const chaseList = () => `
+<div class="ui lw">
+  <div class="lw__hd"><b>Still waiting on…</b><span class="tag tag--amber">9 overdue</span></div>
+  ${[['Bank statements · March', 'Asked 4 times'], ['Signed approval · PO 2211', 'Asked 3 times'], ['Invoice #1093 payment', '21 days late'], ['W-9 from new vendor', 'Asked twice']]
+    .map(([t, n]) => `<div class="lw__card"><span class="ib__av">!</span><div><b>${t}</b><small>${n} · by email and phone</small></div></div>`)
+    .join('')}
+  <div class="lw__note">Another afternoon spent chasing.</div>
+</div>`;
+
+// Field teams phoning the office for every update
+const callLog = () => `
+<div class="ui ib ib--repeat">
+  <div class="ib__hd"><b>Office phone · today</b><span class="tag tag--amber">38 calls</span></div>
+  ${['“Where’s my next stop?”', '“Did they sign for it?”', '“What’s the gate code?”', '“Is the job still on?”', '“Where’s my next stop?”']
+    .map((t, i) => `<div class="ib__m"><span class="ib__av">${'DRTMK'[i]}</span><div class="ib__tx"><b>${t}</b><small>Driver / field call</small></div></div>`)
+    .join('')}
+</div>`;
+
+// 10 problems for "What is slowing your business down?" (Before / With Techvix + "See how")
 export const PROBLEMS = [
+  {
+    key: 'paperwork',
+    label: 'Paperwork and data entry',
+    before: 'Someone retypes invoices, statements and forms into your system every day.',
+    with: 'AI reads the document, fills in the data, and your team just checks and approves.',
+    service: 'ai-automation',
+    sceneBefore: taskPile,
+    sceneAfter: () => autoCard('Document intake', [['mail', 'Invoice received'], ['doc', 'Fields read & checked'], ['grid', 'Entered in your system'], ['user', 'Team approves']]),
+  },
   {
     key: 'spreadsheets',
     label: 'Too many spreadsheets',
-    cost: 'Versions conflict, formulas break, and nobody is sure which file is the truth.',
-    build: 'A real system with one database, clear roles, validation and history.',
+    before: 'Five versions of the truth, emailed back and forth.',
+    with: 'One system with live numbers everyone trusts.',
     service: 'custom-software',
-    before: spreadsheet,
-    after: opsApp,
-  },
-  {
-    key: 'manual',
-    label: 'Manual repetitive work',
-    cost: 'Skilled people spend hours re-keying, copying and checking the same things.',
-    build: 'Automations that move, check and file data, and flag only the exceptions.',
-    service: 'ai-automation',
-    before: taskPile,
-    after: () => autoCard('Order intake automation', [['mail', 'Order email received'], ['doc', 'Fields extracted & checked'], ['grid', 'Created in ERP'], ['user', 'Exceptions sent for review']]),
+    sceneBefore: spreadsheet,
+    sceneAfter: opsApp,
   },
   {
     key: 'leads',
     label: 'Slow lead response',
-    cost: 'Leads go cold while they wait in a shared inbox.',
-    build: 'Instant capture, qualification, routing and a personal first reply.',
+    before: 'Leads wait hours for a reply and go to a competitor.',
+    with: 'Every lead gets an instant, personal reply and lands in your CRM.',
     service: 'ai-automation',
-    before: leadWait,
-    after: () => autoCard('New lead workflow'),
-  },
-  {
-    key: 'website',
-    label: 'Outdated website',
-    cost: 'Visitors judge your business by a site that no longer represents it.',
-    build: 'A fast, credible, mobile-first site your team can update.',
-    service: 'websites-ecommerce',
-    before: oldSite,
-    after: () => browser('yourcompany.com', bizSite()),
+    sceneBefore: leadWait,
+    sceneAfter: () => autoCard('New lead workflow'),
   },
   {
     key: 'disconnected',
     label: 'Disconnected systems',
-    cost: 'People become the integration layer between tools that should talk.',
-    build: 'APIs and integrations that keep every system in sync, reliably.',
+    before: 'The same data typed into the CRM, accounting and email.',
+    with: 'Your tools talk to each other. Enter it once.',
     service: 'api-integration',
-    before: broken,
-    after: () => hub(),
+    sceneBefore: broken,
+    sceneAfter: () => hub(),
   },
   {
     key: 'support',
     label: 'Repetitive support',
-    cost: 'The same questions answered by hand, slowly and inconsistently.',
-    build: 'Grounded AI answers with sources, and people in control of what gets sent.',
+    before: 'Your team answers the same questions all day.',
+    with: 'AI drafts answers from your own policies; a person approves.',
     service: 'ai-automation',
-    before: repeatInbox,
-    after: chat,
+    sceneBefore: repeatInbox,
+    sceneAfter: chat,
+  },
+  {
+    key: 'chasing',
+    label: 'Chasing people',
+    before: 'Hours spent following up for documents, approvals and payments.',
+    with: 'Automatic reminders until it’s done, and a dashboard showing what’s missing.',
+    service: 'ai-automation',
+    sceneBefore: chaseList,
+    sceneAfter: () => autoCard('Document chaser', [['mail', 'Reminder sent automatically'], ['doc', 'Client uploads by phone'], ['grid', 'Checklist updated'], ['user', 'You see who’s ready']]),
+  },
+  {
+    key: 'website',
+    label: 'Outdated website',
+    before: 'It looks old and doesn’t bring in business.',
+    with: 'A fast, modern site built to turn visitors into customers.',
+    service: 'websites-ecommerce',
+    sceneBefore: oldSite,
+    sceneAfter: () => browser('yourcompany.com', bizSite()),
   },
   {
     key: 'staff',
-    label: 'Growth requiring more staff',
-    cost: 'Every new customer adds admin, so growth means hiring for paperwork.',
-    build: 'Systems and automation that let volume grow without admin growing with it.',
-    service: 'custom-software',
-    before: () => growth(false),
-    after: () => growth(true),
+    label: 'Growth means hiring',
+    before: 'More customers means more admin staff.',
+    with: 'Automation absorbs the extra work so you grow without adding headcount.',
+    service: 'ai-automation',
+    sceneBefore: () => growth(false),
+    sceneAfter: () => growth(true),
   },
   {
     key: 'fit',
-    label: 'Software that does not fit',
-    cost: 'Workarounds, custom fields nobody understands and data hidden in notes.',
-    build: 'Software designed around your process, not the average company’s.',
+    label: 'Software that doesn’t fit',
+    before: 'You bend your process around off-the-shelf tools.',
+    with: 'Custom software built around how your team works.',
     service: 'custom-software',
-    before: genericTool,
-    after: opsApp,
+    sceneBefore: genericTool,
+    sceneAfter: opsApp,
+  },
+  {
+    key: 'mobile',
+    label: 'No mobile access',
+    before: 'Field teams and drivers call in for every update.',
+    with: 'A simple app that keeps the office and the field in sync.',
+    service: 'mobile-app-development',
+    sceneBefore: callLog,
+    sceneAfter: () => `<div class="probs__phone">${phone(driverScreen('job'))}</div>`,
   },
 ];

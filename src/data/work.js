@@ -3,9 +3,12 @@
 
 export const WORK = [
   {
-    slug: 'truxpilot',
-    name: 'TruxPilot',
-    label: 'Concept / Product Case Study',
+    slug: 'techvix-tms',
+    imgKey: 'truxpilot', // image slot ids keep the original key so existing photos still load
+    name: 'Techvix TMS',
+    heading: 'Techvix TMS + Driver App',
+    label: 'Techvix product, in testing',
+    status: true, // shows the TMS_STATUS badge and a Book a demo button
     industry: 'Trucking & Logistics',
     title: 'One connected system for dispatch, drivers and the road.',
     summary:
@@ -96,5 +99,8 @@ export const WORK = [
     ],
   },
 ];
+
+// Image-slot key for a case study (src/data/image-slots.js)
+export const workImg = (w) => w.imgKey || w.slug;
 
 export const workBySlug = (slug) => WORK.find((w) => w.slug === slug);

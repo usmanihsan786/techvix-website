@@ -1,14 +1,12 @@
-import { btn, eyebrow, sectionHead, arrow, arrowRight, faq, ctaBand, maskImg, check } from '../components/ui.js';
+import { btn, bookBtn, eyebrow, sectionHead, arrow, arrowRight, faq, ctaBand, maskImg, check } from '../components/ui.js';
+import { whoWeHelp, pillars, startSmall, tmsBlock, founder, faqLd } from '../components/sections.js';
 import { slotImg } from '../components/image-slot.js';
 import { heroComposition, flowChips, browser, dispatchApp, phone, driverScreen, inbox, approval, auditLog, sources, chat, routeMap, flowLine, codeWin, uiIcon } from '../components/visuals.js';
 import { PROBLEMS, beforeAfter } from '../components/scenes.js';
 import { SERVICES } from '../data/services.js';
-import { heroCarousel } from '../components/real-problems.js';
-import { WORK } from '../data/work.js';
+import { WORK, workImg } from '../data/work.js';
 import { INSIGHTS } from '../data/insights.js';
 import { CORE_STACK, TECH, techTile, techChip, techLogo } from '../data/tech.js';
-
-const CAPS = ['Websites', 'Ecommerce', 'Custom Software', 'AI Automation', 'Mobile Apps', 'Web Applications', 'Backend Systems', 'APIs', 'Integrations', 'Cloud', 'DevOps', 'QA', 'Maintenance'];
 
 export const PROCESS = [
   ['Understand', 'We start with the problem, not the technology. We talk to the people doing the work, look at the tools and data, and find what is really slowing you down.'],
@@ -29,38 +27,34 @@ const HOME_FAQ = [
   ['Can you work with our existing systems?', 'Yes. Most of our work connects to something that already exists: a database, a CRM, accounting software, Microsoft 365, an ecommerce platform or a legacy application.'],
   ['How do you make AI safe to use?', 'We ground AI in your approved sources, show citations, set confidence thresholds, keep people in the approval loop for anything that matters, and log every step in an audit history.'],
   ['What happens after launch?', 'We offer ongoing support and maintenance: bug fixes, upgrades, monitoring, performance work and new features, so the platform keeps improving.'],
+  ['Do you only work with these industries?', 'No. The industries on this page are examples. We work with any business where people spend time on repetitive work, from retail and healthcare to professional services. If you can describe the problem, we can tell you whether software can fix it.'],
+  ['Where is your team, and how do we communicate?', 'Our engineering team is in Pakistan and works US business hours. You talk directly to the founder by email, video call or WhatsApp, and get a written update every week.'],
+  ['Can we start small?', 'Yes. Most clients start with a free call, then a one-week Automation Audit or a small pilot on real work. You only commit to a bigger project once you’ve seen it working.'],
+  ['Will AI make mistakes with our data?', 'AI suggests, your team approves. Every automation shows where its data came from, logs each step, and sends anything unclear to a person.'],
+  ['Who owns the code and the data?', 'You do. Your data stays in your accounts, and you get the source code and access to everything we build for you.'],
 ];
 
 function hero() {
   return `
-<section class="hero" data-theme="dark" data-hero>
+<section class="hero hero--v2" data-theme="dark" data-hero>
   <div class="hero__bg" aria-hidden="true"><img src="/images/architecture-glass.jpg" alt="" data-hero-img fetchpriority="high"><div class="hero__shade"></div><div class="hero__grid"></div></div>
   <div class="hero__inner wrap">
     <div class="hero__copy">
-      <span data-hero-fade>${eyebrow('Techvix · Software, AI & web engineering', 'on-dark')}</span>
-      <h1 class="hero__title" data-split="hero">Built to <em>Solve.</em></h1>
-      <p class="hero__sub" data-hero-fade>Technology built around the problems holding your business back.</p>
-      <p class="hero__body" data-hero-fade>From websites and ecommerce to custom software, AI automation, mobile apps and connected backend systems, Techvix builds technology around the way your business actually works.</p>
+      <span data-hero-fade>${eyebrow('Custom software &amp; AI automation for US businesses', 'on-dark')}</span>
+      <h1 class="hero__title" data-split="hero">Less manual work. <em>More time to grow.</em></h1>
+      <p class="hero__body" data-hero-fade>We build AI automations, custom software, apps and integrations that take repetitive work off your team, from paperwork and data entry to follow-ups and disconnected systems. You stay in control of every decision.</p>
       <div class="hero__actions" data-hero-fade>
-        ${btn('Tell Us Your Problem', '/contact')}
-        ${btn('See Our Work', '/work', 'ghost-light')}
+        ${bookBtn()}
+        ${btn('See what we’ve built', '/work', 'ghost-light')}
       </div>
+      <ul class="hero__trust" data-hero-fade>
+        <li>${check()}Free 15-minute call</li>
+        <li>${check()}Start with a small pilot</li>
+        <li>${check()}Founder-led team working US business hours</li>
+      </ul>
     </div>
     <div class="hero__visual"><div class="hero__stage" data-stage="640x600">${heroComposition()}</div></div>
   </div>
-  <div class="hero__foot wrap" data-hero-fade>
-    <span class="hero__scroll"><i></i>Scroll</span>
-    <span class="hero__motto"><b>Your problem comes first.</b> Technology comes second.</span>
-  </div>
-</section>`;
-}
-
-function caps() {
-  const row = CAPS.map((c) => `<span class="caps__item">${c}</span><span class="caps__sep" aria-hidden="true"><img src="/brand/techvix-mark-dark.png" alt=""></span>`).join('');
-  return `
-<section class="caps" aria-label="What Techvix builds">
-  <p class="caps__lbl mono">What we build</p>
-  <div class="marquee" data-marquee="60"><div class="marquee__track">${row}${row}</div></div>
 </section>`;
 }
 
@@ -68,7 +62,7 @@ function problems() {
   return `
 <section class="probs section" id="problems" data-problems>
   <div class="wrap">
-    ${sectionHead({ eyebrow: 'Start with the problem', title: 'What is slowing your business down?', lead: 'Pick the one that sounds familiar. Drag the handle to see the difference the right technology makes.' })}
+    ${sectionHead({ eyebrow: 'Start with the problem', title: 'What is slowing your business down?', lead: 'Pick the one that sounds familiar. Drag the handle to compare before and after.' })}
     <div class="probs__wrap">
       <div class="probs__list" role="tablist" aria-label="Business problems">
         ${PROBLEMS.map(
@@ -79,10 +73,10 @@ function problems() {
         ${PROBLEMS.map(
           (p, i) => `
         <div class="probs__panel ${i === 0 ? 'on' : ''}" role="tabpanel" data-prob-panel="${i}" ${i === 0 ? '' : 'hidden'}>
-          <div class="probs__vis">${beforeAfter(`<div class="probs__scene">${p.before()}</div>`, `<div class="probs__scene">${p.after()}</div>`)}</div>
+          <div class="probs__vis">${beforeAfter(`<div class="probs__scene">${p.sceneBefore()}</div>`, `<div class="probs__scene">${p.sceneAfter()}</div>`)}</div>
           <div class="probs__txt">
-            <div><p class="mono probs__k">What it costs you</p><p>${p.cost}</p></div>
-            <div><p class="mono probs__k probs__k--b">What we build</p><p>${p.build}</p></div>
+            <div><p class="mono probs__k">Before</p><p>${p.before}</p></div>
+            <div><p class="mono probs__k probs__k--b">With Techvix</p><p>${p.with}</p></div>
             <a class="link" href="/services/${p.service}">See how ${arrowRight()}</a>
           </div>
         </div>`
@@ -93,48 +87,22 @@ function problems() {
 </section>`;
 }
 
-function services() {
+function why() {
   return `
-<section class="svc" id="services" data-svc>
-  <div class="svc__head wrap">
-    ${sectionHead({ eyebrow: 'Services', title: 'Ten ways we solve.', lead: 'One team across websites, software, AI, mobile, integrations, cloud and ongoing care, so the solution fits the problem instead of the other way around.', align: 'split' })}
-  </div>
-  <div class="svc__nav wrap">
-    <button type="button" class="svc__btn svc__btn--prev" data-svc-prev aria-label="Previous services" aria-controls="svc-rail">${arrowRight()}</button>
-    <button type="button" class="svc__btn" data-svc-next aria-label="Next services" aria-controls="svc-rail">${arrowRight()}</button>
-  </div>
-  <div class="svc__pin" id="svc-rail" data-hscroll data-drag-rail role="region" aria-label="Services" tabindex="-1">
-    <div class="svc__track" data-hscroll-track>
-      ${SERVICES.map(
-        (s) => `
-      <a class="svcc" href="/services/${s.slug}" data-svcc>
-        <div class="svcc__media">${slotImg(`home-service-${s.slug}`, { attrs: 'loading="lazy"' })}<span class="svcc__num">${s.num}</span></div>
-        <div class="svcc__body">
-          <h3 class="svcc__name">${s.name}</h3>
-          <p class="svcc__short">${s.short}</p>
-          <ul class="svcc__tags">${s.builds.slice(0, 4).map((b) => `<li>${b[0]}</li>`).join('')}</ul>
-          <span class="svcc__go">Explore ${arrow()}</span>
-        </div>
-      </a>`
-      ).join('')}
-      <div class="svcc svcc--end">
-        <p class="svcc__endt">Not sure which one you need?</p>
-        <p>Describe the problem. We will tell you what fits, and what does not.</p>
-        ${btn('Tell Us Your Problem', '/contact')}
-      </div>
+<section class="why why--short section" id="why">
+  <div class="wrap">
+    <div class="why__intro">
+      <h2 class="why__statement" data-words>Your problem comes first.<br> <span>Technology comes second.</span></h2>
+      <p class="why__support" data-reveal>We find what is slowing you down, then build the simplest thing that fixes it.</p>
     </div>
   </div>
 </section>`;
 }
 
-function why() {
+function values() {
   return `
-<section class="why section" id="why">
+<section class="why why--values section" id="values" aria-label="How we work with you">
   <div class="wrap">
-    <div class="why__intro">
-      <h2 class="why__statement" data-words>Your problem comes first.<br> <span>Technology comes second.</span></h2>
-      <p class="why__support" data-reveal>We start by understanding what is slowing you down, then build the simplest technology that solves it properly, and keep it working.</p>
-    </div>
     <div class="why__grid">
       <article class="bento bento--glow" data-reveal>
         <div class="bento__glow" aria-hidden="true"><img src="/brand/techvix-mark-glow.jpg" alt="" loading="lazy"></div>
@@ -192,14 +160,14 @@ function process() {
 
 export function caseCard(w, i) {
   const vis =
-    w.slug === 'truxpilot'
+    w.slug === 'techvix-tms'
       ? `<div class="cs__comp cs__comp--trux">
-          <div class="cs__bg">${slotImg(`home-work-${w.slug}`, { attrs: 'loading="lazy" data-parallax-img' })}</div>
-          ${browser('TruxPilot · Admin', dispatchApp(), 'cs__bw')}
+          <div class="cs__bg">${slotImg(`home-work-${workImg(w)}`, { attrs: 'loading="lazy" data-parallax-img' })}</div>
+          ${browser('Techvix TMS · Admin', dispatchApp(), 'cs__bw')}
           ${phone(driverScreen('job'), 'cs__ph')}
         </div>`
       : `<div class="cs__comp cs__comp--ai">
-          <div class="cs__bg">${slotImg(`home-work-${w.slug}`, { attrs: 'loading="lazy" data-parallax-img' })}</div>
+          <div class="cs__bg">${slotImg(`home-work-${workImg(w)}`, { attrs: 'loading="lazy" data-parallax-img' })}</div>
           <div class="ui cs__panel cs__panel--a">${inbox()}</div>
           <div class="ui cs__panel cs__panel--b">${approval()}</div>
           <div class="ui cs__panel cs__panel--c">${auditLog()}</div>
@@ -221,56 +189,24 @@ export function caseCard(w, i) {
 </article>`;
 }
 
-function cases() {
-  return `
-<section class="cases section" id="work">
-  <div class="wrap">
-    ${sectionHead({ eyebrow: 'Case studies', title: 'Problems, rebuilt as products.', lead: 'Two Techvix product case studies, from the operational problem to the system that solves it. Presented as concept and product work, not client claims.' })}
-    <div class="cs__stack">${WORK.map(caseCard).join('')}</div>
-  </div>
-</section>`;
-}
-
-const ECOSYSTEM = [
-  ['Core engineering', ['dotnet', 'aspnetcore', 'csharp', 'angular', 'react', 'typescript', 'javascript'], 1, 52],
-  ['Mobile / platforms', ['flutter', 'ionic', 'wordpress', 'shopify'], -1, 70],
-  ['Data / backend / cloud', ['sqlserver', 'sql', 'mongodb', 'elasticsearch', 'azure', 'aws', 'docker', 'git'], 1, 60],
-  ['Capabilities', ['rest', 'msgraph', 'aiagents', 'rag', 'automation'], -1, 78],
-];
+const STACK_ROW = ['dotnet', 'angular', 'react', 'typescript', 'flutter', 'sqlserver', 'azure', 'aws', 'docker', 'shopify', 'wordpress', 'aiagents'];
 
 function stack() {
-  // Each loop half holds at least 14 tiles (~2,600px+) so the seamless -50% loop never shows an edge, even on very wide screens.
-  const rows = ECOSYSTEM.map(([label, items, dir, speed], i) => {
-    const set = Array.from({ length: Math.ceil(14 / items.length) }, () => items).flat();
-    const tiles = (aria) => set.map((k, j) => `<span class="eco__tile" data-eco-tile ${j >= items.length ? 'data-eco-dup' : ''} ${aria ? 'aria-hidden="true"' : ''}><span class="eco__logo">${techLogo(k)}</span><span class="eco__name">${TECH[k].label}</span></span>`).join('');
-    return `
-    <div class="eco__row" data-eco-row data-dir="${dir}" data-speed="${speed}" style="--i:${i}">
-      <p class="eco__label mono"><span>0${i + 1}</span>${label}</p>
-      <div class="eco__lane" tabindex="0" aria-label="${label}: ${items.map((k) => TECH[k].label).join(', ')}">
-        <div class="eco__track" data-eco-track><div class="eco__half">${tiles(false)}</div><div class="eco__half" aria-hidden="true">${tiles(true)}</div></div>
-      </div>
-    </div>`;
-  }).join('');
   return `
-<section class="stack eco section" id="stack" data-theme="dark" data-eco>
-  <svg class="eco__orbits" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <path id="eco-o1" d="M100 470 A620 250 0 1 0 1340 470 A620 250 0 1 0 100 470 Z" />
-    <path id="eco-o2" d="M280 470 A440 170 0 1 0 1160 470 A440 170 0 1 0 280 470 Z" />
-    <circle r="3.5" class="eco__dot" data-eco-dot="eco-o1" /><circle r="2.5" class="eco__dot" data-eco-dot="eco-o1" /><circle r="3" class="eco__dot" data-eco-dot="eco-o2" />
-  </svg>
-  <div class="wrap">
-    ${sectionHead({ eyebrow: 'Technology', title: 'Proven technology, chosen for the problem.', lead: 'We work across a modern, well-supported stack, and pick what fits your team, your systems and your future, not what is fashionable.', align: 'split', tone: 'on-dark' })}
+<section class="stk" id="stack" aria-label="Technology we use">
+  <div class="wrap stk__wrap">
+    <p class="mono stk__k">Proven technology, chosen for the problem</p>
+    <ul class="stk__row">${STACK_ROW.map((k) => `<li title="${TECH[k].label}"><span class="stk__logo">${techLogo(k)}</span><span class="stk__name">${TECH[k].label}</span></li>`).join('')}</ul>
   </div>
-  <div class="eco__rows">${rows}</div>
 </section>`;
 }
 
 function gallery() {
   const shots = [
-    ['TruxPilot', 'Dispatch board', browser('TruxPilot · Admin', dispatchApp()), 'wide'],
-    ['TruxPilot', 'Driver app', phone(driverScreen('job')), 'phone'],
-    ['TruxPilot', 'Live route', `<div class="ui gl__map">${routeMap('gl')}</div>`, ''],
-    ['TruxPilot', 'Driver earnings', phone(driverScreen('earn')), 'phone'],
+    ['Techvix TMS', 'Dispatch board', browser('Techvix TMS · Admin', dispatchApp()), 'wide'],
+    ['Techvix TMS', 'Driver app', phone(driverScreen('job')), 'phone'],
+    ['Techvix TMS', 'Live route', `<div class="ui gl__map">${routeMap('gl')}</div>`, ''],
+    ['Techvix TMS', 'Driver earnings', phone(driverScreen('earn')), 'phone'],
     ['AI Operations', 'Classified inbox', `<div class="ui gl__pad">${inbox()}</div>`, ''],
     ['AI Operations', 'Approval with sources', `<div class="ui gl__pad">${approval()}</div>`, ''],
     ['AI Operations', 'Grounded chat', `<div class="ui gl__pad">${chat()}</div>`, ''],
@@ -280,7 +216,7 @@ function gallery() {
   return `
 <section class="gal section" id="selected-work">
   <div class="wrap gal__head">
-    ${sectionHead({ eyebrow: 'Selected work', title: 'Inside the products.', lead: 'Screens from our TruxPilot and AI Operations Platform product work. Drag to explore.', align: 'split' })}
+    ${sectionHead({ eyebrow: 'Selected work', title: 'Inside the products.', lead: 'Screens from our Techvix TMS and AI Operations Platform product work. Drag to explore.', align: 'split' })}
   </div>
   <div class="gal__rail" data-drag-rail>
     ${shots
@@ -329,7 +265,7 @@ function faqSection() {
       <div class="faqs__card" data-reveal>
         <p>Still have a question?</p>
         <p class="faqs__small">Tell us about the problem. There is no obligation, and no sales script.</p>
-        ${btn('Tell Us Your Problem', '/contact')}
+        ${bookBtn()}
       </div>
     </div>
     ${faq(HOME_FAQ)}
@@ -339,10 +275,14 @@ function faqSection() {
 
 export default function home() {
   return {
-    title: 'Techvix | Built to Solve.',
-    description: 'Techvix builds websites, ecommerce, custom software, AI automation, mobile apps, APIs and cloud systems around the problems holding your business back.',
+    title: 'Techvix | Custom Software & AI Automation for US Businesses',
+    description: 'We build AI automations, custom software, apps and integrations that remove manual work from your team. Start with a free 15-minute call.',
     theme: 'dark',
     mount: 'home',
-    html: [heroCarousel(hero()), caps(), problems(), services(), why(), process(), cases(), stack(), gallery(), insights(), faqSection(), ctaBand({ slot: 'home-cta' })].join(''),
+    jsonLd: [faqLd(HOME_FAQ)],
+    html: [
+      hero(), why(), whoWeHelp(), pillars(), problems(), values(), startSmall(), process(), tmsBlock(),
+      stack(), gallery(), founder(), insights(), faqSection(), ctaBand({ slot: 'home-cta' }),
+    ].join(''),
   };
 }

@@ -519,7 +519,7 @@ export const CONFIG = {
     heroKind: "mobile-photo",
     center: "appWorlds",
     process: "vertical",
-    // photo-led: real people using real apps (no driver/dispatch screens outside TruxPilot)
+    // photo-led: real people using real apps (no driver/dispatch screens outside Techvix TMS)
     hero: () =>
       `<div class="hv__a">${photoCard("mobile-hero", "pcard--fill", "A person using a mobile app")}</div><div class="hv__b">${photoCard("mobile-hands-detail", "pcard--fill", "Hands using a well-designed app")}</div>`,
     problemPhoto: "mobile-business-user",

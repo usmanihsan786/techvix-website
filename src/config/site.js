@@ -1,0 +1,32 @@
+// Shared contact values and site-wide constants: the ONLY place to change them.
+// Placeholders in {{double braces}} still need real values before launch.
+
+export const SITE = {
+  name: 'Techvix',
+  url: 'https://techvix.us',
+  tagline: 'Built to Solve.',
+  message: 'Software and AI that remove the manual work slowing your business down.',
+  email: 'usman@techvix.us',
+  // 15-minute call booking link (Cal.com or Calendly)
+  bookingUrl: '{{BOOKING_URL}}',
+  // e.g. https://wa.me/92XXXXXXXXXX
+  whatsappUrl: '{{WHATSAPP_URL}}',
+  linkedinUrl: 'https://www.linkedin.com/in/usmanihsan786',
+  // founder headshot; until it is provided a neutral placeholder is shown
+  founderPhoto: '{{FOUNDER_PHOTO}}',
+  founderPhotoFallback: '/brand/founder-placeholder.svg',
+};
+
+// Status badge shown on the Techvix TMS block and case study (one editable line).
+export const TMS_STATUS = 'Driver app in closed testing on Android · Public release soon';
+
+export const mailto = `mailto:${SITE.email}`;
+
+// A placeholder value has not been replaced yet.
+export const isPlaceholder = (v) => /^\{\{.+\}\}$/.test(v);
+
+// Founder photo src: the real file once {{FOUNDER_PHOTO}} is replaced, otherwise the neutral placeholder.
+export const founderPhotoSrc = () => (isPlaceholder(SITE.founderPhoto) ? SITE.founderPhotoFallback : SITE.founderPhoto);
+
+// Attributes for links that leave the site (booking, WhatsApp, LinkedIn).
+export const EXT = 'target="_blank" rel="noopener noreferrer"';

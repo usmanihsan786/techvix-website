@@ -86,7 +86,7 @@ function work() {
 function examples() {
   const items = [
     ['Solution concept', 'Field Owner OS', 'Field service', '/solutions/field-owner-os', 'A connected system for service owners who do the work and run the office: inquiries, scheduling, technicians, notifications and job completion in one workflow.'],
-    ['Product case study', 'TruxPilot', 'Trucking & logistics', '/work/truxpilot', 'Dispatch, driver app, proof of delivery and mileage in one platform, replacing spreadsheets, calls and driver text threads.'],
+    ['Product case study', 'Techvix TMS', 'Trucking & logistics', '/work/techvix-tms', 'Dispatch, driver app, proof of delivery and mileage in one platform, replacing spreadsheets, calls and driver text threads.'],
     ['Product case study', 'AI Operations Platform', 'Operations', '/work/ai-operations-platform', 'Reads incoming email, classifies it, retrieves answers from approved sources and drafts replies that a person reviews before sending.'],
   ];
   return `

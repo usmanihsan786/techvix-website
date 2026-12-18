@@ -29,8 +29,12 @@ const ROUTES = [
   ['/apps/:app/delete-account', appDeleteAccount],
 ];
 
+// Old URLs that moved (permanent redirects; also listed in vercel.json for the server).
+export const REDIRECTS = { '/work/techvix-tms': '/work/techvix-tms' };
+
 export function resolve(pathname) {
-  const path = pathname.replace(/\/+$/, '') || '/';
+  const raw = pathname.replace(/\/+$/, '') || '/';
+  const path = REDIRECTS[raw] || raw;
   for (const [pattern, render] of ROUTES) {
     const keys = [];
     const re = new RegExp('^' + pattern.replace(/:(\w+)/g, (_, k) => (keys.push(k), '([^/]+)')) + '$');
