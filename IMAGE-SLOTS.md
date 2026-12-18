@@ -2,7 +2,7 @@
 
 Master image-production checklist. Generated from `src/data/image-slots.js` and the files in `public/images` (it updates itself when you add an image; edit the registry, not this file).
 
-**116 image slots · 83 present · 33 missing**
+**127 image slots · 83 present · 44 missing**
 
 ## Homepage carousel
 
@@ -39,7 +39,13 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Insights | 7 | 6 | 1 |
 | Contact | 1 | 0 | 1 |
 | 404 page | 1 | 0 | 1 |
-| **Total** | **116** | **83** | **33** |
+| Industry · Trucking & Freight | 2 | 0 | 2 |
+| Industry · Accounting & Bookkeeping | 2 | 0 | 2 |
+| Industry · Property Management | 2 | 0 | 2 |
+| Industry · Staffing & Recruiting | 2 | 0 | 2 |
+| Real problems we solve | 1 | 0 | 1 |
+| Legacy modernization | 2 | 0 | 2 |
+| **Total** | **127** | **83** | **44** |
 
 ---
 
@@ -2667,5 +2673,271 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Focal point | desktop `50% 50%` · mobile `50% 50%` |
 | UI over the image | Title, lead and buttons (image at 50% opacity). |
 | Should show | Dark atmospheric background for the 404 page. |
+| Visible on | Desktop, tablet and mobile |
+
+---
+
+## Industry · Trucking & Freight
+
+### Hero background
+
+- [ ] **MISSING**
+
+| | |
+|---|---|
+| Page | Industry · Trucking & Freight |
+| Section | Hero |
+| Slot | `industry-trucking-freight-hero` |
+| Filename | `hero.webp` |
+| File path | `D:\Tech\public\images\industries\trucking-freight\hero.webp` |
+| Browser path | `/images/industries/trucking-freight/hero.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and buttons on the left (image shown dimmed on navy). |
+| Should show | Trucking & Freight: a dispatcher or driver at work: trucks at a dock, a dispatch desk. |
+| Visible on | Desktop, tablet and mobile |
+
+### CTA background
+
+- [ ] **MISSING**
+
+| | |
+|---|---|
+| Page | Industry · Trucking & Freight |
+| Section | Closing CTA |
+| Slot | `industry-trucking-freight-cta` |
+| Filename | `cta.webp` |
+| File path | `D:\Tech\public\images\industries\trucking-freight\cta.webp` |
+| Browser path | `/images/industries/trucking-freight/cta.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and two buttons centred over the image (image shown at 80% opacity on navy). |
+| Should show | Calm, dark atmospheric workplace scene. |
+| Visible on | Desktop, tablet and mobile |
+
+---
+
+## Industry · Accounting & Bookkeeping
+
+### Hero background
+
+- [ ] **MISSING**
+
+| | |
+|---|---|
+| Page | Industry · Accounting & Bookkeeping |
+| Section | Hero |
+| Slot | `industry-accounting-bookkeeping-hero` |
+| Filename | `hero.webp` |
+| File path | `D:\Tech\public\images\industries\accounting-bookkeeping\hero.webp` |
+| Browser path | `/images/industries/accounting-bookkeeping/hero.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and buttons on the left (image shown dimmed on navy). |
+| Should show | Accounting & Bookkeeping: a bookkeeper reviewing statements and receipts at a calm desk. |
+| Visible on | Desktop, tablet and mobile |
+
+### CTA background
+
+- [ ] **MISSING**
+
+| | |
+|---|---|
+| Page | Industry · Accounting & Bookkeeping |
+| Section | Closing CTA |
+| Slot | `industry-accounting-bookkeeping-cta` |
+| Filename | `cta.webp` |
+| File path | `D:\Tech\public\images\industries\accounting-bookkeeping\cta.webp` |
+| Browser path | `/images/industries/accounting-bookkeeping/cta.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and two buttons centred over the image (image shown at 80% opacity on navy). |
+| Should show | Calm, dark atmospheric workplace scene. |
+| Visible on | Desktop, tablet and mobile |
+
+---
+
+## Industry · Property Management
+
+### Hero background
+
+- [ ] **MISSING**
+
+| | |
+|---|---|
+| Page | Industry · Property Management |
+| Section | Hero |
+| Slot | `industry-property-management-hero` |
+| Filename | `hero.webp` |
+| File path | `D:\Tech\public\images\industries\property-management\hero.webp` |
+| Browser path | `/images/industries/property-management/hero.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and buttons on the left (image shown dimmed on navy). |
+| Should show | Property Management: a property manager or maintenance visit at a rental building. |
+| Visible on | Desktop, tablet and mobile |
+
+### CTA background
+
+- [ ] **MISSING**
+
+| | |
+|---|---|
+| Page | Industry · Property Management |
+| Section | Closing CTA |
+| Slot | `industry-property-management-cta` |
+| Filename | `cta.webp` |
+| File path | `D:\Tech\public\images\industries\property-management\cta.webp` |
+| Browser path | `/images/industries/property-management/cta.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and two buttons centred over the image (image shown at 80% opacity on navy). |
+| Should show | Calm, dark atmospheric workplace scene. |
+| Visible on | Desktop, tablet and mobile |
+
+---
+
+## Industry · Staffing & Recruiting
+
+### Hero background
+
+- [ ] **MISSING**
+
+| | |
+|---|---|
+| Page | Industry · Staffing & Recruiting |
+| Section | Hero |
+| Slot | `industry-staffing-recruiting-hero` |
+| Filename | `hero.webp` |
+| File path | `D:\Tech\public\images\industries\staffing-recruiting\hero.webp` |
+| Browser path | `/images/industries/staffing-recruiting/hero.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and buttons on the left (image shown dimmed on navy). |
+| Should show | Staffing & Recruiting: a recruiter reviewing candidates or talking with an applicant. |
+| Visible on | Desktop, tablet and mobile |
+
+### CTA background
+
+- [ ] **MISSING**
+
+| | |
+|---|---|
+| Page | Industry · Staffing & Recruiting |
+| Section | Closing CTA |
+| Slot | `industry-staffing-recruiting-cta` |
+| Filename | `cta.webp` |
+| File path | `D:\Tech\public\images\industries\staffing-recruiting\cta.webp` |
+| Browser path | `/images/industries/staffing-recruiting/cta.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and two buttons centred over the image (image shown at 80% opacity on navy). |
+| Should show | Calm, dark atmospheric workplace scene. |
+| Visible on | Desktop, tablet and mobile |
+
+---
+
+## Real problems we solve
+
+### CTA background
+
+- [ ] **MISSING**
+
+| | |
+|---|---|
+| Page | Real problems we solve |
+| Section | Closing CTA |
+| Slot | `problems-cta` |
+| Filename | `cta.webp` |
+| File path | `D:\Tech\public\images\problems\cta.webp` |
+| Browser path | `/images/problems/cta.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and two buttons centred over the image (image shown at 80% opacity on navy). |
+| Should show | Calm, dark atmospheric workplace scene. |
+| Visible on | Desktop, tablet and mobile |
+
+---
+
+## Legacy modernization
+
+### Hero background
+
+- [ ] **MISSING**
+
+| | |
+|---|---|
+| Page | Legacy modernization |
+| Section | Hero |
+| Slot | `legacy-hero` |
+| Filename | `hero.webp` |
+| File path | `D:\Tech\public\images\legacy-modernization\hero.webp` |
+| Browser path | `/images/legacy-modernization/hero.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and buttons on the left (image shown dimmed on navy). |
+| Should show | An older office PC or server alongside a modern laptop running a web app. |
+| Visible on | Desktop, tablet and mobile |
+
+### CTA background
+
+- [ ] **MISSING**
+
+| | |
+|---|---|
+| Page | Legacy modernization |
+| Section | Closing CTA |
+| Slot | `legacy-cta` |
+| Filename | `cta.webp` |
+| File path | `D:\Tech\public\images\legacy-modernization\cta.webp` |
+| Browser path | `/images/legacy-modernization/cta.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and two buttons centred over the image (image shown at 80% opacity on navy). |
+| Should show | Calm, dark atmospheric workplace scene. |
 | Visible on | Desktop, tablet and mobile |
 
