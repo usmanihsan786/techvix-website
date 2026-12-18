@@ -2,7 +2,7 @@
 
 Master image-production checklist. Generated from `src/data/image-slots.js` and the files in `public/images` (it updates itself when you add an image; edit the registry, not this file).
 
-**128 image slots · 88 present · 40 missing**
+**128 image slots · 89 present · 39 missing**
 
 ## Homepage carousel
 
@@ -38,7 +38,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | About | 6 | 5 | 1 |
 | Insights | 7 | 6 | 1 |
 | Contact | 1 | 0 | 1 |
-| 404 page | 1 | 0 | 1 |
+| 404 page | 1 | 1 | 0 |
 | Industry · Trucking & Freight | 2 | 1 | 1 |
 | Industry · Accounting & Bookkeeping | 2 | 1 | 1 |
 | Industry · Property Management | 2 | 1 | 1 |
@@ -46,7 +46,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Industries overview | 1 | 1 | 0 |
 | Real problems we solve | 1 | 0 | 1 |
 | Legacy modernization | 2 | 0 | 2 |
-| **Total** | **128** | **88** | **40** |
+| **Total** | **128** | **89** | **39** |
 
 ---
 
@@ -2656,7 +2656,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|

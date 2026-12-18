@@ -9,6 +9,10 @@ import { SLOT } from '../data/image-slots.js';
 // Vite's base path in the browser build; '/' when rendered by Node (prerender).
 const BASE = ((typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) || '/').replace(/\/$/, '');
 
+// Path labels on missing slots are a to-do list for the site owner: shown by the dev server only.
+// The production build and the Node prerender leave the slot as an empty frame (same size, no text).
+const SHOW_PATHS = typeof import.meta !== 'undefined' && !!import.meta.env && import.meta.env.DEV === true;
+
 const def = (id) => {
   const s = SLOT[id];
   if (!s) throw new Error(`Unknown image slot "${id}" (add it to src/data/image-slots.js)`);
@@ -29,8 +33,8 @@ const cx = (...c) => c.filter(Boolean).join(' ');
 // filename, very small ones stay empty (their paths are listed beside the parent mockup by tinyNote()).
 function missing(id, cls, tag = 'span') {
   const s = def(id);
-  const inner = `<span class="islot__path">${s.path}</span><span class="islot__file">${s.path.split('/').pop()}</span><span class="islot__meta">${s.master} · ${s.aspect}</span>`;
-  return `<${tag} class="${cx('islot islot--missing', `islot--${s.tone}`, s.place === 'corner' && 'islot--corner', s.tiny && 'islot--tiny', cls)}" data-image-slot="${id}" data-slot-missing title="${s.path}" aria-hidden="true" style="${fp(s)}">${inner}</${tag}>`;
+  const inner = !SHOW_PATHS ? '' : `<span class="islot__path">${s.path}</span><span class="islot__file">${s.path.split('/').pop()}</span><span class="islot__meta">${s.master} · ${s.aspect}</span>`;
+  return `<${tag} class="${cx('islot islot--missing', `islot--${s.tone}`, s.place === 'corner' && 'islot--corner', s.tiny && 'islot--tiny', cls)}" data-image-slot="${id}" data-slot-missing${SHOW_PATHS ? ` title="${s.path}"` : ''} aria-hidden="true" style="${fp(s)}">${inner}</${tag}>`;
 }
 
 // Photo areas that already have a sized frame (backgrounds, cards, figures): replaces the <img>.
@@ -58,6 +62,7 @@ export function slotTile(id, cls = '') {
 // Paths of tiny slots that are still missing, shown as a small note just below the parent mockup
 // (absolutely positioned, so it never changes spacing). Empty once every file exists.
 export function tinyNote(ids) {
+  if (!SHOW_PATHS) return '';
   const miss = [...new Set(ids)].filter((id) => !slotFile(id));
   return miss.length ? `<span class="islot-note" aria-hidden="true">${miss.map((id) => `<span>${def(id).path}</span>`).join('')}</span>` : '';
 }

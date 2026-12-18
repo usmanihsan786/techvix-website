@@ -98,6 +98,7 @@ export const IMAGE_FILES = {
   "/images/services/websites-ecommerce/website-desktop": "/images/services/websites-ecommerce/website-desktop.webp?v=muezq34y37f6",
   "/images/services/websites-ecommerce/website-mobile": "/images/services/websites-ecommerce/website-mobile.webp?v=muezq3aj2ij6",
   "/images/services-hero": "/images/services-hero.webp?v=muf0m97axmic",
+  "/images/shared/not-found": "/images/shared/not-found.webp?v=mxt4eb3m24mc",
   "/images/architecture-glass": "/images/architecture-glass.jpg?v=muf0m7b3180ci",
   "/images/city-night": "/images/city-night.jpg?v=muf0m7fm151dx",
   "/images/container-port": "/images/container-port.jpg?v=muf0m7jmxtx9",
