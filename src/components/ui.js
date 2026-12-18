@@ -1,5 +1,5 @@
 import { SERVICES } from '../data/services.js';
-import { slotImg } from './image-slot.js';
+import { slotImg, srcAttrs } from './image-slot.js';
 import { megaMenu, mobileServices } from './mega.js';
 import { socialIcons } from './social-icons.js';
 import { SITE, EXT, mailto, bookAttrs, hasWhatsapp } from '../config/site.js';
@@ -16,9 +16,9 @@ export const plus = (cls = '') =>
 
 // Official Techvix logo files, never redrawn. "light" = white artwork for dark backgrounds.
 export const logo = (tone = 'light', cls = '') =>
-  `<img class="logo ${cls}" src="/brand/techvix-wordmark-${tone}.png" alt="Techvix" width="900" height="${tone === 'light' ? 199 : 207}">`;
+  `<img class="logo ${cls}" ${srcAttrs(`/brand/techvix-wordmark-${tone}.png`, '240px')} alt="Techvix" width="900" height="${tone === 'light' ? 199 : 207}">`;
 export const mark = (tone = 'light', cls = '') =>
-  `<img class="mark ${cls}" src="/brand/techvix-mark-${tone}.png" alt="" aria-hidden="true" width="512" height="${tone === 'light' ? 320 : 307}">`;
+  `<img class="mark ${cls}" ${srcAttrs(`/brand/techvix-mark-${tone}.png`, '96px')} alt="" aria-hidden="true" width="512" height="${tone === 'light' ? 320 : 307}">`;
 
 export const btn = (label, href, variant = 'primary', extra = '') =>
   `<a class="btn btn--${variant}" href="${href}" data-magnetic ${extra}><span class="btn__label">${label}</span><span class="btn__ic">${arrow()}</span></a>`;
@@ -157,7 +157,7 @@ export function faq(items, tone = '') {
 }
 
 // Final call to action (closing band on every page). slot: the image slot for its background.
-export function ctaBand({ title = 'What’s slowing your business down?', lead = 'Tell us in plain words. We’ll reply within one US business day with an honest answer, even if the answer is that you don’t need us.', slot } = {}) {
+export function ctaBand({ title = 'What’s slowing your business down?', lead = 'Tell us in plain words. We’ll reply within one business day with an honest answer, even if the answer is that you don’t need us.', slot } = {}) {
   return `
 <section class="cta" data-theme="dark">
   <div class="cta__bg" data-mask-full>${slotImg(slot, { attrs: 'loading="lazy" data-parallax-img' })}</div>
@@ -176,7 +176,7 @@ export function ctaBand({ title = 'What’s slowing your business down?', lead =
 export function pageHero({ eyebrow: eb, title, lead, slot, tone = 'dark', actions = '', extra = '' }) {
   return `
 <section class="phero phero--${tone}" data-theme="${tone}">
-  ${slot ? `<div class="phero__bg">${slotImg(slot, { attrs: 'data-hero-img' })}</div>` : ''}
+  ${slot ? `<div class="phero__bg">${slotImg(slot, { attrs: 'data-hero-img fetchpriority="high"' })}</div>` : ''}
   <div class="phero__inner wrap">
     ${eb ? eyebrow(eb, tone === 'dark' ? 'on-dark' : '') : ''}
     <h1 class="phero__title" data-split="hero">${title}</h1>

@@ -16,7 +16,7 @@ npm run preview    # serve dist/ on http://localhost:4173
 | Variable | Purpose |
 | --- | --- |
 | `VITE_FORM_ENDPOINT` | URL the contact form POSTs JSON to (Formspree, a serverless function, etc.). Until it is set, the form validates but tells the visitor it is not connected. |
-| `SITE_URL` | Production origin, e.g. `https://techvix.com`. When set, `dist/sitemap.xml` is generated. |
+| `SITE_URL` | Production origin, e.g. `https://techvix.com`. Used for `dist/sitemap.xml` and `dist/robots.txt` (defaults to `https://techvix.us`). |
 
 ## Contact values and placeholders
 

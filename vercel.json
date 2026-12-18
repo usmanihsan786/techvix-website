@@ -1,7 +1,83 @@
 {
   "redirects": [
-    { "source": "/work/truxpilot", "destination": "/work/techvix-tms", "permanent": true },
-    { "source": "/driver-app/privacy", "destination": "/apps/tms-driver/privacy", "permanent": true },
-    { "source": "/driver-app/delete-account", "destination": "/apps/tms-driver/delete-account", "permanent": true }
+    {
+      "source": "/work/truxpilot",
+      "destination": "/work/techvix-tms",
+      "permanent": true
+    },
+    {
+      "source": "/driver-app/privacy",
+      "destination": "/apps/tms-driver/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/driver-app/delete-account",
+      "destination": "/apps/tms-driver/delete-account",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_v/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/brand/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/logos/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
   ]
 }

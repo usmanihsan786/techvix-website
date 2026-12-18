@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "description": "Techvix \u2014 Built to Solve.",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
+    "dev": "node scripts/image-variants.mjs && vite",
+    "build": "node scripts/image-variants.mjs && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "images:scan": "node scripts/image-manifest.mjs",
+    "images:variants": "node scripts/image-variants.mjs",
     "images:measure": "node scripts/image-measure.mjs"
   },
   "dependencies": {

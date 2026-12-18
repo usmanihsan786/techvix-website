@@ -5,6 +5,7 @@ import path from 'node:path';
 import { resolve, ALL_PATHS, REDIRECTS } from '../src/routes.js';
 import { nav, footer } from '../src/components/ui.js';
 import { SITE } from '../src/config/site.js';
+import { preloadTag } from '../src/components/image-slot.js';
 
 const dist = path.resolve('dist');
 const shell = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
@@ -20,7 +21,7 @@ function render(p) {
     .replace(/<meta property="og:description" content=".*?">/, `<meta property="og:description" content="${esc(page.description)}">`)
     .replace(/<meta property="og:url" content=".*?">/, `<meta property="og:url" content="${SITE.url}${p === '/' ? '/' : p}">`)
     .replace(/<link rel="canonical" href=".*?">/, page.status === 404 ? '' : `<link rel="canonical" href="${SITE.url}${p === '/' ? '/' : p}">`)
-    .replace('</head>', `${(page.jsonLd || []).map((o) => `<script type="application/ld+json" data-page-ld>${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('')}</head>`)
+    .replace('</head>', `${page.preload ? preloadTag(page.preload) : ''}${(page.jsonLd || []).map((o) => `<script type="application/ld+json" data-page-ld>${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('')}</head>`)
     .replace('<div id="app"></div>', `<div id="app" data-prerendered="${p}">${body}</div>`);
 }
 
@@ -36,13 +37,13 @@ for (const [from, to] of Object.entries(REDIRECTS)) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, `<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${SITE.url}${to}"><meta http-equiv="refresh" content="0; url=${to}"><a href="${to}">This page has moved.</a>`);
 }
-// A sitemap needs absolute URLs, so it is only written when the production domain is known.
-const site = (process.env.SITE_URL || '').replace(/\/$/, '');
-if (site) {
-  const urls = ALL_PATHS.map((p) => `  <url><loc>${site}${p}</loc></url>`).join('\n');
-  fs.writeFileSync(
-    path.join(dist, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
-  );
-}
+// Sitemap and robots.txt with absolute URLs: the production domain from SITE_URL, else SITE.url.
+const site = (process.env.SITE_URL || SITE.url).replace(/\/$/, '');
+const today = new Date().toISOString().slice(0, 10);
+const urls = ALL_PATHS.map((p) => `  <url><loc>${site}${p === '/' ? '/' : p}</loc><lastmod>${today}</lastmod></url>`).join('\n');
+fs.writeFileSync(
+  path.join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+);
+fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
 console.log(`Prerendered ${ALL_PATHS.length} routes + 404.`);

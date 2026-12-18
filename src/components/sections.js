@@ -2,7 +2,7 @@
 // Techvix TMS product block, Founder, and FAQ structured data.
 import { btn, bookBtn, eyebrow, sectionHead, arrowRight, check } from './ui.js';
 import { browser, phone, dispatchApp, driverScreen } from './visuals.js';
-import { slotImg } from './image-slot.js';
+import { slotImg, srcAttrs } from './image-slot.js';
 import { SITE, TMS_STATUS, EXT, founderPhotoSrc } from '../config/site.js';
 import { INDUSTRIES, industryIcon } from '../data/industries.js';
 import { hasSlotFile } from './image-slot.js';
@@ -24,7 +24,7 @@ export function whoWeHelp() {
         .map(
           ([ic, t, d, href, slot]) => `
       <li><a class="who__c ${photos && slot ? 'who__c--photo' : ''}" href="${href}">
-        ${photos && slot ? `<figure class="who__img">${slotImg(slot, { attrs: 'loading="lazy"' })}</figure>` : ''}
+        ${photos && slot ? `<figure class="who__img">${slotImg(slot, { attrs: 'loading="lazy"', sizes: '(max-width: 600px) 92vw, (max-width: 1180px) 46vw, 22vw' })}</figure>` : ''}
         <span class="who__ic">${industryIcon(ic)}</span>
         <h3>${t}</h3>
         <p>${d}</p>
@@ -155,14 +155,14 @@ export function founder({ headingLevel = 2, id = 'founder' } = {}) {
   return `
 <section class="fdr section" id="${id}">
   <div class="wrap fdr__wrap">
-    <figure class="fdr__photo" data-mask><img src="${founderPhotoSrc()}" alt="Muhammad Usman, founder of Techvix" width="400" height="400" loading="lazy" decoding="async"></figure>
+    <figure class="fdr__photo" data-mask><img ${srcAttrs(founderPhotoSrc(), '(max-width: 760px) 240px, 400px')} alt="Muhammad Usman, founder of Techvix" width="400" height="400" loading="lazy" decoding="async"></figure>
     <div class="fdr__copy">
       ${eyebrow('Founder-led')}
       <${h} class="fdr__t" data-split>The person behind Techvix</${h}>
       <div class="fdr__txt" data-reveal>
         <p>Hi, I’m Muhammad Usman, founder of Techvix. I’m a full-stack .NET and AI developer, and I started Techvix after building software for logistics and ecommerce businesses and seeing the same thing everywhere: talented people losing hours to work a computer should do.</p>
         <p>We start with your problem, not with technology. You’ll talk directly to me, get plain-English updates every week, and see working software early.</p>
-        <p>Our engineering team is based in Pakistan and works US business hours, which keeps quality high and costs reasonable.</p>
+        <p>Our engineering team is based in Pakistan and plans its hours to overlap with yours, wherever you are. That keeps quality high and costs reasonable.</p>
       </div>
       <p class="fdr__facts mono" data-reveal>.NET · Angular · Flutter · AI integration · Azure &amp; AWS · Builder of Techvix TMS</p>
       <div class="fdr__actions" data-reveal>
