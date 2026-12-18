@@ -20,7 +20,7 @@ npm run preview    # serve dist/ on http://localhost:4173
 
 ## Contact values and placeholders
 
-Booking link, WhatsApp, email, LinkedIn, founder photo and the Techvix TMS status badge live in `src/config/site.js`. Search for `{{BOOKING_URL}}`, `{{WHATSAPP_URL}}` and `{{FOUNDER_PHOTO}}` and replace them there before launch.
+Booking link, WhatsApp, email, LinkedIn, founder photo and the Techvix TMS status badge live in `src/config/site.js`. Search for `{{BOOKING_URL}}` and `{{WHATSAPP_URL}}` and replace them there before launch (until then booking buttons go to the contact form and WhatsApp links are hidden). The founder photo is `public/brand/founder.webp`.
 
 ## Structure
 

@@ -13,7 +13,7 @@ export const SITE = {
   whatsappUrl: '{{WHATSAPP_URL}}',
   linkedinUrl: 'https://www.linkedin.com/in/usmanihsan786',
   // founder headshot; until it is provided a neutral placeholder is shown
-  founderPhoto: '{{FOUNDER_PHOTO}}',
+  founderPhoto: '/brand/founder.webp',
   founderPhotoFallback: '/brand/founder-placeholder.svg',
 };
 
