@@ -290,3 +290,17 @@ a.bld__c:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--
 .ct__opts li:only-child { grid-column: 1 / -1; }
 .ct__opts small { overflow-wrap: anywhere; }
 .ct__opts li:only-child small { overflow-wrap: normal; }
+
+/* Hero headline descenders (g, y, p): the tight line-height left the gradient words' painted box and the
+   line mask ending above the bottom of the "g", cutting it off. Extend both boxes downward, pulled back
+   with a negative margin so the layout does not move. */
+.hero__title em, .hero__title em .word { padding-bottom: .2em; margin-bottom: -.2em; }
+.hero__title .line { padding-bottom: .22em; margin-bottom: -.22em; }
+
+/* Small phones: the hero's two buttons ("Book a 15-min call", "See what we've built") are wider together
+   than a 375px screen; mobile.css kept them on one line, which pushed the hero copy off the left edge.
+   Let them stack when there is no room, and never let the copy column exceed the screen. */
+@media (max-width: 767px) {
+  .hxs--hero .hero--v2 .hero__copy { min-width: 0; max-width: 100%; }
+  .hxs--hero .hero--v2 .hero__actions { flex-wrap: wrap; }
+}
