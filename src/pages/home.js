@@ -196,7 +196,9 @@ function stack() {
 <section class="stk" id="stack" aria-label="Technology we use">
   <div class="wrap stk__wrap">
     <p class="mono stk__k">Proven technology, chosen for the problem</p>
-    <ul class="stk__row">${STACK_ROW.map((k) => `<li title="${TECH[k].label}"><span class="stk__logo">${techLogo(k)}</span><span class="stk__name">${TECH[k].label}</span></li>`).join('')}</ul>
+    <div class="marquee stk__mq" data-marquee="38">
+      <ul class="marquee__track stk__row">${[0, 1].map((dup) => STACK_ROW.map((k) => `<li ${dup ? 'aria-hidden="true"' : ''}><span class="stk__logo">${techLogo(k)}</span><span class="stk__name">${TECH[k].label}</span></li>`).join('')).join('')}</ul>
+    </div>
   </div>
 </section>`;
 }

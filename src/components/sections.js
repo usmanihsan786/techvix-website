@@ -5,12 +5,15 @@ import { browser, phone, dispatchApp, driverScreen } from './visuals.js';
 import { slotImg } from './image-slot.js';
 import { SITE, TMS_STATUS, EXT, founderPhotoSrc } from '../config/site.js';
 import { INDUSTRIES, industryIcon } from '../data/industries.js';
+import { hasSlotFile } from './image-slot.js';
 
 /* ---------------- 3.3 Who we help ---------------- */
 export function whoWeHelp() {
+  // card photos appear once every industry has one, so the row stays even
+  const photos = INDUSTRIES.every((i) => hasSlotFile(`industry-${i.slug}-hero`));
   const cards = [
-    ...INDUSTRIES.map((i) => [i.icon, i.name, i.card, `/industries/${i.slug}`]),
-    ['spark', 'Any growing business', 'Retail, services, healthcare, logistics: if work is repetitive, we can automate it.', '/contact'],
+    ...INDUSTRIES.map((i) => [i.icon, i.name, i.card, `/industries/${i.slug}`, `industry-${i.slug}-hero`]),
+    ['spark', 'Any growing business', 'Retail, services, healthcare, logistics: if work is repetitive, we can automate it.', '/contact', null],
   ];
   return `
 <section class="who section" id="who-we-help">
@@ -19,8 +22,9 @@ export function whoWeHelp() {
     <ul class="who__grid">
       ${cards
         .map(
-          ([ic, t, d, href]) => `
-      <li data-reveal><a class="who__c" href="${href}">
+          ([ic, t, d, href, slot]) => `
+      <li><a class="who__c ${photos && slot ? 'who__c--photo' : ''}" href="${href}">
+        ${photos && slot ? `<figure class="who__img">${slotImg(slot, { attrs: 'loading="lazy"' })}</figure>` : ''}
         <span class="who__ic">${industryIcon(ic)}</span>
         <h3>${t}</h3>
         <p>${d}</p>
@@ -64,7 +68,7 @@ export function pillars() {
     <div class="pil__grid">
       ${PILLARS.map(
         ([name, sub, items], i) => `
-      <article class="pil__g" data-reveal>
+      <article class="pil__g">
         <header class="pil__h"><span class="mono">0${i + 1}</span><h3>${name}<span>: ${sub}</span></h3></header>
         <ul>${items
           .map(
@@ -100,7 +104,7 @@ export function startSmall({ compact = false, id = 'start-small' } = {}) {
     <ol class="start__grid">
       ${STEPS.map(
         ([t, d, price, [label, href]], i) => `
-      <li class="start__c ${i === 0 ? 'start__c--free' : ''}" data-reveal>
+      <li class="start__c ${i === 0 ? 'start__c--free' : ''}">
         <span class="mono start__n">Step ${i + 1}</span>
         <h3>${t}</h3>
         <p class="start__d">${d}</p>
@@ -135,7 +139,7 @@ export function tmsBlock() {
       <ul class="checks tms__list">${bullets.map((b) => `<li data-reveal>${check()}${b}</li>`).join('')}</ul>
       <div class="tms__actions" data-reveal>${bookBtn('Book a demo')}${btn('Read the case study', '/work/techvix-tms', 'ghost-light')}</div>
     </div>
-    <div class="tms__vis" aria-hidden="true">
+    <div class="tms__vis" aria-hidden="true" data-tms>
       <div class="tms__bg">${slotImg('home-work-truxpilot', { attrs: 'loading="lazy" data-parallax-img' })}</div>
       ${browser('Techvix TMS · Dispatch', dispatchApp(), 'tms__bw')}
       ${phone(driverScreen('job'), 'tms__ph')}
@@ -151,7 +155,7 @@ export function founder({ headingLevel = 2, id = 'founder' } = {}) {
   return `
 <section class="fdr section" id="${id}">
   <div class="wrap fdr__wrap">
-    <figure class="fdr__photo" data-reveal><img src="${founderPhotoSrc()}" alt="Muhammad Usman, founder of Techvix" width="400" height="400" loading="lazy" decoding="async"></figure>
+    <figure class="fdr__photo" data-mask><img src="${founderPhotoSrc()}" alt="Muhammad Usman, founder of Techvix" width="400" height="400" loading="lazy" decoding="async"></figure>
     <div class="fdr__copy">
       ${eyebrow('Founder-led')}
       <${h} class="fdr__t" data-split>The person behind Techvix</${h}>

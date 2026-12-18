@@ -285,6 +285,30 @@ function techEcosystem(root) {
   signal().addEventListener('abort', () => clearInterval(timer));
 }
 
+// Techvix TMS block: dashboard and phone drift at different speeds as it scrolls past
+function tmsParallax(root) {
+  const vis = $(root, '[data-tms]');
+  if (!vis) return;
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const sc = { trigger: vis, start: 'top bottom', end: 'bottom top', scrub: true };
+    gsap.fromTo($(vis, '.tms__bw'), { y: 70 }, { y: -40, ease: 'none', scrollTrigger: sc });
+    gsap.fromTo($(vis, '.tms__ph'), { y: 160, rotate: 3 }, { y: -90, rotate: -2, ease: 'none', scrollTrigger: { ...sc } });
+  });
+}
+
+// Cards rise in a cascade with a slight tilt (industry cards, pillars, start-small steps)
+function cardCascade(root) {
+  const groups = $$(root, '.who__grid, .pil__grid, .start__grid, .bld__grid');
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    groups.forEach((g) => {
+      const items = [...g.children];
+      gsap.fromTo(items, { autoAlpha: 0, y: 80, rotateX: 8, transformPerspective: 900 }, { autoAlpha: 1, y: 0, rotateX: 0, ease: 'none', stagger: 0.06, scrollTrigger: { trigger: g, start: 'top bottom', end: 'top 55%', scrub: 0.6 } });
+    });
+  });
+}
+
 function mountHome(root) {
   mountRealProblems(root); // first: its pin spacing must exist before later pinned sections measure
   techEcosystem(root);
@@ -293,6 +317,8 @@ function mountHome(root) {
   servicesHorizontal(root);
   processPin(root);
   caseStack(root);
+  tmsParallax(root);
+  cardCascade(root);
 }
 
 /* ===================== SERVICES INDEX ===================== */
@@ -476,6 +502,7 @@ function webApp(root) {
 }
 
 function mountService(root) {
+  cardCascade(root);
   webApp(root);
   mountServicesV2(root);
   sequence(root);
@@ -680,5 +707,5 @@ export const MOUNTS = {
   insights: mountInsights,
   article: mountArticle,
   contact: mountContact,
-  basic: () => {},
+  basic: cardCascade,
 };

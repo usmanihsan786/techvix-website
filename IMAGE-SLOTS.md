@@ -2,7 +2,7 @@
 
 Master image-production checklist. Generated from `src/data/image-slots.js` and the files in `public/images` (it updates itself when you add an image; edit the registry, not this file).
 
-**127 image slots · 83 present · 44 missing**
+**128 image slots · 85 present · 43 missing**
 
 ## Homepage carousel
 
@@ -39,13 +39,14 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Insights | 7 | 6 | 1 |
 | Contact | 1 | 0 | 1 |
 | 404 page | 1 | 0 | 1 |
-| Industry · Trucking & Freight | 2 | 0 | 2 |
+| Industry · Trucking & Freight | 2 | 1 | 1 |
 | Industry · Accounting & Bookkeeping | 2 | 0 | 2 |
 | Industry · Property Management | 2 | 0 | 2 |
 | Industry · Staffing & Recruiting | 2 | 0 | 2 |
+| Industries overview | 1 | 1 | 0 |
 | Real problems we solve | 1 | 0 | 1 |
 | Legacy modernization | 2 | 0 | 2 |
-| **Total** | **127** | **83** | **44** |
+| **Total** | **128** | **85** | **43** |
 
 ---
 
@@ -2681,7 +2682,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Hero background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2865,6 +2866,32 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Focal point | desktop `50% 50%` · mobile `50% 50%` |
 | UI over the image | Heading, lead and two buttons centred over the image (image shown at 80% opacity on navy). |
 | Should show | Calm, dark atmospheric workplace scene. |
+| Visible on | Desktop, tablet and mobile |
+
+---
+
+## Industries overview
+
+### Hero background
+
+- [x] **PRESENT**
+
+| | |
+|---|---|
+| Page | Industries overview |
+| Section | Hero |
+| Slot | `industries-hero` |
+| Filename | `hero.webp` |
+| File path | `D:\Tech\public\images\industries\hero.webp` |
+| Browser path | `/images/industries/hero.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and buttons on the left (image shown dimmed on navy). |
+| Should show | Operations teams at work across several industries. |
 | Visible on | Desktop, tablet and mobile |
 
 ---

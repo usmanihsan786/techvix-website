@@ -7,7 +7,7 @@ import fieldOwner from './pages/solution-field-owner.js';
 import { workIndex, caseStudy } from './pages/work.js';
 import { insightsIndex, article, contact, credits, notFound } from './pages/editorial.js';
 import { appsIndex, appPrivacy, appDeleteAccount } from './pages/legal.js';
-import industry from './pages/industry.js';
+import industry, { industriesIndex } from './pages/industry.js';
 import problems from './pages/problems.js';
 import legacy from './pages/legacy.js';
 import { INDUSTRIES } from './data/industries.js';
@@ -22,6 +22,7 @@ const ROUTES = [
   ['/services/:slug', service],
   ['/work', workIndex],
   ['/work/:slug', caseStudy],
+  ['/industries', industriesIndex],
   ['/industries/:slug', industry],
   ['/problems', problems],
   ['/legacy-modernization', legacy],
@@ -56,7 +57,7 @@ export function resolve(pathname) {
 }
 
 export const ALL_PATHS = [
-  '/', '/services', '/work', '/problems', '/legacy-modernization', '/solutions/field-owner-os', '/about', '/insights', '/contact', '/credits', '/apps',
+  '/', '/services', '/work', '/industries', '/problems', '/legacy-modernization', '/solutions/field-owner-os', '/about', '/insights', '/contact', '/credits', '/apps',
   ...APPS.flatMap((a) => [`/apps/${a.slug}/privacy`, `/apps/${a.slug}/delete-account`]),
   ...INDUSTRIES.map((i) => `/industries/${i.slug}`),
   ...SERVICES.map((s) => `/services/${s.slug}`),

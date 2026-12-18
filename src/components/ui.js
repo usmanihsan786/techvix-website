@@ -61,7 +61,7 @@ export function nav() {
         <div class="indm" id="ind-menu" data-ind-menu>
           <ul>
             ${INDUSTRIES.map((i) => `<li><a href="/industries/${i.slug}" data-ind-item="${i.slug}">${i.name}</a></li>`).join('')}
-            <li class="indm__all"><a href="/problems">All problems we solve ${arrowRight()}</a></li>
+            <li class="indm__all"><a href="/industries">All industries ${arrowRight()}</a><a href="/problems">All problems we solve ${arrowRight()}</a></li>
           </ul>
         </div>
       </div>
