@@ -162,7 +162,7 @@ export function founder({ headingLevel = 2, id = 'founder' } = {}) {
       <div class="fdr__txt" data-reveal>
         <p>Hi, I’m Muhammad Usman, founder of Techvix. I’m a full-stack .NET and AI developer, and I started Techvix after building software for logistics and ecommerce businesses and seeing the same thing everywhere: talented people losing hours to work a computer should do.</p>
         <p>We start with your problem, not with technology. You’ll talk directly to me, get plain-English updates every week, and see working software early.</p>
-        <p>Our engineering team is based in Pakistan and works US business hours, which keeps quality high and costs reasonable.</p>
+        <p>Our engineering team is based in Pakistan and plans its hours to overlap with yours, wherever you are. That keeps quality high and costs reasonable.</p>
       </div>
       <p class="fdr__facts mono" data-reveal>.NET · Angular · Flutter · AI integration · Azure &amp; AWS · Builder of Techvix TMS</p>
       <div class="fdr__actions" data-reveal>

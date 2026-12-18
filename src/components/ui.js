@@ -157,7 +157,7 @@ export function faq(items, tone = '') {
 }
 
 // Final call to action (closing band on every page). slot: the image slot for its background.
-export function ctaBand({ title = 'What’s slowing your business down?', lead = 'Tell us in plain words. We’ll reply within one US business day with an honest answer, even if the answer is that you don’t need us.', slot } = {}) {
+export function ctaBand({ title = 'What’s slowing your business down?', lead = 'Tell us in plain words. We’ll reply within one business day with an honest answer, even if the answer is that you don’t need us.', slot } = {}) {
   return `
 <section class="cta" data-theme="dark">
   <div class="cta__bg" data-mask-full>${slotImg(slot, { attrs: 'loading="lazy" data-parallax-img' })}</div>

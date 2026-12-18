@@ -29,7 +29,7 @@ const HOME_FAQ = [
   ['How do you make AI safe to use?', 'We ground AI in your approved sources, show citations, set confidence thresholds, keep people in the approval loop for anything that matters, and log every step in an audit history.'],
   ['What happens after launch?', 'We offer ongoing support and maintenance: bug fixes, upgrades, monitoring, performance work and new features, so the platform keeps improving.'],
   ['Do you only work with these industries?', 'No. The industries on this page are examples. We work with any business where people spend time on repetitive work, from retail and healthcare to professional services. If you can describe the problem, we can tell you whether software can fix it.'],
-  ['Where is your team, and how do we communicate?', 'Our engineering team is in Pakistan and works US business hours. You talk directly to the founder by email, video call or WhatsApp, and get a written update every week.'],
+  ['Where is your team, and how do we communicate?', 'Our engineering team is in Pakistan and plans its hours to overlap with yours, whether you are in North America, Europe, the Middle East or Australia. You talk directly to the founder by email, video call or WhatsApp, and get a written update every week.'],
   ['Can we start small?', 'Yes. Most clients start with a free call, then a one-week Automation Audit or a small pilot on real work. You only commit to a bigger project once you’ve seen it working.'],
   ['Will AI make mistakes with our data?', 'AI suggests, your team approves. Every automation shows where its data came from, logs each step, and sends anything unclear to a person.'],
   ['Who owns the code and the data?', 'You do. Your data stays in your accounts, and you get the source code and access to everything we build for you.'],
@@ -41,7 +41,7 @@ function hero() {
   <div class="hero__bg" aria-hidden="true"><img ${srcAttrs('/images/architecture-glass.jpg')} alt="" data-hero-img fetchpriority="high" decoding="async"><div class="hero__shade"></div><div class="hero__grid"></div></div>
   <div class="hero__inner wrap">
     <div class="hero__copy">
-      <span data-hero-fade>${eyebrow('Custom software &amp; AI automation for US businesses', 'on-dark')}</span>
+      <span data-hero-fade>${eyebrow('Custom software &amp; AI automation for businesses worldwide', 'on-dark')}</span>
       <h1 class="hero__title" data-split="hero">Less manual work. <em>More time to grow.</em></h1>
       <p class="hero__body" data-hero-fade>We build AI automations, custom software, apps and integrations that take repetitive work off your team, from paperwork and data entry to follow-ups and disconnected systems. You stay in control of every decision.</p>
       <div class="hero__actions" data-hero-fade>
@@ -51,7 +51,7 @@ function hero() {
       <ul class="hero__trust" data-hero-fade>
         <li>${check()}Free 15-minute call</li>
         <li>${check()}Start with a small pilot</li>
-        <li>${check()}Founder-led team working US business hours</li>
+        <li>${check()}Founder-led team, hours that overlap with yours</li>
       </ul>
     </div>
     <div class="hero__visual"><div class="hero__stage" data-stage="640x600">${heroComposition()}</div></div>
@@ -278,7 +278,7 @@ function faqSection() {
 
 export default function home() {
   return {
-    title: 'Techvix | Custom Software & AI Automation for US Businesses',
+    title: 'Techvix | Custom Software & AI Automation for Businesses Worldwide',
     description: 'We build AI automations, custom software, apps and integrations that remove manual work from your team. Start with a free 15-minute call.',
     theme: 'dark',
     mount: 'home',

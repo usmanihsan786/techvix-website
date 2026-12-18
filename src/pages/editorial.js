@@ -96,7 +96,7 @@ const err = (name) => `<small class="fld__err" id="err-${name}" data-err="${name
 export function contact() {
   return {
     title: 'Contact | Techvix',
-    description: 'What problem are we solving? Describe it in your own words. We reply within one US business day, personally.',
+    description: 'What problem are we solving? Describe it in your own words. We reply within one business day, personally.',
     theme: 'dark',
     mount: 'contact',
     html: `
@@ -106,7 +106,7 @@ export function contact() {
     <div class="ct__copy">
       <span data-hero-fade>${eyebrow('Contact', 'on-dark')}</span>
       <h1 class="ct__t" data-split="hero">What problem are we solving?</h1>
-      <p class="ct__lead" data-hero-fade>Describe it in your own words. We reply within one US business day, personally.</p>
+      <p class="ct__lead" data-hero-fade>Describe it in your own words. We reply within one business day, personally.</p>
       <ol class="ct__steps" data-hero-fade>
         <li><span class="mono">01</span><div><b>You tell us the problem</b><small>A few sentences are enough to start.</small></div></li>
         <li><span class="mono">02</span><div><b>We ask the right questions</b><small>A short conversation to understand the work.</small></div></li>

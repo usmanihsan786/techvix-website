@@ -18,8 +18,8 @@ function hero() {
 }
 
 function strip() {
-  const trust = ['Built for US Service Businesses', 'One Team, Full Stack', 'Problem-First Engineering'];
-  const facts = [['10', 'Services'], ['2', 'Product case studies'], ['1', 'Team, full stack'], ['US', 'Businesses we serve']];
+  const trust = ['Built for Service Businesses Worldwide', 'One Team, Full Stack', 'Problem-First Engineering'];
+  const facts = [['10', 'Services'], ['2', 'Product case studies'], ['1', 'Team, full stack'], ['Global', 'Clients in any time zone']];
   return `
 <div class="ag-strip">
   <p class="ag-strip__trust">${trust.map((t) => `<span>${t}</span>`).join('<i aria-hidden="true"></i>')}</p>
