@@ -297,7 +297,7 @@ export const RP_PANELS = [
 
 // Seconds each slide stays on screen during autoplay (≈5s each; slide 1 is the original "Built to Solve." hero).
 export const HERO_SLIDES = [
-  { label: 'Built to Solve.', dur: 5, tone: 'dark' },
+  { label: 'Less manual work.', dur: 5, tone: 'dark' },
   ...RP_PANELS.map((p) => ({ label: p.label, dur: 5, tone: p.tone })),
 ];
 

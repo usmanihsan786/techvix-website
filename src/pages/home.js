@@ -4,6 +4,7 @@ import { slotImg } from '../components/image-slot.js';
 import { heroComposition, flowChips, browser, dispatchApp, phone, driverScreen, inbox, approval, auditLog, sources, chat, routeMap, flowLine, codeWin, uiIcon } from '../components/visuals.js';
 import { PROBLEMS, beforeAfter } from '../components/scenes.js';
 import { SERVICES } from '../data/services.js';
+import { heroCarousel } from '../components/real-problems.js';
 import { WORK, workImg } from '../data/work.js';
 import { INSIGHTS } from '../data/insights.js';
 import { CORE_STACK, TECH, techTile, techChip, techLogo } from '../data/tech.js';
@@ -283,7 +284,7 @@ export default function home() {
     mount: 'home',
     jsonLd: [faqLd(HOME_FAQ)],
     html: [
-      hero(), why(), whoWeHelp(), pillars(), problems(), values(), startSmall(), process(), tmsBlock(),
+      heroCarousel(hero()), why(), whoWeHelp(), pillars(), problems(), values(), startSmall(), process(), tmsBlock(),
       stack(), gallery(), founder(), insights(), faqSection(), ctaBand({ slot: 'home-cta' }),
     ].join(''),
   };
