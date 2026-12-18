@@ -35,7 +35,7 @@ const leadWait = () => `
 
 export const oldSite = () => `
 <div class="ui old">
-  <span class="old__flag">Before</span>
+  <span class="old__flag">Before <small>· an outdated site</small></span>
   <div class="old__top">WELCOME TO OUR WEBSITE!!!</div>
   <div class="old__nav"><u>Home</u> | <u>About Us</u> | <u>Services</u> | <u>Products</u> | <u>Contact</u></div>
   <div class="old__body">
@@ -52,7 +52,7 @@ export const broken = () => {
   <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="brk__svg" aria-hidden="true">
     <path d="M22 26 L48 44"/><path d="M74 22 L54 42"/><path d="M16 68 L46 50"/><path d="M78 70 L55 51"/><path d="M47 82 L50 54"/>
   </svg>
-  ${items.map(([k, x, y]) => `<span class="brk__n" style="left:${x}%;top:${y}%"><span class="hub__logo">${techLogo(k)}</span></span>`).join('')}
+  ${items.map(([k, x, y]) => `<span class="brk__n" style="left:${x}%;top:${y}%"><span class="hub__logo">${techLogo(k, { named: true })}</span></span>`).join('')}
   <span class="brk__x" style="left:35%;top:35%">×</span><span class="brk__x" style="left:64%;top:32%">×</span><span class="brk__x" style="left:31%;top:59%">×</span><span class="brk__x" style="left:66%;top:61%">×</span>
   <span class="brk__note">Copy · paste · re-key · reconcile</span>
 </div>`;
@@ -86,7 +86,7 @@ const genericTool = () => `
   </div>
 </div>`;
 
-const opsApp = () => browser('ops.yourcompany.com', appShell('Orders', jobsTable(4), 0, 'Synced'));
+const opsApp = () => browser('ops.ridgelinefreight.com', appShell('Orders', jobsTable(4), 0, 'Synced'));
 
 // Hours lost following up by hand
 const chaseList = () => `
@@ -170,7 +170,7 @@ export const PROBLEMS = [
     with: 'A fast, modern site built to turn visitors into customers.',
     service: 'websites-ecommerce',
     sceneBefore: oldSite,
-    sceneAfter: () => browser('yourcompany.com', bizSite()),
+    sceneAfter: () => browser('ridgelinefreight.com', bizSite()),
   },
   {
     key: 'staff',

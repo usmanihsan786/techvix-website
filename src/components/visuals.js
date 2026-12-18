@@ -49,7 +49,7 @@ export const pimg = (p, cls = '', legacy = false) =>
 export const storefront = ({ banner = 'ecom-store-banner', legacy = false } = {}) => `
 <div class="sf">
   <div class="sf__promo">Free shipping on business orders over $150</div>
-  <div class="sf__nav"><b class="sf__brand">YOUR<span>BRAND</span></b><span>Shop</span><span>Collections</span><span>For business</span><span>Support</span><span class="sf__sp"></span>${uiIcon('search')}${uiIcon('user')}<span class="sf__cart">${uiIcon('cart')}<em>2</em></span></div>
+  <div class="sf__nav"><b class="sf__brand">RIDGELINE<span>SUPPLY</span></b><span>Shop</span><span>Collections</span><span>For business</span><span>Support</span><span class="sf__sp"></span>${uiIcon('search')}${uiIcon('user')}<span class="sf__cart">${uiIcon('cart')}<em>2</em></span></div>
   <div class="sf__hero">
     ${legacy ? `<img ${srcAttrs('/images/tablet-pos.jpg', '(max-width: 760px) 90vw, 50vw')} alt="" loading="lazy">` : slotImg(banner, { attrs: 'loading="lazy"' })}
     <div class="sf__heroTxt"><small>Business supplies</small><strong>Everything your team sells, stores and runs on.</strong><span class="sf__btns"><span class="sf__btn">Shop best sellers</span><span class="sf__btn sf__btn--ghost">Trade account</span></span></div>
@@ -76,7 +76,7 @@ export const productScreen = () => {
   const p = PRODUCTS[1];
   return `
 <div class="ui pp">
-  <div class="pp__top">${uiIcon('search')}<b class="sf__brand">YOUR<span>BRAND</span></b><span class="sf__cart">${uiIcon('cart')}<em>2</em></span></div>
+  <div class="pp__top">${uiIcon('search')}<b class="sf__brand">RIDGELINE<span>SUPPLY</span></b><span class="sf__cart">${uiIcon('cart')}<em>2</em></span></div>
   ${pimg(p, 'pp__img')}
   <div class="pp__dots"><i class="on"></i><i></i><i></i></div>
   <div class="pp__body">
@@ -93,7 +93,7 @@ export const productScreen = () => {
 // A modern company website (WordPress-style marketing site) used as the "after" of the redesign story
 export const bizSite = () => `
 <div class="biz">
-  <div class="biz__nav"><b class="biz__logo"><i></i>YOURCOMPANY</b><span>Services</span><span>Industries</span><span>About</span><span>Insights</span><span class="biz__sp"></span><span class="biz__cta">Get a quote</span></div>
+  <div class="biz__nav"><b class="biz__logo"><i></i>Ridgeline Freight</b><span>Services</span><span>Industries</span><span>About</span><span>Insights</span><span class="biz__sp"></span><span class="biz__cta">Get a quote</span></div>
   <div class="biz__hero">
     <div class="biz__photo">${slotImg('ecom-company-hero', { attrs: 'loading="lazy"' })}</div>
     <div class="biz__copy"><small>Commercial services</small><strong>Reliable service for businesses that can’t afford delays.</strong><p>Clear pricing, real people and updates you can check online, any time.</p><span class="biz__btns"><span class="biz__btn">Request a quote</span><span class="biz__btn biz__btn--ghost">Our services</span></span></div>
@@ -293,7 +293,7 @@ export const hub = (items = [['hubspot', 'CRM'], ['quickbooks', 'Accounting'], [
   ${items
     .map(
       ([k, l], i) =>
-        `<div class="hub__node" style="left:${((pts[i][0] / 600) * 100).toFixed(2)}%;top:${((pts[i][1] / 600) * 100).toFixed(2)}%"><span class="hub__logo">${techLogo(k)}</span><small>${l}</small></div>`
+        `<div class="hub__node" style="left:${((pts[i][0] / 600) * 100).toFixed(2)}%;top:${((pts[i][1] / 600) * 100).toFixed(2)}%"><span class="hub__logo">${techLogo(k, { named: true })}</span><small>${l}</small></div>`
     )
     .join('')}
 </div>`;
@@ -409,7 +409,7 @@ export const designMorph = (table = jobsTable) => `
     <span class="wf__note wf__note--a">Nav</span><span class="wf__note wf__note--b">Key numbers</span><span class="wf__note wf__note--c">Job list</span>
   </div>
   <div class="dm__layer dm__ui">
-    ${browser('app.yourcompany.com', appShell('Overview', table(5), 0, ''), 'dm__bw')}
+    ${browser('app.ridgelinefreight.com', appShell('Overview', table(5), 0, ''), 'dm__bw')}
   </div>
 </div>`;
 
@@ -419,9 +419,9 @@ export const heroComposition = () => `
   <div class="hc__halo" aria-hidden="true"></div>
   <div class="hc__floor" aria-hidden="true"></div>
   <div class="hc__scene">
-    <div class="hc__item hc__web" data-hc-item data-depth="0.35">${browser('yourstore.com', storefront({ legacy: true }))}</div>
-    <div class="hc__item hc__app" data-hc-item data-depth="0.7">${browser('ops.yourcompany.com', appShell('Dispatch board', jobsTable(5, 0), 1))}
-      <div class="ui hc__dock"><span class="hc__dockl"><i></i>Connected</span>${['stripe', 'hubspot', 'msgraph', 'quickbooks', 'shopify'].map((k) => `<span class="hc__chip">${techLogo(k)}</span>`).join('')}</div>
+    <div class="hc__item hc__web" data-hc-item data-depth="0.35">${browser('ridgelinesupply.com', storefront({ legacy: true }))}</div>
+    <div class="hc__item hc__app" data-hc-item data-depth="0.7">${browser('ops.ridgelinefreight.com', appShell('Dispatch board', jobsTable(5, 0), 1))}
+      <div class="ui hc__dock"><span class="hc__dockl"><i></i>Connected</span>${['stripe', 'hubspot', 'msgraph', 'quickbooks', 'shopify'].map((k) => `<span class="hc__chip">${techLogo(k, { named: true })}</span>`).join('')}</div>
     </div>
     <div class="hc__item hc__phone" data-hc-item data-depth="1.2">${phone(driverScreen('job'))}</div>
     <div class="hc__item hc__auto" data-hc-item data-depth="1">${autoCard('New lead workflow', [['bolt', 'Website form submitted'], ['user', 'Routed to the right rep'], ['mail', 'Personal reply drafted']])}</div>

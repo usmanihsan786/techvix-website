@@ -6,6 +6,8 @@
 import { IMAGE_FILES } from '../data/image-manifest.js';
 import { SLOT } from '../data/image-slots.js';
 import { IMAGE_VARIANTS } from '../data/image-variants.js';
+import { IMAGE_ALT } from '../data/image-alt.js';
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // Vite's base path in the browser build; '/' when rendered by Node (prerender).
 const BASE = ((typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) || '/').replace(/\/$/, '');
@@ -72,17 +74,20 @@ function missing(id, cls, tag = 'span') {
 
 // Photo areas that already have a sized frame (backgrounds, cards, figures): replaces the <img>.
 // attrs keeps the element's existing behaviour (loading, data-parallax-img, data-hero-img, …).
-export function slotImg(id, { cls = '', alt = '', attrs = '', sizes = '100vw' } = {}) {
+// alt: pass '' to force a decorative image (e.g. inside a link that already names the page); when left out,
+// the slot's entry in src/data/image-alt.js is used, if it has one.
+const altFor = (id, alt) => esc(alt ?? IMAGE_ALT[id] ?? '');
+export function slotImg(id, { cls = '', alt, attrs = '', sizes = '100vw' } = {}) {
   const src = slotFile(id);
   if (!src) return missing(id, cx('islot--fill', cls));
-  return `<img ${cls ? `class="${cls}" ` : ''}${srcAttrs(src, sizes)} alt="${alt}" data-image-slot="${id}" style="${fp(def(id))}" decoding="async" ${attrs}>`;
+  return `<img ${cls ? `class="${cls}" ` : ''}${srcAttrs(src, sizes)} alt="${altFor(id, alt)}" data-image-slot="${id}" style="${fp(def(id))}" decoding="async" ${attrs}>`;
 }
 
 // Self-sized image boxes (device screens): the box keeps its size in both states.
-export function slotBox(id, cls = '', alt = '', sizes = '(max-width: 760px) 90vw, 50vw') {
+export function slotBox(id, cls = '', alt, sizes = '(max-width: 760px) 90vw, 50vw') {
   const src = slotFile(id);
   if (!src) return missing(id, cls);
-  return `<span class="${cx('islot', cls)}" data-image-slot="${id}" style="${fp(def(id))}"><img ${srcAttrs(src, sizes)} alt="${alt}" decoding="async"></span>`;
+  return `<span class="${cx('islot', cls)}" data-image-slot="${id}" style="${fp(def(id))}"><img ${srcAttrs(src, sizes)} alt="${altFor(id, alt)}" decoding="async"></span>`;
 }
 
 // Product tiles inside coded mockups (background-image spans).
@@ -102,6 +107,6 @@ export function tinyNote(ids) {
 
 // Photo card: a rounded, clipped frame whose shape comes from its class (aspect ratio / position in the
 // section layout). Shows the photo, or the path while the file is missing; the card itself always shows.
-export function photoCard(id, cls = '', alt = '') {
+export function photoCard(id, cls = '', alt) {
   return `<figure class="pcard ${cls}">${slotImg(id, { alt, attrs: 'loading="lazy"' })}</figure>`;
 }

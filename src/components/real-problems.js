@@ -1,4 +1,4 @@
-// Homepage hero carousel: slide 1 is the original "Built to Solve." hero; slides 2–7 are six
+// Homepage hero carousel: slide 1 is the main "Less manual work. More time to grow." hero; slides 2–7 are six
 // capability campaigns (Techvix TMS, ecommerce, custom software, mobile apps, AI, connected systems),
 // each with its own composition, product UI and a replaceable photograph slot.
 // Workflow stories are GSAP timelines in src/mounts/home-campaigns.js; without JS every slide shows
@@ -296,7 +296,7 @@ export const RP_PANELS = [
   { key: 'connected', label: 'Connected systems', tone: 'dark', build: connected },
 ];
 
-// Seconds each slide stays on screen during autoplay (≈5s each; slide 1 is the original "Built to Solve." hero).
+// Seconds each slide stays on screen during autoplay (≈5s each; slide 1 is the main "Less manual work. More time to grow." hero).
 export const HERO_SLIDES = [
   { label: 'Less manual work.', dur: 5, tone: 'dark' },
   ...RP_PANELS.map((p) => ({ label: p.label, dur: 5, tone: p.tone })),
@@ -308,7 +308,7 @@ export function heroCarousel(heroHtml) {
   const n = HERO_SLIDES.length;
   const inert = (i) => (i === 0 ? '' : 'inert aria-hidden="true"');
   return `
-<section class="rp rp--hero" data-theme="dark" data-rp aria-roledescription="carousel" aria-label="Techvix: Built to Solve, and what we engineer">
+<section class="rp rp--hero" data-theme="dark" data-rp aria-roledescription="carousel" aria-label="Techvix: less manual work, more time to grow, and what we engineer">
   <div class="rp__pin" data-rp-pin data-tone="dark">
     <div class="rp__track" data-rp-track>
       <div class="hxs hxs--hero is-active" data-slide="0" role="group" aria-roledescription="slide" aria-label="1 of ${n}: ${HERO_SLIDES[0].label}">${heroHtml}</div>

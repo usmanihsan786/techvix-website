@@ -43,7 +43,7 @@ function problem(s) {
       <div class="wap__acc">${faq(s.problems)}</div>
     </div>
     <div class="wap__vis" data-reveal>
-      ${beforeAfter(`<div class="wap__scene">${scatteredWork()}</div>`, `<div class="wap__scene wap__scene--after">${browser('ops.yourcompany.com', onePortal())}</div>`, { labelA: 'Inboxes & spreadsheets', labelB: 'One portal', end: 38 })}
+      ${beforeAfter(`<div class="wap__scene">${scatteredWork()}</div>`, `<div class="wap__scene wap__scene--after">${browser('ops.ridgelinefreight.com', onePortal())}</div>`, { labelA: 'Inboxes & spreadsheets', labelB: 'One portal', end: 38 })}
       <p class="wap__hint mono">Drag to compare</p>
     </div>
   </div>
@@ -53,7 +53,7 @@ function problem(s) {
 /* C. What we build: the list is pinned beside one photograph of a team using browser software; a small
    label on the photo names the selected kind of application */
 function builds(s) {
-  const urls = { 'Angular applications': 'Angular · enterprise front end', 'React applications': 'React · product UI', 'SaaS dashboards': 'app.yourproduct.com', 'Customer portals': 'portal.yourcompany.com', 'Internal portals': 'team.yourcompany.com', 'Operational platforms': 'ops.yourcompany.com', 'Admin systems': 'admin.yourcompany.com' };
+  const urls = { 'Angular applications': 'Angular · enterprise front end', 'React applications': 'React · product UI', 'SaaS dashboards': 'app.ridgelinefreight.com', 'Customer portals': 'portal.ridgelinefreight.com', 'Internal portals': 'team.ridgelinefreight.com', 'Operational platforms': 'ops.ridgelinefreight.com', 'Admin systems': 'admin.ridgelinefreight.com' };
   return `
 <section class="seq seq--wa" data-seq data-theme="dark">
   <div class="seq__pin" data-seq-pin>

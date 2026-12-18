@@ -1,6 +1,7 @@
 import { btn, eyebrow, ctaBand, arrowRight, arrow, pageHero } from '../components/ui.js';
 import { SITE, EXT, mailto, bookAttrs, hasBooking, hasWhatsapp } from '../config/site.js';
 import { slotImg, srcAttrs } from '../components/image-slot.js';
+import { INSIGHT_COVER_ALT } from '../data/image-alt.js';
 import { INSIGHTS, insightBySlug } from '../data/insights.js';
 import { SERVICES } from '../data/services.js';
 import { insightCard } from './home.js';
@@ -58,7 +59,7 @@ export function article({ slug }) {
     <p class="art__dek" data-hero-fade>${a.dek}</p>
     <div class="art__meta" data-hero-fade><span>Techvix</span><span>·</span><span>${a.read}</span></div>
   </header>
-  <figure class="art__img wrap" data-mask>${slotImg(`insight-${a.slug}`, { attrs: 'data-parallax-img' })}</figure>
+  <figure class="art__img wrap" data-mask>${slotImg(`insight-${a.slug}`, { alt: INSIGHT_COVER_ALT[a.slug] || '', attrs: 'data-parallax-img' })}</figure>
   <div class="art__wrap wrap">
     <aside class="art__aside">
       <div class="art__progress"><i data-read-progress></i></div>

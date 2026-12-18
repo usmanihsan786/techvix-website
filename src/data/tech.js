@@ -102,11 +102,12 @@ export const CORE_STACK = [
   { group: 'AI & Automation', items: ['aiagents', 'rag', 'automation'] },
 ];
 
-export function techLogo(key) {
+// named: true where the logo appears without its name beside it, so the brand is announced to screen readers.
+export function techLogo(key, { named = false } = {}) {
   const t = TECH[key];
   if (!t) return '';
-  if (t.symbol) return SYMBOLS[t.symbol];
-  return `<img src="${t.src}" alt="" loading="lazy" decoding="async" width="28" height="28">`;
+  if (t.symbol) return named ? `<span role="img" aria-label="${t.label}">${SYMBOLS[t.symbol]}</span>` : SYMBOLS[t.symbol];
+  return `<img src="${t.src}" alt="${named ? t.label : ''}" loading="lazy" decoding="async" width="28" height="28">`;
 }
 
 export function techChip(key, cls = '') {

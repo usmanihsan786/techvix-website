@@ -510,6 +510,29 @@ export const IMAGE_VARIANTS = {
     1440,
     1586
   ],
+  "/images/services/websites-ecommerce/company-site/fleet.webp": [
+    480,
+    960,
+    1440,
+    1600
+  ],
+  "/images/services/websites-ecommerce/company-site/hero.webp": [
+    480,
+    960,
+    1440,
+    1600
+  ],
+  "/images/services/websites-ecommerce/company-site/operations.webp": [
+    480,
+    960,
+    1440
+  ],
+  "/images/services/websites-ecommerce/company-site/warehousing.webp": [
+    480,
+    960,
+    1440,
+    1600
+  ],
   "/images/services/websites-ecommerce/product-experience.webp": [
     480,
     960,

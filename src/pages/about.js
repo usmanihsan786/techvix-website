@@ -67,7 +67,7 @@ ${founder({ id: 'founder' })}
     <div class="abw__txt" data-reveal>
       <p>Too much software is sold as a product looking for a problem: a platform, a framework, an AI feature. Businesses end up with more tools, more subscriptions and more workarounds, and the original problem is still there.</p>
       <p>Techvix works the other way around. We start with what is slowing the business down, whether that is a website that loses customers, a process trapped in spreadsheets, a team buried in repetitive messages, or systems that do not talk to each other. Then we build the technology that removes it.</p>
-      <p>That is what <strong>Built to Solve.</strong> means to us.</p>
+      <p>That is what we mean by <strong>Less manual work. More time to grow.</strong></p>
     </div>
   </div>
 </section>
@@ -81,7 +81,7 @@ ${founder({ id: 'founder' })}
 
 <section class="abc section">
   <div class="wrap abc__wrap">
-    ${maskSlot('about-team', '', 'abc__img')}
+    ${maskSlot('about-team', undefined, 'abc__img')}
     <div>
       ${eyebrow('What we do')}
       <h2 class="abc__t" data-split>One team, across the whole problem.</h2>
