@@ -2,7 +2,7 @@
 // Techvix TMS product block, Founder, and FAQ structured data.
 import { btn, bookBtn, eyebrow, sectionHead, arrowRight, check } from './ui.js';
 import { browser, phone, dispatchApp, driverScreen } from './visuals.js';
-import { slotImg } from './image-slot.js';
+import { slotImg, srcAttrs } from './image-slot.js';
 import { SITE, TMS_STATUS, EXT, founderPhotoSrc } from '../config/site.js';
 import { INDUSTRIES, industryIcon } from '../data/industries.js';
 import { hasSlotFile } from './image-slot.js';
@@ -24,7 +24,7 @@ export function whoWeHelp() {
         .map(
           ([ic, t, d, href, slot]) => `
       <li><a class="who__c ${photos && slot ? 'who__c--photo' : ''}" href="${href}">
-        ${photos && slot ? `<figure class="who__img">${slotImg(slot, { attrs: 'loading="lazy"' })}</figure>` : ''}
+        ${photos && slot ? `<figure class="who__img">${slotImg(slot, { attrs: 'loading="lazy"', sizes: '(max-width: 600px) 92vw, (max-width: 1180px) 46vw, 22vw' })}</figure>` : ''}
         <span class="who__ic">${industryIcon(ic)}</span>
         <h3>${t}</h3>
         <p>${d}</p>
@@ -155,7 +155,7 @@ export function founder({ headingLevel = 2, id = 'founder' } = {}) {
   return `
 <section class="fdr section" id="${id}">
   <div class="wrap fdr__wrap">
-    <figure class="fdr__photo" data-mask><img src="${founderPhotoSrc()}" alt="Muhammad Usman, founder of Techvix" width="400" height="400" loading="lazy" decoding="async"></figure>
+    <figure class="fdr__photo" data-mask><img ${srcAttrs(founderPhotoSrc(), '(max-width: 760px) 240px, 400px')} alt="Muhammad Usman, founder of Techvix" width="400" height="400" loading="lazy" decoding="async"></figure>
     <div class="fdr__copy">
       ${eyebrow('Founder-led')}
       <${h} class="fdr__t" data-split>The person behind Techvix</${h}>

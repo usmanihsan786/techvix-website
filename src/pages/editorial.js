@@ -1,6 +1,6 @@
 import { btn, eyebrow, ctaBand, arrowRight, arrow, pageHero } from '../components/ui.js';
 import { SITE, EXT, mailto, bookAttrs, hasBooking, hasWhatsapp } from '../config/site.js';
-import { slotImg } from '../components/image-slot.js';
+import { slotImg, srcAttrs } from '../components/image-slot.js';
 import { INSIGHTS, insightBySlug } from '../data/insights.js';
 import { SERVICES } from '../data/services.js';
 import { insightCard } from './home.js';
@@ -101,7 +101,7 @@ export function contact() {
     mount: 'contact',
     html: `
 <section class="ct" data-theme="dark">
-  <div class="ct__bg">${slotImg('contact-hero', { attrs: 'data-hero-img' })}</div>
+  <div class="ct__bg">${slotImg('contact-hero', { attrs: 'data-hero-img fetchpriority="high"' })}</div>
   <div class="ct__inner wrap">
     <div class="ct__copy">
       <span data-hero-fade>${eyebrow('Contact', 'on-dark')}</span>
@@ -176,7 +176,7 @@ export function credits() {
     html: `
 <section class="inh" data-theme="light"><div class="wrap"><h1 class="inh__t" data-split="hero">Image credits</h1><p class="inh__lead" data-hero-fade>Photography is used under the Unsplash License. Technology logos are trademarks of their respective owners, sourced from the open-source Devicon and Simple Icons projects.</p></div></section>
 <section class="section"><div class="wrap"><div class="cred">${rows
-      .map(([f, n, h]) => `<a class="cred__r" href="https://unsplash.com/photos/${h}" target="_blank" rel="noopener"><img src="${f.startsWith('/') ? f : `/images/${f}.jpg`}" alt="" loading="lazy"><span><b>${n}</b><small>Unsplash</small></span></a>`)
+      .map(([f, n, h]) => `<a class="cred__r" href="https://unsplash.com/photos/${h}" target="_blank" rel="noopener"><img ${srcAttrs(f.startsWith('/') ? f : `/images/${f}.jpg`, '160px')} alt="" loading="lazy"><span><b>${n}</b><small>Unsplash</small></span></a>`)
       .join('')}</div></div></section>`,
   };
 }

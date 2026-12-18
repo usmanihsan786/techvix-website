@@ -1,6 +1,6 @@
 import { btn, bookBtn, eyebrow, sectionHead, arrow, arrowRight, faq, ctaBand, maskImg, check } from '../components/ui.js';
 import { whoWeHelp, pillars, startSmall, tmsBlock, founder, faqLd } from '../components/sections.js';
-import { slotImg } from '../components/image-slot.js';
+import { slotImg, srcAttrs } from '../components/image-slot.js';
 import { heroComposition, flowChips, browser, dispatchApp, phone, driverScreen, inbox, approval, auditLog, sources, chat, routeMap, flowLine, codeWin, uiIcon } from '../components/visuals.js';
 import { PROBLEMS, beforeAfter } from '../components/scenes.js';
 import { SERVICES } from '../data/services.js';
@@ -38,7 +38,7 @@ const HOME_FAQ = [
 function hero() {
   return `
 <section class="hero hero--v2" data-theme="dark" data-hero>
-  <div class="hero__bg" aria-hidden="true"><img src="/images/architecture-glass.jpg" alt="" data-hero-img fetchpriority="high"><div class="hero__shade"></div><div class="hero__grid"></div></div>
+  <div class="hero__bg" aria-hidden="true"><img ${srcAttrs('/images/architecture-glass.jpg')} alt="" data-hero-img fetchpriority="high" decoding="async"><div class="hero__shade"></div><div class="hero__grid"></div></div>
   <div class="hero__inner wrap">
     <div class="hero__copy">
       <span data-hero-fade>${eyebrow('Custom software &amp; AI automation for US businesses', 'on-dark')}</span>
@@ -106,7 +106,7 @@ function values() {
   <div class="wrap">
     <div class="why__grid">
       <article class="bento bento--glow" data-reveal>
-        <div class="bento__glow" aria-hidden="true"><img src="/brand/techvix-mark-glow.jpg" alt="" loading="lazy"></div>
+        <div class="bento__glow" aria-hidden="true"><img ${srcAttrs('/brand/techvix-mark-glow.jpg', '(max-width: 760px) 80vw, 40vw')} alt="" loading="lazy"></div>
         <div class="bento__txt"><h3>Problem first, always</h3><p>We do not arrive with a favourite technology. We arrive with questions, and recommend what actually solves the problem, including when that is less than you expected.</p></div>
       </article>
       <article class="bento" data-reveal>
@@ -283,6 +283,7 @@ export default function home() {
     theme: 'dark',
     mount: 'home',
     jsonLd: [faqLd(HOME_FAQ)],
+    preload: '/images/architecture-glass.jpg',
     html: [
       heroCarousel(hero()), why(), whoWeHelp(), pillars(), problems(), values(), startSmall(), process(), tmsBlock(),
       stack(), gallery(), founder(), insights(), faqSection(), ctaBand({ slot: 'home-cta' }),

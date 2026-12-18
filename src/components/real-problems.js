@@ -4,6 +4,7 @@
 // Workflow stories are GSAP timelines in src/mounts/home-campaigns.js; without JS every slide shows
 // its finished state. Retired campaign concepts live in ./campaign-concepts-archive.js.
 import { btn, check } from './ui.js';
+import { srcAttrs } from './image-slot.js';
 import { browser, phone, appShell, jobsTable, driverScreen } from './visuals.js';
 
 /* ---------- photographs ----------
@@ -21,7 +22,7 @@ const PHOTOS = {
 const SLOTS = { trux: 'hero-truxpilot', ecom: 'hero-ecommerce', custom: 'hero-custom-software', mobile: 'hero-mobile-app', ai: 'hero-ai-automation', connected: 'hero-connected-systems' };
 const photo = (key, cls, alt) => {
   const file = PHOTOS[key];
-  const img = file ? `<img src="/images/home-carousel/${file}" alt="${alt}" decoding="async" loading="lazy">` : '<span class="cmp-photo__ph"></span>';
+  const img = file ? `<img ${srcAttrs(`/images/home-carousel/${file}`, '(max-width: 900px) 100vw, 62vw')} alt="${alt}" decoding="async" fetchpriority="low">` : '<span class="cmp-photo__ph"></span>';
   return `<figure class="cmp-photo ${cls}" data-image-slot="${SLOTS[key]}">${img}</figure>`;
 };
 
@@ -267,7 +268,7 @@ function connected() {
         ${sys('pay', logoImg('stripe'), 'Payments', 'Card payment', 'Payment captured')}
       </div>
       <div class="s7__layer" data-s7-layer>
-        <span class="s7__mark"><img src="/brand/techvix-mark-light.png" alt="" width="512" height="320"></span>
+        <span class="s7__mark"><img ${srcAttrs('/brand/techvix-mark-light.png', '64px')} alt="" width="512" height="320"></span>
         <b>Integration layer</b>
         <ul><li>APIs</li><li>Sync</li><li>Workflows</li><li>Audit log</li></ul>
       </div>

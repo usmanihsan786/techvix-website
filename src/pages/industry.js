@@ -112,7 +112,7 @@ ${pageHero({
       ${INDUSTRIES.map(
         (i) => `
       <li><a class="indx__c" href="/industries/${i.slug}">
-        <figure class="indx__img">${slotImg(`industry-${i.slug}-hero`, { alt: '', attrs: 'loading="lazy" data-parallax-img' })}</figure>
+        <figure class="indx__img">${slotImg(`industry-${i.slug}-hero`, { alt: '', attrs: 'loading="lazy" data-parallax-img', sizes: '(max-width: 760px) 92vw, 46vw' })}</figure>
         <div class="indx__body">
           <span class="who__ic">${industryIcon(i.icon)}</span>
           <h2>${i.name}</h2>

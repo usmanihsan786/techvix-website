@@ -5,6 +5,7 @@
 // Crops: object-fit: cover with --fp-desktop / --fp-tablet / --fp-mobile (src/styles/image-slots.css).
 import { IMAGE_FILES } from '../data/image-manifest.js';
 import { SLOT } from '../data/image-slots.js';
+import { IMAGE_VARIANTS } from '../data/image-variants.js';
 
 // Vite's base path in the browser build; '/' when rendered by Node (prerender).
 const BASE = ((typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.BASE_URL) || '/').replace(/\/$/, '');
@@ -12,6 +13,38 @@ const BASE = ((typeof import.meta !== 'undefined' && import.meta.env && import.m
 // Path labels on missing slots are a to-do list for the site owner: shown by the dev server only.
 // The production build and the Node prerender leave the slot as an empty frame (same size, no text).
 const SHOW_PATHS = typeof import.meta !== 'undefined' && !!import.meta.env && import.meta.env.DEV === true;
+
+// Responsive source attributes for any image under /images or /brand: compressed WebP copies from /_v/
+// (scripts/image-variants.mjs) in a srcset, so phones get ~15 KB and desktops ~80–200 KB instead of the
+// 2–3 MB master. `sizes` says how wide the image is drawn; default: full viewport width.
+// Falls back to the master when no copies exist yet (e.g. a photo added since the last run).
+export function srcAttrs(url, sizes = '100vw') {
+  const clean = String(url).split('?')[0];
+  const widths = IMAGE_VARIANTS[clean];
+  if (!widths || !widths.length) return `src="${url}"`;
+  const base = BASE + '/_v' + clean.replace(/\.[a-z0-9]+$/i, '');
+  const set = widths.map((w) => `${base}-${w}.webp ${w}w`).join(', ');
+  const fallback = widths.find((w) => w >= 1440) || widths.at(-1);
+  return `src="${base}-${fallback}.webp" srcset="${set}" sizes="${sizes}"`;
+}
+// <link rel=preload> for a page's first, above-the-fold photo (prerendered into that page's <head> only).
+export function preloadTag(url, sizes = '100vw') {
+  const a = srcAttrs(url, sizes);
+  const set = a.match(/srcset="([^"]+)"/);
+  const href = a.match(/src="([^"]+)"/)[1];
+  return set
+    ? `<link rel="preload" as="image" href="${href}" imagesrcset="${set[1]}" imagesizes="${sizes}" fetchpriority="high">`
+    : `<link rel="preload" as="image" href="${href}" fetchpriority="high">`;
+}
+
+// A single mid-size copy, for CSS backgrounds where srcset is not available.
+export function midSrc(url, target = 960) {
+  const clean = String(url).split('?')[0];
+  const widths = IMAGE_VARIANTS[clean];
+  if (!widths || !widths.length) return url;
+  const w = widths.find((x) => x >= target) || widths.at(-1);
+  return `${BASE}/_v${clean.replace(/\.[a-z0-9]+$/i, '')}-${w}.webp`;
+}
 
 const def = (id) => {
   const s = SLOT[id];
@@ -39,24 +72,24 @@ function missing(id, cls, tag = 'span') {
 
 // Photo areas that already have a sized frame (backgrounds, cards, figures): replaces the <img>.
 // attrs keeps the element's existing behaviour (loading, data-parallax-img, data-hero-img, …).
-export function slotImg(id, { cls = '', alt = '', attrs = '' } = {}) {
+export function slotImg(id, { cls = '', alt = '', attrs = '', sizes = '100vw' } = {}) {
   const src = slotFile(id);
   if (!src) return missing(id, cx('islot--fill', cls));
-  return `<img ${cls ? `class="${cls}" ` : ''}src="${src}" alt="${alt}" data-image-slot="${id}" style="${fp(def(id))}" decoding="async" ${attrs}>`;
+  return `<img ${cls ? `class="${cls}" ` : ''}${srcAttrs(src, sizes)} alt="${alt}" data-image-slot="${id}" style="${fp(def(id))}" decoding="async" ${attrs}>`;
 }
 
 // Self-sized image boxes (device screens): the box keeps its size in both states.
-export function slotBox(id, cls = '', alt = '') {
+export function slotBox(id, cls = '', alt = '', sizes = '(max-width: 760px) 90vw, 50vw') {
   const src = slotFile(id);
   if (!src) return missing(id, cls);
-  return `<span class="${cx('islot', cls)}" data-image-slot="${id}" style="${fp(def(id))}"><img src="${src}" alt="${alt}" decoding="async"></span>`;
+  return `<span class="${cx('islot', cls)}" data-image-slot="${id}" style="${fp(def(id))}"><img ${srcAttrs(src, sizes)} alt="${alt}" decoding="async"></span>`;
 }
 
 // Product tiles inside coded mockups (background-image spans).
 export function slotTile(id, cls = '') {
   const src = slotFile(id);
   if (!src) return missing(id, cx('pimg', cls));
-  return `<span class="pimg ${cls}" data-image-slot="${id}" style="background-image:url(${src});background-size:cover;background-position:${def(id).fp[0]}"></span>`;
+  return `<span class="pimg ${cls}" data-image-slot="${id}" style="background-image:url(${midSrc(src, 480)});background-size:cover;background-position:${def(id).fp[0]}"></span>`;
 }
 
 // Paths of tiny slots that are still missing, shown as a small note just below the parent mockup

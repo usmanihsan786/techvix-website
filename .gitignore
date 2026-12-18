@@ -43,3 +43,5 @@ Thumbs.db
 
 # local generated helper files if they are regenerated automatically
 src/data/image-manifest.js
+# generated responsive image copies (scripts/image-variants.mjs, rebuilt on dev and build)
+public/_v/

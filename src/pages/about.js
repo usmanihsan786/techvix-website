@@ -1,5 +1,5 @@
 import { btn, eyebrow, sectionHead, ctaBand, check, maskSlot, mark } from '../components/ui.js';
-import { slotImg } from '../components/image-slot.js';
+import { slotImg, srcAttrs } from '../components/image-slot.js';
 import { CORE_STACK, techTile } from '../data/tech.js';
 import { founder } from '../components/sections.js';
 
@@ -27,7 +27,7 @@ export default function about() {
     mount: 'about',
     html: `
 <section class="abh" data-theme="dark">
-  <div class="abh__glow" aria-hidden="true"><img src="/brand/techvix-mark-glow.jpg" alt=""></div>
+  <div class="abh__glow" aria-hidden="true"><img ${srcAttrs('/brand/techvix-mark-glow.jpg', '(max-width: 760px) 80vw, 40vw')} alt=""></div>
   <div class="abh__inner wrap">
     <span data-hero-fade>${eyebrow('About Techvix', 'on-dark')}</span>
     <h1 class="abh__t" data-split="hero">Technology is valuable only when it solves something.</h1>

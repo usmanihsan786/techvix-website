@@ -100,7 +100,7 @@ export function caseStudy({ slug }) {
     mount: 'case',
     html: `
 <section class="csh" data-theme="dark">
-  <div class="csh__bg">${slotImg(`work-${workImg(w)}-hero`, { attrs: 'data-hero-img' })}</div>
+  <div class="csh__bg">${slotImg(`work-${workImg(w)}-hero`, { attrs: 'data-hero-img fetchpriority="high"' })}</div>
   <div class="csh__inner wrap">
     <p class="mono csh__crumb" data-hero-fade><a href="/work">Work</a> / ${w.name}</p>
     <div class="wk__meta" data-hero-fade><span class="cs__label">${w.label}</span><span class="mono">${w.industry}</span></div>
