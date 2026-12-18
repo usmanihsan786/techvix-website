@@ -3,7 +3,7 @@ import { stepPin, signal } from '../motion/common.js';
 import { mountServicesV2 } from './services-v2.js';
 import { mountRealProblems } from './real-problems.js';
 import { mountAgency } from './solutions.js';
-import { SITE, hasBooking } from '../config/site.js';
+import { SITE, hasBooking, isPlaceholder, mailto } from '../config/site.js';
 
 const $ = (r, s) => r.querySelector(s);
 const $$ = (r, s) => Array.from(r.querySelectorAll(s));
@@ -611,8 +611,11 @@ function mountArticle(root) {
   gsap.fromTo(bar, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: body, start: 'top 30%', end: 'bottom 70%', scrub: true } });
 }
 
-// Where contact form submissions go. Set VITE_FORM_ENDPOINT (e.g. a Formspree / serverless URL) at build time.
-const FORM_ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || '';
+// Contact form submissions go to Web3Forms, which emails them to the address the access key was created
+// for (hello@techvix.us). The key is public by design; set it in SITE.formAccessKey (src/config/site.js)
+// or as VITE_WEB3FORMS_KEY at build time.
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+const FORM_KEY = import.meta.env.VITE_WEB3FORMS_KEY || (isPlaceholder(SITE.formAccessKey) ? '' : SITE.formAccessKey);
 
 const FIELD_MSG = {
   name: 'Please tell us your name.',
@@ -660,7 +663,8 @@ function mountContact(root) {
     e.preventDefault();
     status.className = 'form__status';
     const fd = new FormData(form);
-    if (fd.get('website')) return; // honeypot
+    // honeypot: bots that fill the hidden field get the normal thanks message, and nothing is sent
+    if (fd.get('website')) { form.reset(); status.textContent = 'Thanks — we’ll reply within one business day.'; status.classList.add('is-ok'); return; }
     const bad = [...form.querySelectorAll('[required]')].filter((f) => !check(f));
     if (bad.length) {
       bad[0].focus();
@@ -671,28 +675,43 @@ function mountContact(root) {
     const data = Object.fromEntries(fd);
     data.help = fd.getAll('help').join(', ');
     delete data.website;
-    if (!FORM_ENDPOINT) {
-      status.textContent = 'This form is not accepting submissions yet. Nothing has been sent. Please email us instead.';
-      if (import.meta.env.DEV) console.warn('Contact form: set VITE_FORM_ENDPOINT to enable submissions.');
+    if (!FORM_KEY) {
+      status.innerHTML = `This form isn’t connected yet, so nothing was sent. Please email us at <a href="${mailto}">${SITE.email}</a>.`;
+      if (import.meta.env.DEV) console.warn('Contact form: set SITE.formAccessKey (Web3Forms access key) to enable submissions.');
       status.classList.add('is-error');
       return;
     }
     const btnEl = form.querySelector('button[type="submit"]');
     btnEl.disabled = true;
     status.textContent = 'Sending…';
+    const payload = {
+      ...data,
+      access_key: FORM_KEY,
+      subject: `New enquiry from ${data.name.trim()}${data.company ? ` (${data.company.trim()})` : ''}`,
+      from_name: 'Techvix website',
+      replyto: data.email,
+      botcheck: '',
+    };
+    let res, body;
     try {
-      const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-      if (!res.ok) throw new Error(String(res.status));
-      const first = esc(data.name.trim().split(/\s+/)[0]);
-      form.reset();
-      status.innerHTML = `Thanks, ${first}. We’ll reply within one business day. ${hasBooking() ? `Want to talk sooner? <a href="${SITE.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a 15-minute call</a>.` : ''}`;
-      status.classList.add('is-ok');
+      res = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+      body = await res.json().catch(() => ({}));
     } catch {
-      status.textContent = 'Something went wrong sending your message. Please try again, or email us directly.';
+      status.innerHTML = `We couldn’t reach our mail service. Check your connection and try again, or email us at <a href="${mailto}">${SITE.email}</a>.`;
       status.classList.add('is-error');
-    } finally {
       btnEl.disabled = false;
+      return;
     }
+    if (res.ok && body.success !== false) {
+      form.reset();
+      status.innerHTML = `Thanks — we’ll reply within one business day.${hasBooking() ? ` Want to talk sooner? <a href="${SITE.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a 15-minute call</a>.` : ''}`;
+      status.classList.add('is-ok');
+    } else {
+      const why = body.message ? ` (${esc(body.message)})` : res.status === 429 ? ' (too many messages in a short time)' : ` (error ${res.status})`;
+      status.innerHTML = `Your message wasn’t sent${why}. Please try again in a minute, or email us at <a href="${mailto}">${SITE.email}</a>.`;
+      status.classList.add('is-error');
+    }
+    btnEl.disabled = false;
   });
 }
 

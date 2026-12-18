@@ -8,7 +8,7 @@ export const productPage = () => {
   const p = PRODUCTS[1];
   return `
 <div class="pd">
-  <div class="sf__nav"><b class="sf__brand">YOUR<span>BRAND</span></b><span>Shop</span><span>Networking</span><span class="sf__sp"></span>${uiIcon('search')}<span class="sf__cart">${uiIcon('cart')}<em>2</em></span></div>
+  <div class="sf__nav"><b class="sf__brand">RIDGELINE<span>SUPPLY</span></b><span>Shop</span><span>Networking</span><span class="sf__sp"></span>${uiIcon('search')}<span class="sf__cart">${uiIcon('cart')}<em>2</em></span></div>
   <div class="pd__body">
     <div class="pd__gal">${pimg(p, 'pd__img')}<div class="pd__thumbs">${[p, PRODUCTS[3], PRODUCTS[0]].map((q) => pimg(q, 'pd__th')).join('')}</div></div>
     <div class="pd__info">
@@ -133,7 +133,7 @@ export const systemsMap = () => `
   </svg>
   ${SYSTEMS.map(([k, n, x, y]) => `<span class="sm__pk" data-sm-pk="${k}" style="--x:${x}%;--y:${y}%"></span>`).join('')}
   <div class="sm__core"><span class="sm__coreic">${uiIcon('grid')}</span><b>Your API</b><small>one integration layer</small></div>
-  ${SYSTEMS.map(([k, n, x, y, logo]) => `<div class="sm__node" data-sm-node="${k}" style="left:${x}%;top:${y}%"><span class="hub__logo">${techLogo(logo)}</span><small>${n}</small><i class="sm__ok">${uiIcon('check')}</i></div>`).join('')}
+  ${SYSTEMS.map(([k, n, x, y, logo]) => `<div class="sm__node" data-sm-node="${k}" style="left:${x}%;top:${y}%"><span class="hub__logo">${techLogo(logo, { named: true })}</span><small>${n}</small><i class="sm__ok">${uiIcon('check')}</i></div>`).join('')}
 </div>`;
 
 export const syncLog = () => `

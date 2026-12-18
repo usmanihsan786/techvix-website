@@ -4,13 +4,16 @@
 export const SITE = {
   name: 'Techvix',
   url: 'https://techvix.us',
-  tagline: 'Built to Solve.',
+  tagline: 'Less manual work. More time to grow.',
   message: 'Software and AI that remove the manual work slowing your business down.',
   email: 'hello@techvix.us',
   // 15-minute call booking link (Cal.com or Calendly)
   bookingUrl: '{{BOOKING_URL}}',
-  // e.g. https://wa.me/92XXXXXXXXXX
+  // e.g. https://wa.me/923001234567 (country code + number, digits only)
   whatsappUrl: '{{WHATSAPP_URL}}',
+  // Web3Forms access key for the contact form. Create it free at https://web3forms.com with
+  // hello@techvix.us; submissions are emailed to that address. Safe to keep in public code.
+  formAccessKey: '{{WEB3FORMS_ACCESS_KEY}}',
   linkedinUrl: 'https://www.linkedin.com/in/usmanihsan786',
   // founder headshot; until it is provided a neutral placeholder is shown
   founderPhoto: '/brand/founder.webp',
@@ -23,7 +26,8 @@ export const TMS_STATUS = 'Driver app in closed testing on Android · Public rel
 export const mailto = `mailto:${SITE.email}`;
 
 // A placeholder value has not been replaced yet.
-export const isPlaceholder = (v) => /^\{\{.+\}\}$/.test(v);
+// Also catches template text pasted in as-is, such as "<MY CAL.COM LINK>" or "https://wa.me/92XXXXXXXXXX".
+export const isPlaceholder = (v) => !v || /^\{\{.+\}\}$/.test(v) || /[<>]|XXXX/.test(v);
 
 // Founder photo src: the real file once {{FOUNDER_PHOTO}} is replaced, otherwise the neutral placeholder.
 export const founderPhotoSrc = () => (isPlaceholder(SITE.founderPhoto) ? SITE.founderPhotoFallback : SITE.founderPhoto);

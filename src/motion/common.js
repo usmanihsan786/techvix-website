@@ -7,9 +7,12 @@ let ac = new AbortController();
 export const signal = () => ac.signal;
 
 /* ---------- hero orchestration (runs on first load and after every page transition) ---------- */
-export function heroIntro(root, delay = 0) {
-  const heading = root.querySelector('[data-split="hero"]');
-  const fades = $$(root, '[data-hero-fade]');
+// animateCopy: false on the first page load, so the headline and hero text are on screen from the first
+// paint instead of waiting for this script, the fonts and the word-by-word rise (up to ~3s on slow links).
+// Page-to-page navigations keep the animation: the transition panel covers the page while it is set up.
+export function heroIntro(root, delay = 0, { animateCopy = true } = {}) {
+  const heading = animateCopy ? root.querySelector('[data-split="hero"]') : null;
+  const fades = animateCopy ? $$(root, '[data-hero-fade]') : [];
   const img = root.querySelector('[data-hero-img]');
   const hc = root.querySelector('[data-hc]');
   if (reduceMotion()) {

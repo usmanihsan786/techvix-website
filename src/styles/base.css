@@ -76,6 +76,9 @@ ol, ul { list-style: none; }
 /* hidden until the intro timeline reveals them (JS only) */
 html.js [data-split], html.js [data-hero-fade], html.js [data-reveal] { visibility: hidden; }
 html.js [data-hc-item] { visibility: hidden; }
+/* The hero headline and its text show from the first paint (see heroIntro's animateCopy). On page-to-page
+   navigation the intro sets their start state while the transition panel still covers the page. */
+html.js [data-split="hero"], html.js [data-hero-fade] { visibility: visible; }
 @media (prefers-reduced-motion: reduce) {
   html.js [data-split], html.js [data-hero-fade], html.js [data-reveal], html.js [data-hc-item] { visibility: visible; }
 }

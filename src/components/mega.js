@@ -1,7 +1,7 @@
 // Services mega menu (desktop) and services accordion (mobile drawer).
 import { SERVICES, serviceBySlug } from '../data/services.js';
 import {
-  browser, phone, storefront, appShell, jobsTable, dispatchApp, driverScreen, autoCard, hub, designMorph, testConsole, tickets,
+  browser, phone, bizSite, appShell, jobsTable, dispatchApp, driverScreen, autoCard, hub, designMorph, testConsole, tickets,
 } from './visuals.js';
 
 export const MEGA_GROUPS = [
@@ -12,10 +12,10 @@ export const MEGA_GROUPS = [
 
 // One small, recognisable product scene per service for the featured panel.
 const SCENES = {
-  'websites-ecommerce': () => browser('yourstore.com', storefront({ banner: 'nav-store-banner' }), 'mega__bw'),
-  'web-app-development': () => browser('ops.yourcompany.com', dispatchApp(), 'mega__bw'),
+  'websites-ecommerce': () => browser('ridgelinefreight.com', bizSite(), 'mega__bw'),
+  'web-app-development': () => browser('ops.ridgelinefreight.com', dispatchApp(), 'mega__bw'),
   'mobile-app-development': () => `<div class="mega__phones"><div class="mega__phone">${phone(driverScreen('notify'))}</div><span class="mega__arrow">→</span><div class="mega__phone">${phone(driverScreen('job'))}</div></div>`,
-  'custom-software': () => browser('ops.yourcompany.com', appShell('Orders', jobsTable(4), 0, 'Synced'), 'mega__bw'),
+  'custom-software': () => browser('ops.ridgelinefreight.com', appShell('Orders', jobsTable(4), 0, 'Synced'), 'mega__bw'),
   'ai-automation': () => `<div class="mega__flow">${['Email', 'Classify', 'Retrieve', 'Verify', 'Draft', 'Approve', 'Send'].map((t, i) => `<span class="mega__fn ${t === 'Approve' ? 'mega__fn--human' : ''}"><i>${i + 1}</i>${t}${t === 'Approve' ? '<em>Person</em>' : ''}</span>`).join('<b></b>')}</div>`,
   'api-integration': () => `<div class="mega__hub">${hub()}</div>`,
   'ui-ux': () => `<div class="mega__dm">${designMorph()}</div>`,

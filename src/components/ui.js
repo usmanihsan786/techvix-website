@@ -36,7 +36,7 @@ export const img = (src, alt = '', cls = '', attrs = '') =>
   `<img class="${cls}" src="${src}" alt="${alt}" loading="lazy" decoding="async" ${attrs}>`;
 
 // same as maskImg, for a replaceable image slot (src/data/image-slots.js)
-export const maskSlot = (id, alt = '', cls = '', parallax = true) =>
+export const maskSlot = (id, alt, cls = '', parallax = true) =>
   `<figure class="mimg ${cls}" data-mask>${slotImg(id, { alt, attrs: `loading="lazy" decoding="async" ${parallax ? 'data-parallax-img' : ''}` })}</figure>`;
 export const maskImg = (src, alt = '', cls = '', parallax = true) =>
   `<figure class="mimg ${cls}" data-mask><img src="${src}" alt="${alt}" loading="lazy" decoding="async" ${parallax ? 'data-parallax-img' : ''}></figure>`;
@@ -136,7 +136,7 @@ export function footer() {
       </div>
     </div>
   </div>
-  <div class="footer__giant" aria-hidden="true">${mark('light', 'footer__mark')}<span>Built to Solve.</span></div>
+  <div class="footer__giant" aria-hidden="true">${mark('light', 'footer__mark')}<span>Less manual work.<br>More time to grow.</span></div>
   <div class="footer__bottom wrap">
     <span>© <span data-year>2026</span> Techvix. All rights reserved.</span>
      <span class="footer__legal"><a href="/apps">App Privacy</a> · <a href="/credits">Image credits</a></span>

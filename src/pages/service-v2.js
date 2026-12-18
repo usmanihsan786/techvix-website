@@ -101,7 +101,7 @@ function problem(s, c) {
   const vis = c.problemBA
     ? `${beforeAfter(`<div class="spx__scene">${c.problemBA[0]()}</div>`, `<div class="spx__scene spx__scene--after">${c.problemBA[1]()}</div>`, { labelA: c.problemBA[2], labelB: c.problemBA[3], end: 40 })}<p class="wap__hint mono">Drag to compare</p>`
     : c.problemPhoto
-      ? photoCard(c.problemPhoto, "pcard--spx", "")
+      ? photoCard(c.problemPhoto, "pcard--spx")
       : `<div class="spx__single">${c.problemScene()}</div>`;
   return `
 <section class="spx section ${c.problemBA || c.problemPhoto ? "" : "spx--flip"}">
@@ -226,15 +226,15 @@ const CENTER = {
     const frames = [
       [
         "Old website",
-        `<div class="jr__bw">${browser("yourcompany.com", oldSite())}</div>`,
+        `<div class="jr__bw">${browser("ridgelinefreight.com", oldSite())}</div>`,
       ],
       [
         "Modern, responsive site",
-        `<div class="jr__bw">${browser("yourstore.com", storefront())}</div>`,
+        `<div class="jr__bw">${browser("ridgelinesupply.com", storefront())}</div>`,
       ],
       [
         "Product page",
-        `<div class="jr__bw">${browser("yourstore.com/cat6-patch-kit", productPage())}</div>`,
+        `<div class="jr__bw">${browser("ridgelinesupply.com/cat6-patch-kit", productPage())}</div>`,
       ],
       ["Cart", `<div class="jr__card">${cartScene()}</div>`],
       ["Checkout", `<div class="jr__card jr__card--co">${checkout()}</div>`],
@@ -270,7 +270,7 @@ const CENTER = {
 <section class="maw section" data-theme="dark">
   <div class="wrap">
     <div class="maw__head">${caseHead("Apps for customers, members and teams.")}</div>
-    <div class="maw__grid">${kinds.map(([id, t, d]) => `<article class="maw__c" data-reveal>${photoCard(id, "pcard--maw", "")}<h3>${t}</h3><p>${d}</p></article>`).join("")}</div>
+    <div class="maw__grid">${kinds.map(([id, t, d]) => `<article class="maw__c" data-reveal>${photoCard(id, "pcard--maw")}<h3>${t}</h3><p>${d}</p></article>`).join("")}</div>
   </div>
 </section>`;
   },
@@ -442,7 +442,7 @@ const CENTER = {
       ${caseHead("Turning a confusing workflow into a usable product.", "")}
       <div class="ux__tabs" role="tablist">${stages.map(([t], i) => `<button class="ux__tab ${i === 0 ? "on" : ""}" role="tab" aria-selected="${i === 0}" data-ux-tab="${i}"><span class="mono">${pad(i)}</span>${t}</button>`).join("")}</div>
       <div class="ux__frame ux__frame--photo" data-ux-frame data-stage="0">
-        ${["uiux-workflow-design", "uiux-wireframes", "uiux-prototype-review", "uiux-design-review", "uiux-responsive-states"].map((id, i) => `<div class="ux__l ux__l--${i}">${photoCard(id, "pcard--fill", "")}</div>`).join("")}
+        ${["uiux-workflow-design", "uiux-wireframes", "uiux-prototype-review", "uiux-design-review", "uiux-responsive-states"].map((id, i) => `<div class="ux__l ux__l--${i}">${photoCard(id, "pcard--fill")}</div>`).join("")}
       </div>
       <p class="ux__cap" data-ux-cap>${stages.map(([t, d], i) => `<span class="${i === 0 ? "on" : ""}">${d}</span>`).join("")}</p>
     </div>
@@ -506,16 +506,16 @@ export const CONFIG = {
     // hero device screens are replaceable images: public/images/services/websites-ecommerce/
     // website-checkout.webp is a complete checkout card; without it the coded card is shown
     hero: () =>
-      `<div class="hv__a">${browser("yourstore.com", slotBox("ecom-website-desktop", "islot--site-desktop"))}</div><div class="hv__b">${phone(slotBox("ecom-website-mobile", "islot--site-mobile"))}</div><div class="hv__c">${hasSlotFile("ecom-website-checkout") ? slotBox("ecom-website-checkout", "ui islot--checkout", "Checkout: ergonomic task chair and desk mat, total $898.00") : checkout((p, i) => slotTile(i ? "ecom-website-checkout-2" : "ecom-website-checkout-1", "co__thumb"), ["ecom-website-checkout-1", "ecom-website-checkout-2"])}</div>`,
+      `<div class="hv__a">${browser("ridgelinesupply.com", slotBox("ecom-website-desktop", "islot--site-desktop"))}</div><div class="hv__b">${phone(slotBox("ecom-website-mobile", "islot--site-mobile"))}</div><div class="hv__c">${hasSlotFile("ecom-website-checkout") ? slotBox("ecom-website-checkout", "ui islot--checkout", "Checkout: ergonomic task chair and desk mat, total $898.00") : checkout((p, i) => slotTile(i ? "ecom-website-checkout-2" : "ecom-website-checkout-1", "co__thumb"), ["ecom-website-checkout-1", "ecom-website-checkout-2"])}</div>`,
     problemBA: [
       () => `<div class="spx__site">${oldSite()}</div>`,
-      () => inBrowser("yourcompany.com", bizSite()),
+      () => inBrowser("ridgelinefreight.com", bizSite()),
       "Outdated site",
       "Rebuilt",
     ],
     buildsPhoto: true,
     builds: () =>
-      `${photoCard("ecom-product-experience", "pcard--fill", "A product being browsed and bought online")}<div class="sbx__over sbx__over--logos">${["wordpress", "shopify", "woocommerce", "react"].map((k) => `<span>${techLogo(k)}</span>`).join("")}</div>`,
+      `${photoCard("ecom-product-experience", "pcard--fill", "A product being browsed and bought online")}<div class="sbx__over sbx__over--logos">${["wordpress", "shopify", "woocommerce", "react"].map((k) => `<span>${techLogo(k, { named: true })}</span>`).join("")}</div>`,
   },
   "mobile-app-development": {
     tone: "dark",
@@ -541,7 +541,7 @@ export const CONFIG = {
       () => `<div class="ui">${spreadsheet()}</div>`,
       () =>
         inBrowser(
-          "ops.yourcompany.com",
+          "ops.ridgelinefreight.com",
           appShell("Requests", requestsTable(4), 0, "Synced")
         ),
       "Spreadsheets",

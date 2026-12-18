@@ -41,7 +41,7 @@ function hero() {
   <div class="hero__bg" aria-hidden="true"><img ${srcAttrs('/images/architecture-glass.jpg')} alt="" data-hero-img fetchpriority="high" decoding="async"><div class="hero__shade"></div><div class="hero__grid"></div></div>
   <div class="hero__inner wrap">
     <div class="hero__copy">
-      <span data-hero-fade>${eyebrow('Custom software &amp; AI automation for businesses worldwide', 'on-dark')}</span>
+      <span data-hero-fade>${eyebrow('Custom software &amp; AI automation for US businesses', 'on-dark')}</span>
       <h1 class="hero__title" data-split="hero">Less manual work. <em>More time to grow.</em></h1>
       <p class="hero__body" data-hero-fade>We build AI automations, custom software, apps and integrations that take repetitive work off your team, from paperwork and data entry to follow-ups and disconnected systems. You stay in control of every decision.</p>
       <div class="hero__actions" data-hero-fade>
@@ -110,7 +110,7 @@ function values() {
         <div class="bento__txt"><h3>Problem first, always</h3><p>We do not arrive with a favourite technology. We arrive with questions, and recommend what actually solves the problem, including when that is less than you expected.</p></div>
       </article>
       <article class="bento" data-reveal>
-        <div class="bento__logos">${['dotnet', 'angular', 'react', 'flutter', 'azure', 'aws', 'sqlserver', 'docker', 'aiagents'].map((k) => `<span>${techLogo(k)}</span>`).join('')}</div>
+        <div class="bento__logos">${['dotnet', 'angular', 'react', 'flutter', 'azure', 'aws', 'sqlserver', 'docker', 'aiagents'].map((k) => `<span>${techLogo(k, { named: true })}</span>`).join('')}</div>
         <h3>One team, full stack</h3><p>Websites, software, mobile, AI, integrations, cloud and QA under one roof, so nothing falls between vendors.</p>
       </article>
       <article class="bento bento--dark" data-reveal>
@@ -278,7 +278,7 @@ function faqSection() {
 
 export default function home() {
   return {
-    title: 'Techvix | Custom Software & AI Automation for Businesses Worldwide',
+    title: 'Techvix | Custom Software & AI Automation for US Businesses',
     description: 'We build AI automations, custom software, apps and integrations that remove manual work from your team. Start with a free 15-minute call.',
     theme: 'dark',
     mount: 'home',

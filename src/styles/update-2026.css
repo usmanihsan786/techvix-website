@@ -325,3 +325,41 @@ a.bld__c:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--
   :is(.footer a, .link, main a[href^="/apps/"], .pil__t a, .who__note a, .prb a):not(.btn) { position: relative; }
   :is(.footer a, .link, main a[href^="/apps/"], .pil__t a, .who__note a, .prb a):not(.btn)::before { content: ''; position: absolute; inset: -9px -4px; }
 }
+
+/* Footer sign-off: the tagline is now two lines ("Less manual work. / More time to grow."), so it is
+   set smaller than the old one-line "Built to Solve." to keep each line on one row. */
+.footer__giant span { font-size: clamp(30px, 8.4vw, 140px); line-height: .95; padding-bottom: .14em; }
+.footer__tag { text-wrap: balance; }
+
+/* The 2014-style "old website" mockup: a full-width BEFORE bar across the top, so it can never be read as
+   a site Techvix builds today. */
+.old { padding-top: 2.4em; }
+.old .old__flag { top: 0; left: 0; right: 0; border-radius: 0; padding: .45em 1em; font-size: max(11px, .9em); letter-spacing: .14em; text-align: center; }
+.old .old__flag small { font-weight: 600; letter-spacing: .04em; text-transform: none; opacity: .85; }
+
+/* Hero slide vs. slideshow bar (desktop/tablet). The slides share one grid cell, so the hero slide is as
+   tall as the tallest slide (e.g. 984px on a 768px-high screen) and its copy was centred in that height,
+   pushing the buttons under the sticky slideshow bar. Centre the copy in the visible screen instead. */
+@media (min-width: 768px) {
+  .hxs--hero .hero { justify-content: flex-start; }
+  .hxs--hero .hero > .hero__inner { min-height: calc(100svh - clamp(92px, 12vh, 130px) - 84px); }
+  .hxs--hero .hero--v2 .hero__copy { gap: clamp(12px, 1.8vh, 20px); }
+}
+/* past ~92px the headline wraps to 4 lines in the ~550px text column */
+@media (min-width: 1024px) {
+  .hxs--hero .hero--v2 .hero__title { font-size: clamp(46px, 6.4vw, 92px); }
+}
+/* Mid-size screens (e.g. 1024x768): tighter type so headline, text, buttons and trust line fit above the bar. */
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 920px) {
+  .hxs--hero .hero--v2 .hero__title { font-size: min(7.4vw, 10.5vh); }
+  .hxs--hero .hero--v2 .hero__copy { gap: clamp(12px, 2vh, 20px); }
+  .hxs--hero .hero--v2 .hero__body { font-size: 15px; line-height: 1.5; }
+  .hxs--hero .hero--v2 .hero__actions { flex-wrap: nowrap; gap: 10px; }
+  .hxs--hero .hero--v2 .hero__actions .btn { font-size: 14.5px; padding-left: 18px; white-space: nowrap; }
+}
+/* In the Websites & Ecommerce drag-to-compare, the old site was a fixed 40em tall inside a ~24em frame and
+   centred, so its top (with the BEFORE bar) was always cropped away. Fit it to the frame, top-aligned. */
+.spx__scene .spx__site { height: 100%; align-self: stretch; }
+.spx__scene .spx__site .old { font-size: .95em; }
+.spx__scene .spx__site { margin-top: 2.6em; height: calc(100% - 2.6em); }
+.spx__scene .spx__site .old__flag { text-align: left; }

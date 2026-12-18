@@ -2,7 +2,7 @@
 
 Master image-production checklist. Generated from `src/data/image-slots.js` and the files in `public/images` (it updates itself when you add an image; edit the registry, not this file).
 
-**128 image slots · 89 present · 39 missing**
+**128 image slots · 93 present · 35 missing**
 
 ## Homepage carousel
 
@@ -22,7 +22,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 |---|---:|---:|---:|
 | Homepage | 18 | 15 | 3 |
 | Navigation | 1 | 0 | 1 |
-| Websites & Ecommerce | 17 | 10 | 7 |
+| Websites & Ecommerce | 17 | 14 | 3 |
 | Web App Development | 7 | 6 | 1 |
 | Mobile App Development | 10 | 9 | 1 |
 | Custom Software Development | 5 | 4 | 1 |
@@ -46,7 +46,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Industries overview | 1 | 1 | 0 |
 | Real problems we solve | 1 | 0 | 1 |
 | Legacy modernization | 2 | 0 | 2 |
-| **Total** | **128** | **89** | **39** |
+| **Total** | **128** | **93** | **35** |
 
 ---
 
@@ -471,7 +471,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Rendered mobile (390) | not shown |
 | Focal point | desktop `50% 50%` · mobile `50% 50%` |
 | UI over the image | Banner headline and buttons (left). |
-| Should show | Retail banner photo for the fictional YOURBRAND store (products in a bright setting). |
+| Should show | Retail banner photo for the fictional Ridgeline Supply store (products in a bright setting). |
 | Visible on | Desktop mega menu only |
 
 ---
@@ -607,7 +607,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Rendered mobile (390) | 277×55px |
 | Focal point | desktop `50% 60%` · mobile `50% 60%` |
 | UI over the image | Banner headline and buttons (left). |
-| Should show | Retail banner photo for the fictional YOURBRAND store. |
+| Should show | Retail banner photo for the fictional Ridgeline Supply store. |
 | Visible on | Desktop, tablet and mobile |
 
 ### Product · Rack Server 2U
@@ -700,7 +700,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Company site hero
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -717,12 +717,12 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Rendered mobile (390) | 144×115px |
 | Focal point | desktop `50% 50%` · mobile `50% 50%` |
 | UI over the image | Company-site headline panel beside it. |
-| Should show | Photo of a commercial operation at work (the "YOURCOMPANY" business website hero). |
+| Should show | Photo of a commercial operation at work (the "Ridgeline Freight" business website hero). |
 | Visible on | Desktop, tablet and mobile |
 
 ### Company site card · Fleet & delivery
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -744,7 +744,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Company site card · Warehousing
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -766,7 +766,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Company site card · Operations desk
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|

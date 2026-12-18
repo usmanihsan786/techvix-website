@@ -298,7 +298,7 @@ const first = renderPage(location.pathname, { hydrate });
 mountPage(first);
 // Start the intro once fonts are ready (so SplitText measures real lines), but never wait long.
 Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]).then(() => {
-  ctx.add(() => heroIntro(document.getElementById('main'), 0.1));
+  ctx.add(() => heroIntro(document.getElementById('main'), 0.1, { animateCopy: false }));
   ScrollTrigger.refresh();
 });
 if (location.hash) setTimeout(() => scrollToHash(location.hash), 400);
