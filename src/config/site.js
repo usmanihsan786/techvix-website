@@ -13,7 +13,7 @@ export const SITE = {
   whatsappUrl: '{{WHATSAPP_URL}}',
   // Web3Forms access key for the contact form. Create it free at https://web3forms.com with
   // hello@techvix.us; submissions are emailed to that address. Safe to keep in public code.
-  formAccessKey: '{{WEB3FORMS_ACCESS_KEY}}',
+  formAccessKey: 'cfe42c73-be54-4255-9c06-5c21246bdbeb',
   linkedinUrl: 'https://www.linkedin.com/in/usmanihsan786',
   // founder headshot; until it is provided a neutral placeholder is shown
   founderPhoto: '/brand/founder.webp',
