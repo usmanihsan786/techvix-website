@@ -48,6 +48,8 @@ function setMeta(page) {
   set('meta[property="og:title"]', page.title);
   set('meta[property="og:description"]', page.description);
   set('meta[property="og:url"]', SITE.url + (page.path === '/' ? '/' : page.path));
+  const can = document.querySelector('link[rel="canonical"]');
+  if (can) can.setAttribute('href', SITE.url + (page.path === '/' ? '/' : page.path));
   // page-level structured data (FAQPage, …); the Organization block in the shell stays
   document.querySelectorAll('script[data-page-ld]').forEach((el) => el.remove());
   (page.jsonLd || []).forEach((obj) => {

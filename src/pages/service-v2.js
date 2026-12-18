@@ -9,6 +9,9 @@ import {
   arrowRight,
   check,
 } from "../components/ui.js";
+import { startSmall } from "../components/sections.js";
+import { INDUSTRIES } from "../data/industries.js";
+import { buildCards } from "./industry.js";
 import {
   browser,
   phone,
@@ -619,6 +622,31 @@ export const CONFIG = {
   },
 };
 
+// AI & Automation: "By industry" cards linking to the industry pages
+function byIndustry() {
+  return buildCards(
+    INDUSTRIES.map((i) => [i.name, i.aiCard, `/industries/${i.slug}`]),
+    { title: "By industry", lead: "The same AI building blocks, applied to the work your industry does every day." }
+  ).replace('class="bld section"', 'class="bld bld--ind section"');
+}
+
+// Custom Software: link to the legacy-modernization page
+function legacyLink() {
+  return `
+<section class="sbox section">
+  <div class="wrap">
+    <div class="sbox__card" data-reveal>
+      <div>
+        ${eyebrow("Legacy modernization")}
+        <h2 class="sbox__t">Still running on Microsoft Access or VB6?</h2>
+        <p class="sbox__sub">We rebuild old Access, VB6 and early .NET applications as modern, secure .NET web apps, keeping the business rules your team depends on.</p>
+      </div>
+      <div class="sbox__actions">${btn("See legacy modernization", "/legacy-modernization", "dark")}</div>
+    </div>
+  </div>
+</section>`;
+}
+
 export default function serviceV2Page(s) {
   const c = CONFIG[s.slug];
   return {
@@ -634,8 +662,11 @@ export default function serviceV2Page(s) {
       process(s, c),
       tech(s),
       faqs(s),
+      s.slug === "ai-automation" ? byIndustry() : "",
+      s.slug === "custom-software" ? legacyLink() : "",
       related(s),
-      ctaBand({ title: "What problem are we solving?", slot: `svc-${s.slug}-cta` }),
+      startSmall({ compact: true }),
+      ctaBand({ slot: `svc-${s.slug}-cta` }),
     ].join(""),
   };
 }

@@ -1,6 +1,7 @@
 // Web App Development: the reference layout for service pages (visual-first rhythm).
 // All copy comes from data/services.js; secondary detail is progressively revealed.
 import { btn, eyebrow, faq, ctaBand, arrowRight, check } from '../components/ui.js';
+import { startSmall } from '../components/sections.js';
 import { browser, phone, appShell, requestsTable, approval, auditLog, designMorph, uiIcon } from '../components/visuals.js';
 import { beforeAfter } from '../components/scenes.js';
 import { releases, rollout, workflowMap, scatteredWork, onePortal } from '../components/webapp-scenes.js';
@@ -167,6 +168,6 @@ export default function webAppPage(s) {
     description: s.short,
     theme: 'dark',
     mount: 'service',
-    html: [hero(s), problem(s), builds(s), how(s), useCase(), when(s), tech(s), faqs(s), related(s), ctaBand({ title: 'What problem are we solving?', slot: 'svc-web-app-development-cta' })].join(''),
+    html: [hero(s), problem(s), builds(s), how(s), useCase(), when(s), tech(s), faqs(s), related(s), startSmall({ compact: true }), ctaBand({ slot: 'svc-web-app-development-cta' })].join(''),
   };
 }

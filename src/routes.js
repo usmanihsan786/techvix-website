@@ -8,6 +8,8 @@ import { workIndex, caseStudy } from './pages/work.js';
 import { insightsIndex, article, contact, credits, notFound } from './pages/editorial.js';
 import { appsIndex, appPrivacy, appDeleteAccount } from './pages/legal.js';
 import industry from './pages/industry.js';
+import problems from './pages/problems.js';
+import legacy from './pages/legacy.js';
 import { INDUSTRIES } from './data/industries.js';
 import { APPS } from './data/apps.js';
 import { SERVICES } from './data/services.js';
@@ -21,6 +23,8 @@ const ROUTES = [
   ['/work', workIndex],
   ['/work/:slug', caseStudy],
   ['/industries/:slug', industry],
+  ['/problems', problems],
+  ['/legacy-modernization', legacy],
   ['/solutions/field-owner-os', fieldOwner],
   ['/about', about],
   ['/insights', insightsIndex],
@@ -33,7 +37,7 @@ const ROUTES = [
 ];
 
 // Old URLs that moved (permanent redirects; also listed in vercel.json for the server).
-export const REDIRECTS = { '/work/techvix-tms': '/work/techvix-tms' };
+export const REDIRECTS = { '/work/truxpilot': '/work/techvix-tms' };
 
 export function resolve(pathname) {
   const raw = pathname.replace(/\/+$/, '') || '/';
@@ -52,7 +56,7 @@ export function resolve(pathname) {
 }
 
 export const ALL_PATHS = [
-  '/', '/services', '/work', '/solutions/field-owner-os', '/about', '/insights', '/contact', '/credits', '/apps',
+  '/', '/services', '/work', '/problems', '/legacy-modernization', '/solutions/field-owner-os', '/about', '/insights', '/contact', '/credits', '/apps',
   ...APPS.flatMap((a) => [`/apps/${a.slug}/privacy`, `/apps/${a.slug}/delete-account`]),
   ...INDUSTRIES.map((i) => `/industries/${i.slug}`),
   ...SERVICES.map((s) => `/services/${s.slug}`),
