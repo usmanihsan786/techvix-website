@@ -2,7 +2,7 @@ import { SERVICES } from '../data/services.js';
 import { slotImg } from './image-slot.js';
 import { megaMenu, mobileServices } from './mega.js';
 import { socialIcons } from './social-icons.js';
-import { SITE, EXT, mailto } from '../config/site.js';
+import { SITE, EXT, mailto, bookAttrs, hasWhatsapp } from '../config/site.js';
 import { INDUSTRIES } from '../data/industries.js';
 
 export const arrow = (cls = '') =>
@@ -45,7 +45,7 @@ const chev = `<svg viewBox="0 0 12 12" class="nav__chev" aria-hidden="true"><pat
 
 // Primary booking button (external, new tab). variant/size follow btn().
 export const bookBtn = (label = 'Book a 15-min call', variant = 'primary', cls = '') =>
-  `<a class="btn btn--${variant} ${cls}" href="${SITE.bookingUrl}" ${EXT} data-magnetic><span class="btn__label">${label}</span><span class="btn__ic">${arrow()}</span></a>`;
+  `<a class="btn btn--${variant} ${cls}" ${bookAttrs()} data-magnetic><span class="btn__label">${label}</span><span class="btn__ic">${arrow()}</span></a>`;
 
 export function nav() {
   return `
@@ -109,7 +109,7 @@ export function footer() {
       <p class="footer__txt">${SITE.message}</p>
       <ul class="footer__contact">
         <li><a href="${mailto}">${SITE.email}</a></li>
-        <li><a href="${SITE.whatsappUrl}" ${EXT}>WhatsApp</a></li>
+        ${hasWhatsapp() ? `<li><a href="${SITE.whatsappUrl}" ${EXT}>WhatsApp</a></li>` : ''}
         <li><a href="${SITE.linkedinUrl}" ${EXT}>LinkedIn</a></li>
       </ul>
       ${bookBtn()}

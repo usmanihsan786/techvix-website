@@ -1,5 +1,5 @@
 import { btn, eyebrow, ctaBand, arrowRight, arrow, pageHero } from '../components/ui.js';
-import { SITE, EXT, mailto } from '../config/site.js';
+import { SITE, EXT, mailto, bookAttrs, hasBooking, hasWhatsapp } from '../config/site.js';
 import { slotImg } from '../components/image-slot.js';
 import { INSIGHTS, insightBySlug } from '../data/insights.js';
 import { SERVICES } from '../data/services.js';
@@ -115,9 +115,9 @@ export function contact() {
     </div>
     <div class="ct__side" data-hero-fade>
       <ul class="ct__opts" aria-label="Other ways to reach us">
-        <li><a href="${SITE.bookingUrl}" ${EXT}>${ic('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4')}<b>Book a 15-min call</b><small>Pick a time that suits you</small></a></li>
+        ${hasBooking() ? `<li><a ${bookAttrs()}>${ic('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4')}<b>Book a 15-min call</b><small>Pick a time that suits you</small></a></li>` : ''}
         <li><a href="${mailto}">${ic('M3 6h18v12H3zM3 7l9 6 9-6')}<b>Email</b><small>${SITE.email}</small></a></li>
-        <li><a href="${SITE.whatsappUrl}" ${EXT}>${ic('M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.4zM9.5 9.5c.5 2 2 3.5 4 4')}<b>WhatsApp</b><small>Message us directly</small></a></li>
+        ${hasWhatsapp() ? `<li><a href="${SITE.whatsappUrl}" ${EXT}>${ic('M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.4zM9.5 9.5c.5 2 2 3.5 4 4')}<b>WhatsApp</b><small>Message us directly</small></a></li>` : ''}
       </ul>
       <form class="form" data-contact-form novalidate>
         <div class="form__grid">

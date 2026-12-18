@@ -30,3 +30,11 @@ export const founderPhotoSrc = () => (isPlaceholder(SITE.founderPhoto) ? SITE.fo
 
 // Attributes for links that leave the site (booking, WhatsApp, LinkedIn).
 export const EXT = 'target="_blank" rel="noopener noreferrer"';
+
+// Booking link as a ready-made attribute string. Until {{BOOKING_URL}} is replaced, booking buttons
+// go to the contact form with "Book a call" preselected instead of a broken placeholder address.
+export const BOOK_FALLBACK = '/contact?start=call';
+export const hasBooking = () => !isPlaceholder(SITE.bookingUrl);
+export const bookAttrs = () => (hasBooking() ? `href="${SITE.bookingUrl}" ${EXT}` : `href="${BOOK_FALLBACK}"`);
+// WhatsApp links are left out entirely until {{WHATSAPP_URL}} is replaced.
+export const hasWhatsapp = () => !isPlaceholder(SITE.whatsappUrl);

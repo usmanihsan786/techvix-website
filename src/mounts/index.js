@@ -3,7 +3,7 @@ import { stepPin, signal } from '../motion/common.js';
 import { mountServicesV2 } from './services-v2.js';
 import { mountRealProblems } from './real-problems.js';
 import { mountAgency } from './solutions.js';
-import { SITE } from '../config/site.js';
+import { SITE, hasBooking } from '../config/site.js';
 
 const $ = (r, s) => r.querySelector(s);
 const $$ = (r, s) => Array.from(r.querySelectorAll(s));
@@ -685,7 +685,7 @@ function mountContact(root) {
       if (!res.ok) throw new Error(String(res.status));
       const first = esc(data.name.trim().split(/\s+/)[0]);
       form.reset();
-      status.innerHTML = `Thanks, ${first}. We’ll reply within one US business day. Want to talk sooner? <a href="${SITE.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a 15-minute call</a>.`;
+      status.innerHTML = `Thanks, ${first}. We’ll reply within one US business day. ${hasBooking() ? `Want to talk sooner? <a href="${SITE.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a 15-minute call</a>.` : ''}`;
       status.classList.add('is-ok');
     } catch {
       status.textContent = 'Something went wrong sending your message. Please try again, or email us directly.';
