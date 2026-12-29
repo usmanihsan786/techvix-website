@@ -86,7 +86,7 @@ function gallery() {
   return `
 <section class="gal section" id="selected-work">
   <div class="wrap gal__head">
-    ${sectionHead({ eyebrow: 'Selected work', title: 'Inside the products.', lead: 'Screens from Techvix TMS (in closed testing) and our AI Operations Platform concept. Drag to explore.', align: 'split' })}
+    ${sectionHead({ eyebrow: 'Selected work', title: 'Inside the products.', lead: 'Screens from Techvix TMS and our AI Operations Platform concept. Drag to explore.', align: 'split' })}
   </div>
   <div class="gal__rail" data-drag-rail>
     ${shots

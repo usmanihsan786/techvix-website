@@ -4,11 +4,11 @@
 export const WORK = [
   {
     slug: 'techvix-tms',
-    seoDesc: 'How Techvix TMS and its driver app bring dispatch, drivers and documents into one system for trucking companies. In closed testing now.',
+    seoDesc: 'How Techvix TMS and its driver app bring dispatch, drivers and documents into one system for trucking companies.',
     imgKey: 'truxpilot', // image slot ids keep the original key so existing photos still load
     name: 'Techvix TMS',
     heading: 'Techvix TMS + Driver App',
-    label: 'Techvix product, in testing',
+    label: 'Techvix product',
     status: true, // shows a Book a demo button
     industry: 'Trucking & Logistics',
     title: 'One connected system for dispatch, drivers and the road.',

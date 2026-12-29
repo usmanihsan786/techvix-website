@@ -27,7 +27,7 @@
 - [Legacy modernization (Access, VB6, early .NET)](https://techvix.us/legacy-modernization)
 
 ## Products and concepts
-- [Techvix TMS + Driver App](https://techvix.us/work/techvix-tms): Techvix's own trucking product, in closed testing
+- [Techvix TMS + Driver App](https://techvix.us/work/techvix-tms): Techvix's own trucking product
 - [AI Operations Platform](https://techvix.us/work/ai-operations-platform): concept
 - [Field Owner OS](https://techvix.us/solutions/field-owner-os): solution concept for home service businesses
 
