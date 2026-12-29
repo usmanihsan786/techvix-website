@@ -124,8 +124,8 @@ export const IMAGE_FILES = {
   "/images/app/driver-login": "/images/app/driver-login.png?v=my8fhj1t8ozr",
   "/images/app/driver-pod": "/images/app/driver-pod.png?v=my8fhj1y1ovx",
   "/images/app/driver-stops": "/images/app/driver-stops.png?v=my8fhj2e3i7g",
-  "/images/app/tms-dashboard": "/images/app/tms-dashboard.png?v=my8fnm0zl9wo",
-  "/images/app/tms-drivers": "/images/app/tms-drivers.png?v=my8fnm186kxn",
-  "/images/app/tms-shipments": "/images/app/tms-shipments.png?v=my8fnm1d9lau",
+  "/images/app/tms-dashboard": "/images/app/tms-dashboard.png?v=my8g13tyhc8h",
+  "/images/app/tms-drivers": "/images/app/tms-drivers.png?v=my8g13v763kg",
+  "/images/app/tms-shipments": "/images/app/tms-shipments.png?v=my8g13up9ctt",
   "/images/understand": "/images/understand.png?v=muelhmwa14s73"
 };
