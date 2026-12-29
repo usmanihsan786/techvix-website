@@ -423,3 +423,8 @@ img[data-image-slot='contact-hero'] { opacity: 1; filter: brightness(1.7); }
 .ph__frame:has(.ph__shot) .ph__screen { background: #06182d; aspect-ratio: 827 / 1840; }
 .ph__frame:has(.ph__shot) .ph__island { top: 3.7%; width: 30%; height: auto; aspect-ratio: 3.6; margin-left: -15%; }
 @media (max-width: 767px) { .tms__ph .ph__status { display: none; } }
+
+/* Real Techvix TMS office screens inside the browser frame */
+.bw__shot { display: block; width: 100%; height: auto; max-width: none; }
+/* The driver app scans the signed paper POD; it does not capture a signature */
+.t2__sig { display: none; }

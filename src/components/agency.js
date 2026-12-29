@@ -2,7 +2,7 @@
 // Layout follows BURJSOFT-TO-TECHVIX-BLUEPRINT.md; colour direction: white content, deep navy
 // frame (header, hero, closing, footer), royal blue only for primary actions and small details.
 import { TECH, techLogo } from '../data/tech.js';
-import { browser, phone, dispatchApp, driverScreen, inbox, approval } from './visuals.js';
+import { browser, phone, adminScreen, driverScreen, inbox, approval } from './visuals.js';
 
 export const icon = (d, size = 20) => `<svg viewBox="0 0 20 20" width="${size}" height="${size}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 export const ICONS = {
@@ -71,7 +71,7 @@ export function techRows() {
 /* Portfolio carousel: real Techvix product screens only */
 export function workCarousel() {
   const slides = [
-    ['Techvix TMS · Dispatch board', '/work/techvix-tms', `<div class="ag-shot ag-shot--ui">${browser('Techvix TMS · Admin', dispatchApp())}</div>`],
+    ['Techvix TMS · Dashboard', '/work/techvix-tms', `<div class="ag-shot ag-shot--ui">${browser('Techvix TMS · Dashboard', adminScreen())}</div>`],
     ['Techvix TMS · Driver app', '/work/techvix-tms', `<div class="ag-shot ag-shot--phone">${phone(driverScreen('jobs'))}</div>`],
     ['AI Operations Platform · Classified inbox', '/work/ai-operations-platform', `<div class="ag-shot ag-shot--pad"><div class="ui">${inbox()}</div></div>`],
     ['AI Operations Platform · Approval with sources', '/work/ai-operations-platform', `<div class="ag-shot ag-shot--pad"><div class="ui">${approval()}</div></div>`],

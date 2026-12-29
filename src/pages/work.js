@@ -1,7 +1,7 @@
 import { btn, bookBtn, eyebrow, sectionHead, pageHero, ctaBand, arrowRight, check, maskImg } from '../components/ui.js';
 import { TMS_STATUS } from '../config/site.js';
 import { slotImg } from '../components/image-slot.js';
-import { browser, phone, dispatchApp, driverScreen, routeMap, inbox, approval, auditLog, sources, chat, flowLine } from '../components/visuals.js';
+import { browser, phone, adminScreen, driverScreen, routeMap, inbox, approval, auditLog, sources, chat, flowLine } from '../components/visuals.js';
 import { WORK, workBySlug, workImg } from '../data/work.js';
 import { productStory } from '../components/story.js';
 import { techChip, techTile } from '../data/tech.js';
@@ -10,7 +10,7 @@ function bigVisual(w) {
   if (w.slug === 'techvix-tms')
     return `<div class="wk__comp wk__comp--trux">
       <div class="wk__photo">${slotImg(`work-${workImg(w)}-overview`, { attrs: 'loading="lazy" data-parallax-img' })}</div>
-      ${browser('Techvix TMS · Admin', dispatchApp(), 'wk__bw')}
+      ${browser('Techvix TMS · Dashboard', adminScreen(), 'wk__bw')}
       ${phone(driverScreen('jobs'), 'wk__ph')}
     </div>`;
   return `<div class="wk__comp wk__comp--ai">
@@ -92,7 +92,9 @@ export function caseStudy({ slug }) {
   const screens =
     w.slug === 'techvix-tms'
       ? [
-          ['Admin · Dispatch board', browser('Techvix TMS · Admin', dispatchApp()), 'wide'],
+          ['Office app · Dashboard', browser('Techvix TMS · Dashboard', adminScreen()), 'wide'],
+          ['Office app · Shipments', browser('Techvix TMS · Shipments', adminScreen('shipments')), 'wide'],
+          ['Office app · Drivers', browser('Techvix TMS · Drivers', adminScreen('drivers')), 'wide'],
           ['Driver app · My jobs', phone(driverScreen('jobs')), 'phone'],
           ['Driver app · Route stops', phone(driverScreen('stops')), 'phone'],
           ['Driver app · Arrive and depart', phone(driverScreen('arrive')), 'phone'],

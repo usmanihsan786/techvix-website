@@ -48,6 +48,24 @@ export const IMAGE_VARIANTS = {
     480,
     827
   ],
+  "/images/app/tms-dashboard.png": [
+    480,
+    960,
+    1440,
+    2000
+  ],
+  "/images/app/tms-drivers.png": [
+    480,
+    960,
+    1440,
+    2000
+  ],
+  "/images/app/tms-shipments.png": [
+    480,
+    960,
+    1440,
+    1976
+  ],
   "/images/architecture-glass.jpg": [
     480,
     960,

@@ -1,7 +1,7 @@
 // Sections shared across pages: Who we help, Start small,
 // Techvix TMS product block, Founder, and FAQ structured data.
 import { btn, bookBtn, eyebrow, sectionHead, arrowRight, check } from './ui.js';
-import { browser, phone, dispatchApp, driverScreen } from './visuals.js';
+import { browser, phone, adminScreen, driverScreen } from './visuals.js';
 import { slotImg, srcAttrs } from './image-slot.js';
 import { SITE, TMS_STATUS, EXT, founderPhotoSrc } from '../config/site.js';
 import { INDUSTRIES, industryIcon } from '../data/industries.js';
@@ -92,7 +92,7 @@ export function tmsBlock() {
     </div>
     <div class="tms__vis" aria-hidden="true" data-tms>
       <div class="tms__bg">${slotImg('home-work-truxpilot', { attrs: 'loading="lazy" data-parallax-img' })}</div>
-      ${browser('Techvix TMS · Dispatch', dispatchApp(), 'tms__bw')}
+      ${browser('Techvix TMS · Dashboard', adminScreen(), 'tms__bw')}
       ${phone(driverScreen('jobs'), 'tms__ph')}
     </div>
   </div>

@@ -1,7 +1,7 @@
 import { btn, bookBtn, eyebrow, sectionHead, arrowRight, faq, ctaBand, check } from '../components/ui.js';
 import { whoWeHelp, startSmall, tmsBlock, founder, faqLd } from '../components/sections.js';
 import { slotImg, srcAttrs } from '../components/image-slot.js';
-import { heroComposition, browser, dispatchApp, phone, driverScreen, inbox, approval, auditLog, sources, chat, routeMap } from '../components/visuals.js';
+import { heroComposition, browser, adminScreen, phone, driverScreen, inbox, approval, auditLog, sources, chat } from '../components/visuals.js';
 import { PROBLEMS, beforeAfter } from '../components/scenes.js';
 import { heroCarousel } from '../components/real-problems.js';
 import { insightBySlug } from '../data/insights.js';
@@ -73,9 +73,9 @@ function problems() {
 
 function gallery() {
   const shots = [
-    ['Techvix TMS', 'Dispatch board', browser('Techvix TMS · Admin', dispatchApp()), 'wide'],
+    ['Techvix TMS', 'Dashboard', browser('Techvix TMS · Dashboard', adminScreen()), 'wide'],
     ['Techvix TMS', 'Driver app', phone(driverScreen('jobs')), 'phone'],
-    ['Techvix TMS', 'Live route', `<div class="ui gl__map">${routeMap('gl')}</div>`, ''],
+    ['Techvix TMS', 'Shipments', browser('Techvix TMS · Shipments', adminScreen('shipments')), 'wide'],
     ['Techvix TMS', 'Proof of delivery', phone(driverScreen('pod')), 'phone'],
     ['AI Operations', 'Classified inbox', `<div class="ui gl__pad">${inbox()}</div>`, ''],
     ['AI Operations', 'Approval with sources', `<div class="ui gl__pad">${approval()}</div>`, ''],

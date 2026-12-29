@@ -201,6 +201,17 @@ const DRIVER_SCREENS = {
 export const driverScreen = (name = 'jobs') =>
   `<img class="ph__shot" ${srcAttrs(`/images/app/driver-${name}.png`, '320px')} alt="${DRIVER_SCREENS[name]}" width="827" height="1840" loading="lazy" decoding="async">`;
 
+// Real screens of the Techvix TMS office app, same rule: demo names, contacts and load numbers only.
+const ADMIN_SCREENS = {
+  dashboard: ['Techvix TMS dashboard: fleet totals, a live map of trucks across the US and recent shipments.', 1158, 2000],
+  shipments: ['Techvix TMS shipment list: three loads with status, route, pick-up, delivery, driver and distance.', 1009, 1976],
+  drivers: ['Techvix TMS drivers list with search, filters and each driver’s status and contact details.', 970, 2000],
+};
+export const adminScreen = (name = 'dashboard') => {
+  const [alt, h, w] = ADMIN_SCREENS[name];
+  return `<img class="bw__shot" ${srcAttrs(`/images/app/tms-${name}.png`, '(max-width: 760px) 90vw, 900px')} alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+};
+
 /* ---------- AI operations ---------- */
 const MAILS = [
   ['Billing', 'Invoice copy for March?', 'Can you resend our invoice for March…', 'blue', '0.94'],
@@ -412,7 +423,7 @@ export const heroComposition = () => `
   <div class="hc__floor" aria-hidden="true"></div>
   <div class="hc__scene">
     <div class="hc__item hc__web" data-hc-item data-depth="0.35">${browser('ridgeline-supply.example', storefront({ legacy: true }))}</div>
-    <div class="hc__item hc__app" data-hc-item data-depth="0.7">${browser('ops.ridgeline-freight.example', appShell('Dispatch board', jobsTable(5, 0), 1))}
+    <div class="hc__item hc__app" data-hc-item data-depth="0.7">${browser('Techvix TMS · Dashboard', adminScreen())}
       <div class="ui hc__dock"><span class="hc__dockl"><i></i>Connected</span>${['stripe', 'hubspot', 'msgraph', 'quickbooks', 'shopify'].map((k) => `<span class="hc__chip">${techLogo(k, { named: true })}</span>`).join('')}</div>
     </div>
     <div class="hc__item hc__phone" data-hc-item data-depth="1.2">${phone(driverScreen('jobs'))}</div>
@@ -432,12 +443,12 @@ export const syncPanel = () => `
 </div>`;
 
 export const TRUX_SCREENS = {
-  dispatch: () => `<div class="st2 st2--wide">${browser('Techvix TMS · Admin', appShell('Dispatch board', jobsTable(5, 0, ['Assigning…', 'grey', '452'])), 'st2__bw')}${assignPop()}</div>`,
+  dispatch: () => `<div class="st2 st2--wide">${browser('Techvix TMS · Shipments', adminScreen('shipments'), 'st2__bw')}${assignPop()}</div>`,
   driver: () => `<div class="st2 st2--phone">${phone(driverScreen('jobs'))}</div>`,
   route: () => `<div class="st2 st2--wide"><div class="ui st2__map">${routeMap('stm')}</div><div class="ui mapcard"><small>Job TX-2048 · D-104</small><b>Dallas, TX → Memphis, TN</b><div class="mapcard__r"><span><small>Status</small><i class="st st--blue">In transit</i></span><span><small>Distance</small><b>452 mi</b></span><span><small>ETA</small><b>4:20 PM</b></span></div></div></div>`,
   status: () => `<div class="st2 st2--phone">${phone(driverScreen('arrive'))}</div>`,
   documents: () => `<div class="st2 st2--phone">${phone(driverScreen('pod'))}</div>`,
-  sync: () => `<div class="st2 st2--wide">${browser('Techvix TMS · Admin', appShell('Dispatch board', jobsTable(4, 0, ['Delivered', 'green', '452'])), 'st2__bw st2__bw--back')}${syncPanel()}</div>`,
+  sync: () => `<div class="st2 st2--wide">${browser('Techvix TMS · Dashboard', adminScreen(), 'st2__bw st2__bw--back')}${syncPanel()}</div>`,
 };
 
 export const classifyPanel = () => `

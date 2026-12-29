@@ -5,7 +5,7 @@
 // its finished state. Retired campaign concepts live in ./campaign-concepts-archive.js.
 import { btn, check } from './ui.js';
 import { srcAttrs } from './image-slot.js';
-import { browser, phone, appShell, jobsTable, driverScreen } from './visuals.js';
+import { browser, phone, adminScreen, driverScreen } from './visuals.js';
 
 /* ---------- photographs ----------
    Each slide has one photo slot (public/images/home-carousel/). Until a file is listed here the slot
@@ -49,7 +49,7 @@ function trux() {
       <div class="t2__cta"><p class="cmp-sol cmp-fade"><span>Techvix product concept</span><b>Techvix TMS</b></p>${btn('Explore Techvix TMS', '/work/techvix-tms', 'primary')}</div>
     </div>
     <div class="t2__stage" aria-hidden="true">
-      <div class="t2__web" data-t2-web>${browser('tms.techvix.us · Dispatch', appShell('Dispatch board', jobsTable(5, 0), 1))}</div>
+      <div class="t2__web" data-t2-web>${browser('Techvix TMS · Dashboard', adminScreen())}</div>
       <div class="t2__phone" data-t2-phone>${phone(driverScreen('jobs'))}</div>
       <div class="t2__pod ui" data-t2-pod>
         <div class="t2__podh"><small>TX-2048 · Memphis, TN</small><b>Proof of delivery</b></div>

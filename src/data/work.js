@@ -28,8 +28,8 @@ export const WORK = [
     flow: ['Dispatch', 'Driver', 'Route', 'Status', 'Documents', 'Sync'],
     storyTitle: 'One job, from dispatch to sync.',
     flowDetail: [
-      ['Dispatch', 'The dispatcher creates job TX-2048 with pickup, destination and load details, and assigns the nearest available driver.', 'dispatch'],
-      ['Driver', 'Driver D-104 gets a push notification and accepts the job in the mobile app.', 'driver'],
+      ['Dispatch', 'The dispatcher creates the job with pickup, destination and load details, and assigns the nearest available driver.', 'dispatch'],
+      ['Driver', 'The driver gets a push notification and accepts the job in the mobile app.', 'driver'],
       ['Route', 'Pickup and destination are attached to the job; the route opens in navigation.', 'route'],
       ['Status', 'The driver taps Arrived and Departing at each stop, so the office sees progress without calling.', 'status'],
       ['Documents', 'The driver scans or uploads the signed POD at the stop, and it goes to the office for review.', 'documents'],
