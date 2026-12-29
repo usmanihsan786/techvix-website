@@ -2,7 +2,7 @@
 
 Master image-production checklist. Generated from `src/data/image-slots.js` and the files in `public/images` (it updates itself when you add an image; edit the registry, not this file).
 
-**131 image slots · 95 present · 36 missing**
+**130 image slots · 95 present · 35 missing**
 
 ## Homepage carousel
 
@@ -33,7 +33,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | DevOps & Cloud | 4 | 3 | 1 |
 | Support & Maintenance | 5 | 4 | 1 |
 | Work | 4 | 0 | 4 |
-| Case study · Techvix TMS | 3 | 0 | 3 |
+| Case study · Techvix TMS | 2 | 0 | 2 |
 | Case study · AI Operations Platform | 2 | 0 | 2 |
 | About | 6 | 5 | 1 |
 | Insights | 7 | 6 | 1 |
@@ -48,7 +48,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Real problems we solve | 1 | 0 | 1 |
 | Pricing | 1 | 0 | 1 |
 | Legacy modernization | 2 | 0 | 2 |
-| **Total** | **131** | **95** | **36** |
+| **Total** | **130** | **95** | **35** |
 
 ---
 
@@ -2261,28 +2261,6 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | UI over the image | Heading, lead and two buttons centred over the image (image shown at 80% opacity on navy). |
 | Should show | Calm, dark photo related to Techvix TMS. |
 | Visible on | Desktop, tablet and mobile |
-
-### Proof-of-delivery photo
-
-- [ ] **MISSING**
-
-| | |
-|---|---|
-| Page | Case study · Techvix TMS |
-| Section | Driver app · proof of delivery screen |
-| Slot | `work-truxpilot-pod-photo` |
-| Filename | `pod-photo.webp` |
-| File path | `D:\Tech\public\images\work\truxpilot\pod-photo.webp` |
-| Browser path | `/images/work/truxpilot/pod-photo.webp` |
-| Recommended source | 1200×600 |
-| Aspect ratio | 2:1 |
-| Rendered desktop (1440) | 142×81px |
-| Rendered tablet (768) | 142×81px |
-| Rendered mobile (390) | 108×62px |
-| Focal point | desktop `50% 50%` · mobile `50% 50%` |
-| UI over the image | Coded driver-app screen around it. |
-| Should show | Photo a driver takes on delivery: pallets at a loading dock. |
-| Visible on | Techvix TMS case study and the /services portfolio carousel |
 
 ---
 

@@ -36,21 +36,21 @@ const CHECK = check();
 
 /* ================= 02 Techvix TMS: logistics photograph + dispatch, driver app, proof of delivery ================= */
 function trux() {
-  const stops = [['Dispatch', 'Load planned and assigned'], ['Driver app', 'Job on the driver’s phone'], ['Route', 'Directions and ETA'], ['Proof of delivery', 'Signed on site'], ['Records', 'Mileage and trip log saved']];
+  const stops = [['Dispatch', 'Load planned and assigned'], ['Driver app', 'Job on the driver’s phone'], ['Route', 'Stops and navigation'], ['Proof of delivery', 'Scanned at the stop'], ['Records', 'Documents and status saved']];
   return `
   <div class="rpp__in t2">
     ${photo('trux', 't2__photo', 'Loaded truck at a distribution dock at dusk')}
     <div class="t2__copy" data-cmp-copy>
       ${kick(2, 'Trucking &amp; logistics · Techvix TMS')}
       <h2 class="t2__h">${L('From dispatch')}${L('to delivery.', 't2__to', 'data-t2-to')}</h2>
-      ${lead('Dispatch, the driver app, routes, proof of delivery and mileage records, engineered as one connected system.')}
+      ${lead('Dispatch, the driver app, routes and proof of delivery, engineered as one connected system.')}
       ${leadM('Dispatchers, drivers and delivery records in one connected system for logistics teams.')}
       ${forLine('Trucking, freight and logistics operators')}
       <div class="t2__cta"><p class="cmp-sol cmp-fade"><span>Techvix product concept</span><b>Techvix TMS</b></p>${btn('Explore Techvix TMS', '/work/techvix-tms', 'primary')}</div>
     </div>
     <div class="t2__stage" aria-hidden="true">
       <div class="t2__web" data-t2-web>${browser('tms.techvix.us · Dispatch', appShell('Dispatch board', jobsTable(5, 0), 1))}</div>
-      <div class="t2__phone" data-t2-phone>${phone(driverScreen('job'))}</div>
+      <div class="t2__phone" data-t2-phone>${phone(driverScreen('jobs'))}</div>
       <div class="t2__pod ui" data-t2-pod>
         <div class="t2__podh"><small>TX-2048 · Memphis, TN</small><b>Proof of delivery</b></div>
         <div class="t2__podr"><span>Pallets</span><b>22 / 22</b></div>

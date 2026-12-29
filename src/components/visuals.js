@@ -188,26 +188,18 @@ export const routeMap = (base = 'rm') => { const id = uid(base); return `
 </div>`; };
 
 /* ---------- Driver app (phone screen) ---------- */
-// photo: image slot for the proof-of-delivery photo on the 'offline' screen
-export const driverScreen = (variant = 'job', photo = 'work-truxpilot-pod-photo') => {
-  if (variant === 'notify')
-    return `<div class="ui da da--notify"><div class="da__push"><span class="da__pushic">${mark('light')}</span><div><b>New job assigned</b><small>TX-2048 · Dallas → Memphis</small></div></div><div class="da__wall"></div></div>`;
-  if (variant === 'earn')
-    return `<div class="ui da"><div class="da__hd"><small>This week</small><b>Earnings</b></div><div class="da__big">$1,284<small>.60</small></div><div class="da__bars">${[40, 62, 55, 80, 70, 30, 0].map((h) => `<i style="--h:${h}%"></i>`).join('')}</div><div class="da__rows"><div><span>Miles driven</span><b>1,907</b></div><div><span>Jobs completed</span><b>6</b></div><div><span>Rate / mile</span><b>$0.67</b></div></div></div>`;
-  if (variant === 'offline')
-    return `<div class="ui da"><div class="da__off">${uiIcon('bolt')} Offline · 3 updates queued</div><div class="da__hd"><small>TX-2048</small><b>Proof of delivery</b></div><div class="da__photo">${slotImg(photo)}</div><div class="da__sign"><svg viewBox="0 0 120 40"><path d="M5 30c10-20 18-22 20-8s10 4 16-6 8 16 18 8 12-14 20-6 14 6 36-2" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><div class="da__btn">Complete delivery</div></div>`;
-  return `
-<div class="ui da">
-  <div class="da__hd"><small>Job TX-2048</small><b>Dallas → Memphis</b></div>
-  <div class="da__steps"><i class="on"></i><i class="on"></i><i class="cur"></i><i></i><i></i></div>
-  <div class="da__stat">In transit</div>
-  <div class="da__card"><span class="da__dot da__dot--a"></span><div><small>Pickup</small><b>Dallas, TX</b></div></div>
-  <div class="da__card"><span class="da__dot da__dot--b"></span><div><small>Destination</small><b>Memphis, TN</b></div></div>
-  <div class="da__mini">${routeMap('dm')}</div>
-  <div class="da__rows"><div><span>Mileage</span><b>452 mi</b></div><div><span>ETA</span><b>4:20 PM</b></div></div>
-  <div class="da__btn">Update status</div>
-</div>`;
+// Real screens of the Techvix Driver app (public/images/app). Company names, addresses and load numbers in
+// them were replaced with made-up ones; never publish an unedited screenshot of real loads.
+const DRIVER_SCREENS = {
+  jobs: 'Techvix Driver app: the My Jobs list with an assigned load, its route, and Accept and Details buttons.',
+  stops: 'Techvix Driver app: the pickup and drop-off stops of a load in transit.',
+  arrive: 'Techvix Driver app: stop actions with Arrived, Departing and Navigation buttons.',
+  pod: 'Techvix Driver app: submitting a proof of delivery by scan or upload.',
+  docs: 'Techvix Driver app: proof of delivery documents on a completed load, pending review.',
+  login: 'Techvix Driver app: the driver sign-in screen.',
 };
+export const driverScreen = (name = 'jobs') =>
+  `<img class="ph__shot" ${srcAttrs(`/images/app/driver-${name}.png`, '320px')} alt="${DRIVER_SCREENS[name]}" width="827" height="1840" loading="lazy" decoding="async">`;
 
 /* ---------- AI operations ---------- */
 const MAILS = [
@@ -423,7 +415,7 @@ export const heroComposition = () => `
     <div class="hc__item hc__app" data-hc-item data-depth="0.7">${browser('ops.ridgeline-freight.example', appShell('Dispatch board', jobsTable(5, 0), 1))}
       <div class="ui hc__dock"><span class="hc__dockl"><i></i>Connected</span>${['stripe', 'hubspot', 'msgraph', 'quickbooks', 'shopify'].map((k) => `<span class="hc__chip">${techLogo(k, { named: true })}</span>`).join('')}</div>
     </div>
-    <div class="hc__item hc__phone" data-hc-item data-depth="1.2">${phone(driverScreen('job'))}</div>
+    <div class="hc__item hc__phone" data-hc-item data-depth="1.2">${phone(driverScreen('jobs'))}</div>
     <div class="hc__item hc__auto" data-hc-item data-depth="1">${autoCard('New lead workflow', [['bolt', 'Website form submitted'], ['user', 'Routed to the right rep'], ['mail', 'Personal reply drafted']])}</div>
   </div>
 </div>`;
@@ -434,17 +426,17 @@ const assignPop = () => `<div class="ui pop"><small>Assign driver</small><div cl
 export const syncPanel = () => `
 <div class="ui syn">
   <div class="syn__hd"><b>Job TX-2048</b><i class="st st--green">Delivered</i></div>
-  ${[['09:12', 'Assigned to D-104', 'Dispatch'], ['09:14', 'Accepted', 'Driver app'], ['10:02', 'At pickup · Dallas, TX', 'Driver app'], ['10:31', 'Loaded · in transit', 'Driver app'], ['16:18', 'Delivered · POD captured', 'Driver app'], ['16:18', '452 mi recorded · earnings updated', 'REST API']]
+  ${[['09:12', 'Assigned to D-104', 'Dispatch'], ['09:14', 'Accepted', 'Driver app'], ['10:02', 'At pickup · Dallas, TX', 'Driver app'], ['10:31', 'Loaded · in transit', 'Driver app'], ['16:18', 'Delivered · POD captured', 'Driver app'], ['16:18', 'POD ready for office review', 'REST API']]
     .map(([t, e, src]) => `<div class="syn__r"><span class="mono">${t}</span><span class="syn__dot"></span><b>${e}</b><small>${src}</small></div>`).join('')}
   <div class="syn__ok">${uiIcon('check')} Admin and driver app in sync</div>
 </div>`;
 
 export const TRUX_SCREENS = {
   dispatch: () => `<div class="st2 st2--wide">${browser('Techvix TMS · Admin', appShell('Dispatch board', jobsTable(5, 0, ['Assigning…', 'grey', '452'])), 'st2__bw')}${assignPop()}</div>`,
-  driver: () => `<div class="st2 st2--phone">${phone(driverScreen('notify'))}</div>`,
+  driver: () => `<div class="st2 st2--phone">${phone(driverScreen('jobs'))}</div>`,
   route: () => `<div class="st2 st2--wide"><div class="ui st2__map">${routeMap('stm')}</div><div class="ui mapcard"><small>Job TX-2048 · D-104</small><b>Dallas, TX → Memphis, TN</b><div class="mapcard__r"><span><small>Status</small><i class="st st--blue">In transit</i></span><span><small>Distance</small><b>452 mi</b></span><span><small>ETA</small><b>4:20 PM</b></span></div></div></div>`,
-  status: () => `<div class="st2 st2--phone">${phone(driverScreen('job'))}</div>`,
-  mileage: () => `<div class="st2 st2--phone">${phone(driverScreen('earn'))}</div>`,
+  status: () => `<div class="st2 st2--phone">${phone(driverScreen('arrive'))}</div>`,
+  documents: () => `<div class="st2 st2--phone">${phone(driverScreen('pod'))}</div>`,
   sync: () => `<div class="st2 st2--wide">${browser('Techvix TMS · Admin', appShell('Dispatch board', jobsTable(4, 0, ['Delivered', 'green', '452'])), 'st2__bw st2__bw--back')}${syncPanel()}</div>`,
 };
 

@@ -110,7 +110,7 @@ A trucking dispatch office at night, one dispatcher with a headset in front of s
 A tidy operations office in the evening, three desks with softly blurred monitors, one person working. Navy blue tones, medium brightness, subject clearly visible, simple background. 4:3. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
-### 12. Techvix TMS case study, proof of delivery screen in the driver app
+### 12. Techvix TMS case study, proof of delivery screen in the driver app (NOT NEEDED, your own app screenshots replaced it)
 
 - **Save as:** `D:\Tech\public\images\work\truxpilot\pod-photo.webp`
 - **Shape:** 2:1, 1200 × 600 px

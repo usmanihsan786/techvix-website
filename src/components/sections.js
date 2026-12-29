@@ -93,7 +93,7 @@ export function tmsBlock() {
     <div class="tms__vis" aria-hidden="true" data-tms>
       <div class="tms__bg">${slotImg('home-work-truxpilot', { attrs: 'loading="lazy" data-parallax-img' })}</div>
       ${browser('Techvix TMS · Dispatch', dispatchApp(), 'tms__bw')}
-      ${phone(driverScreen('job'), 'tms__ph')}
+      ${phone(driverScreen('jobs'), 'tms__ph')}
     </div>
   </div>
   <p class="wrap tms__after" data-reveal>We built it for trucking. We can build the same for your operations.</p>

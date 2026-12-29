@@ -282,7 +282,7 @@ const CENTER = {
       [
         "Notification",
         "A new job arrives as a push notification.",
-        driverScreen("notify"),
+        driverScreen("jobs"),
       ],
       [
         "Task",
@@ -302,7 +302,7 @@ const CENTER = {
       [
         "Capture proof",
         "Photos and a signature, captured offline if needed.",
-        driverScreen("offline"),
+        driverScreen("pod"),
       ],
       [
         "Sync",

@@ -197,6 +197,6 @@ export const PROBLEMS = [
     with: 'A simple app that keeps the office and the field in sync.',
     service: 'mobile-app-development',
     sceneBefore: callLog,
-    sceneAfter: () => `<div class="probs__phone">${phone(driverScreen('job'))}</div>`,
+    sceneAfter: () => `<div class="probs__phone">${phone(driverScreen('jobs'))}</div>`,
   },
 ];

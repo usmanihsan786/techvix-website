@@ -2,7 +2,7 @@
 import { flowLine, TRUX_SCREENS, AI_SCREENS } from './visuals.js';
 
 const CONTEXT = {
-  truxpilot: 'Job TX-2048 · Dallas, TX → Memphis, TN',
+  truxpilot: 'Example loads with demo data',
   'ai-operations-platform': 'Message MSG-88213 · “Invoice copy for March?”',
 };
 

@@ -14,7 +14,7 @@ export const MEGA_GROUPS = [
 const SCENES = {
   'websites-ecommerce': () => browser('ridgeline-freight.example', bizSite(), 'mega__bw'),
   'web-app-development': () => browser('ops.ridgeline-freight.example', dispatchApp(), 'mega__bw'),
-  'mobile-app-development': () => `<div class="mega__phones"><div class="mega__phone">${phone(driverScreen('notify'))}</div><span class="mega__arrow">→</span><div class="mega__phone">${phone(driverScreen('job'))}</div></div>`,
+  'mobile-app-development': () => `<div class="mega__phones"><div class="mega__phone">${phone(driverScreen('jobs'))}</div><span class="mega__arrow">→</span><div class="mega__phone">${phone(driverScreen('arrive'))}</div></div>`,
   'custom-software': () => browser('ops.ridgeline-freight.example', appShell('Orders', jobsTable(4), 0, 'Synced'), 'mega__bw'),
   'ai-automation': () => `<div class="mega__flow">${['Email', 'Classify', 'Retrieve', 'Verify', 'Draft', 'Approve', 'Send'].map((t, i) => `<span class="mega__fn ${t === 'Approve' ? 'mega__fn--human' : ''}"><i>${i + 1}</i>${t}${t === 'Approve' ? '<em>Person</em>' : ''}</span>`).join('<b></b>')}</div>`,
   'api-integration': () => `<div class="mega__hub">${hub()}</div>`,

@@ -24,6 +24,30 @@ export const IMAGE_VARIANTS = {
     480,
     784
   ],
+  "/images/app/driver-arrive.png": [
+    480,
+    827
+  ],
+  "/images/app/driver-docs.png": [
+    480,
+    827
+  ],
+  "/images/app/driver-jobs.png": [
+    480,
+    827
+  ],
+  "/images/app/driver-login.png": [
+    480,
+    827
+  ],
+  "/images/app/driver-pod.png": [
+    480,
+    827
+  ],
+  "/images/app/driver-stops.png": [
+    480,
+    827
+  ],
   "/images/architecture-glass.jpg": [
     480,
     960,

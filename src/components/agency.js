@@ -72,11 +72,11 @@ export function techRows() {
 export function workCarousel() {
   const slides = [
     ['Techvix TMS · Dispatch board', '/work/techvix-tms', `<div class="ag-shot ag-shot--ui">${browser('Techvix TMS · Admin', dispatchApp())}</div>`],
-    ['Techvix TMS · Driver app', '/work/techvix-tms', `<div class="ag-shot ag-shot--phone">${phone(driverScreen('job'))}</div>`],
+    ['Techvix TMS · Driver app', '/work/techvix-tms', `<div class="ag-shot ag-shot--phone">${phone(driverScreen('jobs'))}</div>`],
     ['AI Operations Platform · Classified inbox', '/work/ai-operations-platform', `<div class="ag-shot ag-shot--pad"><div class="ui">${inbox()}</div></div>`],
     ['AI Operations Platform · Approval with sources', '/work/ai-operations-platform', `<div class="ag-shot ag-shot--pad"><div class="ui">${approval()}</div></div>`],
-    ['Techvix TMS · Proof of delivery', '/work/techvix-tms', `<div class="ag-shot ag-shot--phone">${phone(driverScreen('offline'))}</div>`],
-    ['Techvix TMS · Driver earnings', '/work/techvix-tms', `<div class="ag-shot ag-shot--phone">${phone(driverScreen('earn'))}</div>`],
+    ['Techvix TMS · Proof of delivery', '/work/techvix-tms', `<div class="ag-shot ag-shot--phone">${phone(driverScreen('pod'))}</div>`],
+    ['Techvix TMS · Load documents', '/work/techvix-tms', `<div class="ag-shot ag-shot--phone">${phone(driverScreen('docs'))}</div>`],
   ];
   return `
 <div class="ag-car" data-ag-carousel>

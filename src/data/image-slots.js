@@ -91,7 +91,6 @@ for (const [slug, name, subject] of WORK) {
   add({ id: `work-${slug}-hero`, page: `Case study · ${name}`, section: 'Case study hero', name: 'Hero background', path: `/images/work/${slug}/hero.webp`, aspect: '16:9', master: '2880×1620', subject: `Hero photograph for the ${name} case study: ${subject}.`, overlay: 'Title and summary (image at 55% opacity).', tone: 'dark', place: 'corner' });
   add({ id: `work-${slug}-cta`, page: `Case study · ${name}`, section: 'Closing CTA', name: 'CTA background', path: `/images/work/${slug}/cta.webp`, aspect: '16:9', master: '2880×1620', subject: `Calm, dark photo related to ${name}.`, overlay: CTA, tone: 'dark', place: 'corner' });
 }
-add({ id: 'work-truxpilot-pod-photo', page: 'Case study · Techvix TMS', section: 'Driver app · proof of delivery screen', name: 'Proof-of-delivery photo', path: '/images/work/truxpilot/pod-photo.webp', aspect: '2:1', master: '1200×600', tiny: true, subject: 'Photo a driver takes on delivery: pallets at a loading dock.', overlay: 'Coded driver-app screen around it.', show: 'Techvix TMS case study and the /services portfolio carousel' });
 
 /* ------------------------------ About ------------------------------ */
 for (const [k, label, subject] of [['problem', 'Problem', 'an operation under pressure'], ['think', 'Think', 'mapping a workflow at a whiteboard'], ['build', 'Build', 'engineers building software'], ['solve', 'Solve', 'a calm, working operation after launch']])

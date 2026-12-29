@@ -11,7 +11,7 @@ function bigVisual(w) {
     return `<div class="wk__comp wk__comp--trux">
       <div class="wk__photo">${slotImg(`work-${workImg(w)}-overview`, { attrs: 'loading="lazy" data-parallax-img' })}</div>
       ${browser('Techvix TMS · Admin', dispatchApp(), 'wk__bw')}
-      ${phone(driverScreen('job'), 'wk__ph')}
+      ${phone(driverScreen('jobs'), 'wk__ph')}
     </div>`;
   return `<div class="wk__comp wk__comp--ai">
     <div class="wk__photo">${slotImg(`work-${workImg(w)}-overview`, { attrs: 'loading="lazy" data-parallax-img' })}</div>
@@ -93,10 +93,12 @@ export function caseStudy({ slug }) {
     w.slug === 'techvix-tms'
       ? [
           ['Admin · Dispatch board', browser('Techvix TMS · Admin', dispatchApp()), 'wide'],
-          ['Driver app · Active job', phone(driverScreen('job')), 'phone'],
-          ['Driver app · New job', phone(driverScreen('notify')), 'phone'],
-          ['Driver app · Proof of delivery', phone(driverScreen('offline')), 'phone'],
-          ['Driver app · Earnings', phone(driverScreen('earn')), 'phone'],
+          ['Driver app · My jobs', phone(driverScreen('jobs')), 'phone'],
+          ['Driver app · Route stops', phone(driverScreen('stops')), 'phone'],
+          ['Driver app · Arrive and depart', phone(driverScreen('arrive')), 'phone'],
+          ['Driver app · Proof of delivery', phone(driverScreen('pod')), 'phone'],
+          ['Driver app · Load documents', phone(driverScreen('docs')), 'phone'],
+          ['Driver app · Sign in', phone(driverScreen('login')), 'phone'],
         ]
       : [
           ['Email UI · Classified inbox', `<div class="ui gl__pad">${inbox()}</div>`, ''],

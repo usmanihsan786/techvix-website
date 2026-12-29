@@ -4,7 +4,7 @@
 export const WORK = [
   {
     slug: 'techvix-tms',
-    seoDesc: 'How Techvix TMS and its driver app bring dispatch, drivers, documents and mileage into one system for trucking companies. In closed testing now.',
+    seoDesc: 'How Techvix TMS and its driver app bring dispatch, drivers and documents into one system for trucking companies. In closed testing now.',
     imgKey: 'truxpilot', // image slot ids keep the original key so existing photos still load
     name: 'Techvix TMS',
     heading: 'Techvix TMS + Driver App',
@@ -16,23 +16,23 @@ export const WORK = [
       'Trucking operations that ran across phone calls, text messages, spreadsheets and paper logs, rebuilt as one platform: an admin system for dispatch and a mobile app for drivers, kept in sync through APIs.',
     challenge: {
       title: 'Fragmented trucking operations',
-      body: 'Dispatchers assign loads by phone, drivers report status by text, mileage is logged by hand and earnings are calculated in spreadsheets. Every handoff is a chance for a missed pickup, a wrong address or a payroll dispute, and nobody has a live picture of where each job stands.',
+      body: 'Dispatchers assign loads by phone, drivers report status by text, and proof of delivery arrives late or not at all. Every handoff is a chance for a missed pickup, a wrong address or a delayed invoice, and nobody has a live picture of where each job stands.',
       points: [
         'Jobs assigned by phone and text with no central record',
         'Pickup and destination details re-typed and mis-typed',
         'Status updates depend on dispatchers calling drivers',
-        'Mileage and driver earnings reconciled manually',
+        'Proof of delivery chased after the truck has left',
         'No shared history when something goes wrong',
       ],
     },
-    flow: ['Dispatch', 'Driver', 'Route', 'Status', 'Mileage', 'Sync'],
+    flow: ['Dispatch', 'Driver', 'Route', 'Status', 'Documents', 'Sync'],
     storyTitle: 'One job, from dispatch to sync.',
     flowDetail: [
       ['Dispatch', 'The dispatcher creates job TX-2048 with pickup, destination and load details, and assigns the nearest available driver.', 'dispatch'],
       ['Driver', 'Driver D-104 gets a push notification and accepts the job in the mobile app.', 'driver'],
       ['Route', 'Pickup and destination are attached to the job; the route opens in navigation.', 'route'],
-      ['Status', 'The driver updates status from the road: at pickup, loaded, in transit, delivered.', 'status'],
-      ['Mileage', 'Trip mileage is recorded against the job and feeds the driver’s earnings.', 'mileage'],
+      ['Status', 'The driver taps Arrived and Departing at each stop, so the office sees progress without calling.', 'status'],
+      ['Documents', 'The driver scans or uploads the signed POD at the stop, and it goes to the office for review.', 'documents'],
       ['Sync', 'Every update syncs through REST APIs, so the admin board shows the same job, live.', 'sync'],
     ],
     modules: [
@@ -40,16 +40,16 @@ export const WORK = [
       ['Driver management', 'Driver profiles, availability, documents and job history.'],
       ['Jobs & routes', 'Pickup, destination, stops and routing attached to every job.'],
       ['Job status tracking', 'A clear status timeline for every load, updated from the road.'],
-      ['Mileage & earnings', 'Mileage captured per trip and driver earnings calculated from it.'],
+      ['Load documents', 'PODs scanned or uploaded at each stop, stored on the load and marked for review.'],
       ['Notifications', 'Push notifications for new jobs, changes and reminders.'],
-      ['Driver mobile app', 'Flutter app for jobs, navigation, status, mileage and earnings.'],
+      ['Driver mobile app', 'Flutter app for jobs, stops, navigation, status and documents.'],
       ['API sync layer', '.NET REST APIs keeping the admin system and app consistent.'],
     ],
     tech: ['angular', 'dotnet', 'flutter', 'rest', 'sql'],
     outcomes: [
       'One source of truth for every job, from assignment to delivery',
       'Dispatchers see status without calling drivers',
-      'Mileage and earnings calculated from recorded trips, not memory',
+      'Proof of delivery on the load before the driver leaves the stop',
       'A complete history of each job for disputes and reporting',
     ],
   },

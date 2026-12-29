@@ -415,3 +415,11 @@ a.bld__c:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--
 img[data-image-slot='industry-home-services-hero'] { opacity: .95; }
 img[data-image-slot='contact-hero'] { opacity: 1; filter: brightness(1.7); }
 .ct__bg:has(img[data-image-slot='contact-hero'])::after { background: linear-gradient(90deg, rgba(11,16,32,.72) 25%, rgba(11,16,32,.2)); }
+
+/* Real driver app screens inside the phone frame */
+.ph__shot { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; }
+.ph__frame:has(.ph__shot) .ph__status { color: #fff; }
+.ph__frame:has(.ph__shot) .ph__sig i { background: #fff; }
+.ph__frame:has(.ph__shot) .ph__screen { background: #06182d; aspect-ratio: 827 / 1840; }
+.ph__frame:has(.ph__shot) .ph__island { top: 3.7%; width: 30%; height: auto; aspect-ratio: 3.6; margin-left: -15%; }
+@media (max-width: 767px) { .tms__ph .ph__status { display: none; } }

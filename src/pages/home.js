@@ -74,9 +74,9 @@ function problems() {
 function gallery() {
   const shots = [
     ['Techvix TMS', 'Dispatch board', browser('Techvix TMS · Admin', dispatchApp()), 'wide'],
-    ['Techvix TMS', 'Driver app', phone(driverScreen('job')), 'phone'],
+    ['Techvix TMS', 'Driver app', phone(driverScreen('jobs')), 'phone'],
     ['Techvix TMS', 'Live route', `<div class="ui gl__map">${routeMap('gl')}</div>`, ''],
-    ['Techvix TMS', 'Driver earnings', phone(driverScreen('earn')), 'phone'],
+    ['Techvix TMS', 'Proof of delivery', phone(driverScreen('pod')), 'phone'],
     ['AI Operations', 'Classified inbox', `<div class="ui gl__pad">${inbox()}</div>`, ''],
     ['AI Operations', 'Approval with sources', `<div class="ui gl__pad">${approval()}</div>`, ''],
     ['AI Operations', 'Grounded chat', `<div class="ui gl__pad">${chat()}</div>`, ''],

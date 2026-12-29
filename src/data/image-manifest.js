@@ -118,5 +118,11 @@ export const IMAGE_FILES = {
   "/images/trucks-highway": "/images/trucks-highway.jpg?v=muf0m9euzi6m",
   "/images/warehouse-aisles": "/images/warehouse-aisles.jpg?v=muf0m9ioxrww",
   "/images/warehouse-motion": "/images/warehouse-motion.jpg?v=mud455iz9zrn",
+  "/images/app/driver-arrive": "/images/app/driver-arrive.png?v=my8fhj1646qd",
+  "/images/app/driver-docs": "/images/app/driver-docs.png?v=my8fhj1h51a8",
+  "/images/app/driver-jobs": "/images/app/driver-jobs.png?v=my8fhj1n53ae",
+  "/images/app/driver-login": "/images/app/driver-login.png?v=my8fhj1t8ozr",
+  "/images/app/driver-pod": "/images/app/driver-pod.png?v=my8fhj1y1ovx",
+  "/images/app/driver-stops": "/images/app/driver-stops.png?v=my8fhj2e3i7g",
   "/images/understand": "/images/understand.png?v=muelhmwa14s73"
 };
