@@ -2,7 +2,7 @@
 
 Master image-production checklist. Generated from `src/data/image-slots.js` and the files in `public/images` (it updates itself when you add an image; edit the registry, not this file).
 
-**128 image slots · 93 present · 35 missing**
+**131 image slots · 93 present · 38 missing**
 
 ## Homepage carousel
 
@@ -40,13 +40,15 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Contact | 1 | 0 | 1 |
 | 404 page | 1 | 1 | 0 |
 | Industry · Trucking & Freight | 2 | 1 | 1 |
+| Industry · Home Services | 2 | 0 | 2 |
 | Industry · Accounting & Bookkeeping | 2 | 1 | 1 |
 | Industry · Property Management | 2 | 1 | 1 |
 | Industry · Staffing & Recruiting | 2 | 1 | 1 |
 | Industries overview | 1 | 1 | 0 |
 | Real problems we solve | 1 | 0 | 1 |
+| Pricing | 1 | 0 | 1 |
 | Legacy modernization | 2 | 0 | 2 |
-| **Total** | **128** | **93** | **35** |
+| **Total** | **131** | **93** | **38** |
 
 ---
 
@@ -2726,6 +2728,54 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ---
 
+## Industry · Home Services
+
+### Hero background
+
+- [ ] **MISSING**
+
+| | |
+|---|---|
+| Page | Industry · Home Services |
+| Section | Hero |
+| Slot | `industry-home-services-hero` |
+| Filename | `hero.webp` |
+| File path | `D:\Tech\public\images\industries\home-services\hero.webp` |
+| Browser path | `/images/industries/home-services/hero.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and buttons on the left (image shown dimmed on navy). |
+| Should show | Home Services: a home service technician at work outside a house. |
+| Visible on | Desktop, tablet and mobile |
+
+### CTA background
+
+- [ ] **MISSING**
+
+| | |
+|---|---|
+| Page | Industry · Home Services |
+| Section | Closing CTA |
+| Slot | `industry-home-services-cta` |
+| Filename | `cta.webp` |
+| File path | `D:\Tech\public\images\industries\home-services\cta.webp` |
+| Browser path | `/images/industries/home-services/cta.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and two buttons centred over the image (image shown at 80% opacity on navy). |
+| Should show | Calm, dark atmospheric workplace scene. |
+| Visible on | Desktop, tablet and mobile |
+
+---
+
 ## Industry · Accounting & Bookkeeping
 
 ### Hero background
@@ -2918,6 +2968,32 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Focal point | desktop `50% 50%` · mobile `50% 50%` |
 | UI over the image | Heading, lead and two buttons centred over the image (image shown at 80% opacity on navy). |
 | Should show | Calm, dark atmospheric workplace scene. |
+| Visible on | Desktop, tablet and mobile |
+
+---
+
+## Pricing
+
+### CTA background
+
+- [ ] **MISSING**
+
+| | |
+|---|---|
+| Page | Pricing |
+| Section | Closing CTA |
+| Slot | `pricing-cta` |
+| Filename | `cta.webp` |
+| File path | `D:\Tech\public\images\pricing\cta.webp` |
+| Browser path | `/images/pricing/cta.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and two buttons centred over the image (image shown at 80% opacity on navy). |
+| Should show | Calm, dark workplace scene. |
 | Visible on | Desktop, tablet and mobile |
 
 ---

@@ -1,38 +1,21 @@
-import { btn, bookBtn, eyebrow, sectionHead, arrow, arrowRight, faq, ctaBand, maskImg, check } from '../components/ui.js';
-import { whoWeHelp, pillars, startSmall, tmsBlock, founder, faqLd } from '../components/sections.js';
+import { btn, bookBtn, eyebrow, sectionHead, arrowRight, faq, ctaBand, check } from '../components/ui.js';
+import { whoWeHelp, startSmall, tmsBlock, founder, faqLd } from '../components/sections.js';
 import { slotImg, srcAttrs } from '../components/image-slot.js';
-import { heroComposition, flowChips, browser, dispatchApp, phone, driverScreen, inbox, approval, auditLog, sources, chat, routeMap, flowLine, codeWin, uiIcon } from '../components/visuals.js';
+import { heroComposition, browser, dispatchApp, phone, driverScreen, inbox, approval, auditLog, sources, chat, routeMap } from '../components/visuals.js';
 import { PROBLEMS, beforeAfter } from '../components/scenes.js';
-import { SERVICES } from '../data/services.js';
 import { heroCarousel } from '../components/real-problems.js';
-import { WORK, workImg } from '../data/work.js';
-import { INSIGHTS } from '../data/insights.js';
-import { CORE_STACK, TECH, techTile, techChip, techLogo } from '../data/tech.js';
-
-export const PROCESS = [
-  ['Understand', 'We start with the problem, not the technology. We talk to the people doing the work, look at the tools and data, and find what is really slowing you down.'],
-  ['Map', 'We map the workflow, systems, data and constraints, then define the smallest solution that removes the biggest bottleneck.'],
-  ['Design', 'Flows, screens and architecture become a prototype you can click through, so decisions are made before code is expensive.'],
-  ['Build & test', 'Working software in short cycles, deployed to an environment you can use, with testing built into every release.'],
-  ['Launch & improve', 'We launch carefully, measure what changed, and keep maintaining and improving the platform as your business grows.'],
-];
-
-// image slot per process step (src/data/image-slots.js)
-const PROC_SLOTS = ['understand', 'map', 'design', 'build-test', 'launch-improve'];
+import { insightBySlug } from '../data/insights.js';
+import { SITE, EXT, hasWhatsapp } from '../config/site.js';
 
 const HOME_FAQ = [
-  ['What kind of businesses do you work with?', 'Businesses of different sizes whose growth is being held back by websites, software, manual work or disconnected systems. If technology is part of the problem, it is worth a conversation.'],
   ['We are not sure what we need. Can we still talk to you?', 'Yes, that is the best way to start. Choose “Not sure yet” on the contact form and describe the problem. We will help you work out whether you need a website, software, automation, an integration, or nothing at all.'],
-  ['How much does a project cost?', 'It depends on scope, complexity and integrations. After an initial conversation we give you a clear estimate and, where it makes sense, a smaller first phase so you see value before committing to everything.'],
+  ['How much does it cost?', 'The first 15-minute call is free. An Automation Audit starts at $300, and a pilot has a small fixed price agreed up front. Bigger projects are quoted in writing once we understand the scope. See <a class="link" href="/pricing">pricing</a>.'],
   ['How long does a project take?', 'A focused website or automation can take weeks; a custom platform takes longer and is usually delivered in phases. We share a timeline once we understand the problem, and we deliver working software early.'],
-  ['Can you work with our existing systems?', 'Yes. Most of our work connects to something that already exists: a database, a CRM, accounting software, Microsoft 365, an ecommerce platform or a legacy application.'],
-  ['How do you make AI safe to use?', 'We ground AI in your approved sources, show citations, set confidence thresholds, keep people in the approval loop for anything that matters, and log every step in an audit history.'],
+  ['Can you work with our existing systems?', 'Yes. We connect to what you already have: a database, a CRM, accounting software, Microsoft 365, an ecommerce platform or a legacy application.'],
+  ['Will AI make mistakes with our data?', 'It can, so AI suggests and your team approves. Every automation shows where its data came from, logs each step, and sends anything unclear to a person.'],
+  ['Where is your team, and how do we communicate?', `Our engineering team is in Pakistan and plans its hours to overlap with your business day. You talk directly to the founder by ${hasWhatsapp() ? `email, video call or <a class="link" href="${SITE.whatsappUrl}" ${EXT}>WhatsApp</a>` : 'email or video call'}, and get a written update every week.`],
   ['What happens after launch?', 'We offer ongoing support and maintenance: bug fixes, upgrades, monitoring, performance work and new features, so the platform keeps improving.'],
-  ['Do you only work with these industries?', 'No. The industries on this page are examples. We work with any business where people spend time on repetitive work, from retail and healthcare to professional services. If you can describe the problem, we can tell you whether software can fix it.'],
-  ['Where is your team, and how do we communicate?', 'Our engineering team is in Pakistan and plans its hours to overlap with yours, whether you are in North America, Europe, the Middle East or Australia. You talk directly to the founder by email, video call or WhatsApp, and get a written update every week.'],
-  ['Can we start small?', 'Yes. Most clients start with a free call, then a one-week Automation Audit or a small pilot on real work. You only commit to a bigger project once you’ve seen it working.'],
-  ['Will AI make mistakes with our data?', 'AI suggests, your team approves. Every automation shows where its data came from, logs each step, and sends anything unclear to a person.'],
-  ['Who owns the code and the data?', 'You do. Your data stays in your accounts, and you get the source code and access to everything we build for you.'],
+  ['Who owns the code and the data?', 'You do. You own the code and the data from day one, and you get full access to the repository and every account.'],
 ];
 
 function hero() {
@@ -43,7 +26,7 @@ function hero() {
     <div class="hero__copy">
       <span data-hero-fade>${eyebrow('Custom software &amp; AI automation for US businesses', 'on-dark')}</span>
       <h1 class="hero__title" data-split="hero">Less manual work. <em>More time to grow.</em></h1>
-      <p class="hero__body" data-hero-fade>We build AI automations, custom software, apps and integrations that take repetitive work off your team, from paperwork and data entry to follow-ups and disconnected systems. You stay in control of every decision.</p>
+      <p class="hero__body" data-hero-fade>For US trucking, home service and accounting businesses: we automate paperwork, follow-ups and dispatch so you can grow without hiring more office staff. You approve everything.</p>
       <div class="hero__actions" data-hero-fade>
         ${bookBtn()}
         ${btn('See what we’ve built', '/work', 'ghost-light')}
@@ -51,7 +34,7 @@ function hero() {
       <ul class="hero__trust" data-hero-fade>
         <li>${check()}Free 15-minute call</li>
         <li>${check()}Start with a small pilot</li>
-        <li>${check()}Founder-led team, hours that overlap with yours</li>
+        <li>${check()}Talk directly to the founder</li>
       </ul>
     </div>
     <div class="hero__visual"><div class="hero__stage" data-stage="640x600">${heroComposition()}</div></div>
@@ -88,122 +71,6 @@ function problems() {
 </section>`;
 }
 
-function why() {
-  return `
-<section class="why why--short section" id="why">
-  <div class="wrap">
-    <div class="why__intro">
-      <h2 class="why__statement" data-words>Your problem comes first.<br> <span>Technology comes second.</span></h2>
-      <p class="why__support" data-reveal>We find what is slowing you down, then build the simplest thing that fixes it.</p>
-    </div>
-  </div>
-</section>`;
-}
-
-function values() {
-  return `
-<section class="why why--values section" id="values" aria-label="How we work with you">
-  <div class="wrap">
-    <div class="why__grid">
-      <article class="bento bento--glow" data-reveal>
-        <div class="bento__glow" aria-hidden="true"><img ${srcAttrs('/brand/techvix-mark-glow.jpg', '(max-width: 760px) 80vw, 40vw')} alt="" loading="lazy"></div>
-        <div class="bento__txt"><h3>Problem first, always</h3><p>We do not arrive with a favourite technology. We arrive with questions, and recommend what actually solves the problem, including when that is less than you expected.</p></div>
-      </article>
-      <article class="bento" data-reveal>
-        <div class="bento__logos">${['dotnet', 'angular', 'react', 'flutter', 'azure', 'aws', 'sqlserver', 'docker', 'aiagents'].map((k) => `<span>${techLogo(k, { named: true })}</span>`).join('')}</div>
-        <h3>One team, full stack</h3><p>Websites, software, mobile, AI, integrations, cloud and QA under one roof, so nothing falls between vendors.</p>
-      </article>
-      <article class="bento bento--dark" data-reveal>
-        <div class="bento__mini">${approval()}</div>
-        <h3>AI with human control</h3><p>Grounded in your sources, approved by your people, recorded in an audit log.</p>
-      </article>
-      <article class="bento" data-reveal>
-        <div class="bento__code">${codeWin()}</div>
-        <h3>Built to be maintained</h3><p>Clean architecture, tests and documentation, so your platform stays easy to change.</p>
-      </article>
-      <article class="bento bento--blue" data-reveal>
-        <div class="bento__talk">
-          <span class="bt bt--in">Where are we on the portal?</span>
-          <span class="bt bt--out">Login and job list are live on staging. Try it today; approvals land next week.</span>
-        </div>
-        <h3>Plain-English progress</h3><p>Working software early, clear updates, and no jargon between you and the result.</p>
-      </article>
-    </div>
-  </div>
-</section>`;
-}
-
-function process() {
-  return `
-<section class="proc" id="process" data-theme="dark" data-proc>
-  <div class="proc__pin" data-proc-pin>
-    <div class="proc__inner wrap">
-      <div class="proc__head">
-        ${eyebrow('How we work', 'on-dark')}
-        <h2 class="proc__title" data-split>From problem to platform.</h2>
-        <svg class="proc__line" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12H596" class="proc__base"/><path d="M4 12H596" class="proc__prog" data-proc-line/></svg>
-        <ol class="proc__ticks">${PROCESS.map((p, i) => `<li data-proc-tick><span class="mono">0${i + 1}</span>${p[0]}</li>`).join('')}</ol>
-      </div>
-      <div class="proc__body">
-        <div class="proc__steps">
-          ${PROCESS.map(
-            ([t, d], i) => `<div class="proc__step" data-proc-step><span class="proc__num">0${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></div>`
-          ).join('')}
-        </div>
-        <div class="proc__media">
-          ${PROCESS.map(([t], i) => `<figure class="proc__img" data-proc-img>${slotImg(`home-process-${PROC_SLOTS[i]}`, { attrs: 'loading="lazy"' })}</figure>`).join('')}
-        </div>
-      </div>
-    </div>
-  </div>
-</section>`;
-}
-
-export function caseCard(w, i) {
-  const vis =
-    w.slug === 'techvix-tms'
-      ? `<div class="cs__comp cs__comp--trux">
-          <div class="cs__bg">${slotImg(`home-work-${workImg(w)}`, { attrs: 'loading="lazy" data-parallax-img' })}</div>
-          ${browser('Techvix TMS · Admin', dispatchApp(), 'cs__bw')}
-          ${phone(driverScreen('job'), 'cs__ph')}
-        </div>`
-      : `<div class="cs__comp cs__comp--ai">
-          <div class="cs__bg">${slotImg(`home-work-${workImg(w)}`, { attrs: 'loading="lazy" data-parallax-img' })}</div>
-          <div class="ui cs__panel cs__panel--a">${inbox()}</div>
-          <div class="ui cs__panel cs__panel--b">${approval()}</div>
-          <div class="ui cs__panel cs__panel--c">${auditLog()}</div>
-        </div>`;
-  return `
-<article class="cs" data-cs style="--i:${i}">
-  <div class="cs__card">
-    <div class="cs__vis">${vis}</div>
-    <div class="cs__txt">
-      <div class="cs__meta"><span class="cs__label">${w.label}</span><span class="mono">${w.industry}</span></div>
-      <h3 class="cs__name">${w.name}</h3>
-      <p class="cs__title">${w.title}</p>
-      <div class="cs__prob"><p class="mono">The problem</p><p>${w.challenge.title}. ${w.challenge.points.slice(0, 2).join('; ')}.</p></div>
-      ${flowLine(w.flow, 'flow--sm flow--card', 'cs-' + w.slug)}
-      <div class="cs__tech">${w.tech.map((k) => techChip(k, 'tech--sm')).join('')}</div>
-      ${btn('Read the case study', `/work/${w.slug}`, 'dark')}
-    </div>
-  </div>
-</article>`;
-}
-
-const STACK_ROW = ['dotnet', 'angular', 'react', 'typescript', 'flutter', 'sqlserver', 'azure', 'aws', 'docker', 'shopify', 'wordpress', 'aiagents'];
-
-function stack() {
-  return `
-<section class="stk" id="stack" aria-label="Technology we use">
-  <div class="wrap stk__wrap">
-    <p class="mono stk__k">Proven technology, chosen for the problem</p>
-    <div class="marquee stk__mq" data-marquee="38">
-      <ul class="marquee__track stk__row">${[0, 1].map((dup) => STACK_ROW.map((k) => `<li ${dup ? 'aria-hidden="true"' : ''}><span class="stk__logo">${techLogo(k)}</span><span class="stk__name">${TECH[k].label}</span></li>`).join('')).join('')}</ul>
-    </div>
-  </div>
-</section>`;
-}
-
 function gallery() {
   const shots = [
     ['Techvix TMS', 'Dispatch board', browser('Techvix TMS · Admin', dispatchApp()), 'wide'],
@@ -219,7 +86,7 @@ function gallery() {
   return `
 <section class="gal section" id="selected-work">
   <div class="wrap gal__head">
-    ${sectionHead({ eyebrow: 'Selected work', title: 'Inside the products.', lead: 'Screens from our Techvix TMS and AI Operations Platform product work. Drag to explore.', align: 'split' })}
+    ${sectionHead({ eyebrow: 'Selected work', title: 'Inside the products.', lead: 'Screens from Techvix TMS (in closed testing) and our AI Operations Platform concept. Drag to explore.', align: 'split' })}
   </div>
   <div class="gal__rail" data-drag-rail>
     ${shots
@@ -243,16 +110,26 @@ export function insightCard(a, cls = '') {
 </a>`;
 }
 
+// Facts a visitor can hold us to. Replace with client quotes once there are real ones.
+function trust() {
+  const facts = [
+    ['You talk to the founder', 'Not a sales team.'],
+    ['Reply in 1 business day', 'From a person, every time.'],
+    ['Small pilot first', 'At a fixed price, before any big commitment.'],
+    ['You own the code and data', 'From day one.'],
+  ];
+  return `
+<section class="trst" aria-label="What you can count on">
+  <ul class="wrap trst__l">${facts.map(([t, d]) => `<li>${check()}<p><b>${t}</b><span>${d}</span></p></li>`).join('')}</ul>
+</section>`;
+}
+
 function insights() {
   return `
 <section class="insx section" id="insights">
   <div class="wrap">
-    ${sectionHead({ eyebrow: 'Insights', title: 'Thinking before building.', lead: 'Practical writing on software, automation and the decisions behind them.', align: 'split' })}
-    <div class="insx__grid">
-      ${insightCard(INSIGHTS[0], 'ins--feature')}
-      ${insightCard(INSIGHTS[1])}
-      ${insightCard(INSIGHTS[2])}
-    </div>
+    ${sectionHead({ eyebrow: 'Insights', title: 'Is it worth automating?', lead: 'A short scoring method you can use on your own processes today.', align: 'split' })}
+    <div class="insx__one">${insightCard(insightBySlug('how-to-identify-processes-worth-automating'))}</div>
     <div class="insx__foot">${btn('All insights', '/insights', 'dark')}</div>
   </div>
 </section>`;
@@ -279,14 +156,14 @@ function faqSection() {
 export default function home() {
   return {
     title: 'Techvix | Custom Software & AI Automation for US Businesses',
-    description: 'We build AI automations, custom software, apps and integrations that remove manual work from your team. Start with a free 15-minute call.',
+    description: 'We automate paperwork, follow-ups and dispatch for US trucking, home service and accounting businesses. Start with a free 15-minute call.',
     theme: 'dark',
     mount: 'home',
     jsonLd: [faqLd(HOME_FAQ)],
     preload: '/images/architecture-glass.jpg',
     html: [
-      heroCarousel(hero()), why(), whoWeHelp(), pillars(), problems(), values(), startSmall(), process(), tmsBlock(),
-      stack(), gallery(), founder(), insights(), faqSection(), ctaBand({ slot: 'home-cta' }),
+      heroCarousel(hero()), trust(), problems(), whoWeHelp(), startSmall(), tmsBlock(), gallery(),
+      founder(), insights(), faqSection(), ctaBand({ slot: 'home-cta' }),
     ].join(''),
   };
 }

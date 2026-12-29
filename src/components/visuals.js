@@ -66,7 +66,7 @@ export const checkout = (thumb = (p) => pimg(p, 'co__thumb'), notes = PRODUCTS.s
   <div class="co__steps"><span class="on">Cart</span><span class="on">Details</span><span class="on cur">Payment</span><span>Done</span></div>
   ${PRODUCTS.slice(0, 2).map((p, i) => `<div class="co__item">${thumb(p, i)}<span><b>${p.name}</b><small>Qty 1</small></span><b>${p.price}.00</b></div>`).join('')}
   <div class="co__line"><span>Shipping</span><b>Free</b></div>
-  <div class="co__line co__tot"><span>Total</span><b>$168.00</b></div>
+  <div class="co__line co__tot"><span>Total</span><b>$1,288.00</b></div>
   <div class="co__pay"><span class="co__opt on">Card</span><span class="co__opt">Wallet</span><span class="co__opt">PayPal</span></div>
   <div class="co__btn">${uiIcon('lock')} Pay securely</div>
 </div>`;
@@ -83,7 +83,7 @@ export const productScreen = () => {
     <small>${p.cat}</small>
     <b class="pp__name">${p.name}</b>
     <b class="pp__price">${p.price}</b>
-    <p class="pp__desc">Shielded patch cables, colour-coded for fast installs.</p>
+    <p class="pp__desc">Shielded patch cables, color-coded for fast installs.</p>
     <div class="pp__opts"><span>1 m</span><span class="on">2 m</span><span>5 m</span></div>
     <div class="pp__cta"><span class="pp__qty">− 1 +</span><span class="pp__add">Add to cart</span></div>
   </div>
@@ -409,7 +409,7 @@ export const designMorph = (table = jobsTable) => `
     <span class="wf__note wf__note--a">Nav</span><span class="wf__note wf__note--b">Key numbers</span><span class="wf__note wf__note--c">Job list</span>
   </div>
   <div class="dm__layer dm__ui">
-    ${browser('app.ridgelinefreight.com', appShell('Overview', table(5), 0, ''), 'dm__bw')}
+    ${browser('app.ridgeline-freight.example', appShell('Overview', table(5), 0, ''), 'dm__bw')}
   </div>
 </div>`;
 
@@ -419,8 +419,8 @@ export const heroComposition = () => `
   <div class="hc__halo" aria-hidden="true"></div>
   <div class="hc__floor" aria-hidden="true"></div>
   <div class="hc__scene">
-    <div class="hc__item hc__web" data-hc-item data-depth="0.35">${browser('ridgelinesupply.com', storefront({ legacy: true }))}</div>
-    <div class="hc__item hc__app" data-hc-item data-depth="0.7">${browser('ops.ridgelinefreight.com', appShell('Dispatch board', jobsTable(5, 0), 1))}
+    <div class="hc__item hc__web" data-hc-item data-depth="0.35">${browser('ridgeline-supply.example', storefront({ legacy: true }))}</div>
+    <div class="hc__item hc__app" data-hc-item data-depth="0.7">${browser('ops.ridgeline-freight.example', appShell('Dispatch board', jobsTable(5, 0), 1))}
       <div class="ui hc__dock"><span class="hc__dockl"><i></i>Connected</span>${['stripe', 'hubspot', 'msgraph', 'quickbooks', 'shopify'].map((k) => `<span class="hc__chip">${techLogo(k, { named: true })}</span>`).join('')}</div>
     </div>
     <div class="hc__item hc__phone" data-hc-item data-depth="1.2">${phone(driverScreen('job'))}</div>

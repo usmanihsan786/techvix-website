@@ -45,7 +45,7 @@ function project(w, i) {
 
 export function workIndex() {
   return {
-    title: 'Work | Techvix',
+    title: 'Case Studies: TMS & AI Automation | Techvix',
     description: 'Techvix products and case studies: Techvix TMS for trucking operations and an AI Operations Platform for grounded, human-approved automation.',
     theme: 'dark',
     mount: 'work',
@@ -57,6 +57,18 @@ ${pageHero({
   slot: 'work-hero',
 })}
 <section class="wkx">${WORK.map(project).join('')}</section>
+<section class="sbox section">
+  <div class="wrap">
+    <div class="sbox__card" data-reveal>
+      <div>
+        ${eyebrow('Solution concept')}
+        <h2 class="sbox__t">Field Owner OS</h2>
+        <p class="sbox__sub">One system for service-business owners who do the work and run the office: inquiries, scheduling, technicians, notifications and job completion.</p>
+      </div>
+      <div class="sbox__actions">${btn('See Field Owner OS', '/solutions/field-owner-os', 'dark')}</div>
+    </div>
+  </div>
+</section>
 <section class="wknext section">
   <div class="wrap wknext__wrap">
     <div>
@@ -95,7 +107,7 @@ export function caseStudy({ slug }) {
         ];
   return {
     title: `${w.name} case study | Techvix`,
-    description: w.summary,
+    description: w.seoDesc,
     theme: 'dark',
     mount: 'case',
     html: `

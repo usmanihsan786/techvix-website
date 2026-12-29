@@ -4,6 +4,7 @@
 export const WORK = [
   {
     slug: 'techvix-tms',
+    seoDesc: 'How Techvix TMS and its driver app bring dispatch, drivers, documents and mileage into one system for trucking companies. In closed testing now.',
     imgKey: 'truxpilot', // image slot ids keep the original key so existing photos still load
     name: 'Techvix TMS',
     heading: 'Techvix TMS + Driver App',
@@ -54,6 +55,7 @@ export const WORK = [
   },
   {
     slug: 'ai-operations-platform',
+    seoDesc: 'A Techvix concept: AI that classifies email, finds answers in your documents and drafts replies for a person to approve, with every step logged.',
     name: 'AI Operations Platform',
     label: 'Concept / Product Case Study',
     industry: 'Operations & Customer Service',

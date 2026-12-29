@@ -137,6 +137,7 @@ P('support-platform-care', SU, 'What we build', 'Platform care', `${SV('support-
 /* ------------------------------ Industry, problems and legacy pages (Dec 2026) ------------------------------ */
 for (const [slug, name, subject] of [
   ['trucking-freight', 'Trucking & Freight', 'a dispatcher or driver at work: trucks at a dock, a dispatch desk'],
+  ['home-services', 'Home Services', 'a home service technician at work outside a house'],
   ['accounting-bookkeeping', 'Accounting & Bookkeeping', 'a bookkeeper reviewing statements and receipts at a calm desk'],
   ['property-management', 'Property Management', 'a property manager or maintenance visit at a rental building'],
   ['staffing-recruiting', 'Staffing & Recruiting', 'a recruiter reviewing candidates or talking with an applicant'],
@@ -146,6 +147,7 @@ for (const [slug, name, subject] of [
 }
 add({ id: 'industries-hero', page: 'Industries overview', section: 'Hero', name: 'Hero background', path: '/images/industries/hero.webp', aspect: '16:9', master: '2880×1620', subject: 'Operations teams at work across several industries.', overlay: 'Heading, lead and buttons on the left (image shown dimmed on navy).', tone: 'dark', place: 'corner' });
 add({ id: 'problems-cta', page: 'Real problems we solve', section: 'Closing CTA', name: 'CTA background', path: '/images/problems/cta.webp', aspect: '16:9', master: '2880×1620', subject: 'Calm, dark atmospheric workplace scene.', overlay: CTA, tone: 'dark', place: 'corner' });
+add({ id: 'pricing-cta', page: 'Pricing', section: 'Closing CTA', name: 'CTA background', path: '/images/pricing/cta.webp', aspect: '16:9', master: '2880×1620', subject: 'Calm, dark workplace scene.', overlay: CTA, tone: 'dark', place: 'corner' });
 add({ id: 'legacy-hero', page: 'Legacy modernization', section: 'Hero', name: 'Hero background', path: '/images/legacy-modernization/hero.webp', aspect: '16:9', master: '2880×1620', subject: 'An older office PC or server alongside a modern laptop running a web app.', overlay: 'Heading, lead and buttons on the left (image shown dimmed on navy).', tone: 'dark', place: 'corner' });
 add({ id: 'legacy-cta', page: 'Legacy modernization', section: 'Closing CTA', name: 'CTA background', path: '/images/legacy-modernization/cta.webp', aspect: '16:9', master: '2880×1620', subject: 'Calm, dark atmospheric workplace scene.', overlay: CTA, tone: 'dark', place: 'corner' });
 

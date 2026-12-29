@@ -21,8 +21,9 @@ const PRINCIPLES = [
 
 export default function about() {
   return {
-    title: 'About | Techvix',
-    description: 'Technology is valuable only when it solves something. Techvix is a software, AI and web engineering company built around business problems.',
+    title: 'About Techvix: Founder-Led Software & AI Studio',
+    crumb: 'About',
+    description: 'Techvix is a founder-led software and AI studio run by Muhammad Usman. We start with the business problem, then build the simplest thing that fixes it.',
     theme: 'dark',
     mount: 'about',
     html: `
@@ -32,7 +33,7 @@ export default function about() {
     <span data-hero-fade>${eyebrow('About Techvix', 'on-dark')}</span>
     <h1 class="abh__t" data-split="hero">Technology is valuable only when it solves something.</h1>
     <p class="abh__lead" data-hero-fade>Techvix is a technology company that builds websites, ecommerce, custom software, AI automation, mobile apps and connected systems, always starting from the business problem, never from the technology.</p>
-    <p class="abh__team mono" data-hero-fade>Engineering team in Pakistan, working with clients across time zones.</p>
+    <p class="abh__team mono" data-hero-fade>Led by Muhammad Usman. Engineering team in Pakistan, with hours planned around your business day.</p>
   </div>
 </section>
 ${founder({ id: 'founder' })}

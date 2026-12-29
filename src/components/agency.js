@@ -58,14 +58,14 @@ export const cardGrid = (items) => `
 
 /* Technology stack: four full-width rows, logos supply the colour */
 export function techRows() {
+  // Core stack only. Add a tool here once it has shipped in a real project.
   const rows = [
-    ['dotnet', 'aspnetcore', 'csharp', 'node', 'angular', 'react', 'typescript', 'nextjs', 'flutter', 'dart', 'ionic', 'android', 'apple', 'firebase'],
-    ['aiagents', 'rag', 'automation', 'voice', 'ocr', 'email', 'whatsapp', 'webhooks', 'rest', 'openapi', 'swagger', 'postman', 'zapier', 'msgraph'],
-    ['figma', 'html5', 'css3', 'javascript', 'wordpress', 'shopify', 'woocommerce', 'stripe', 'paypal', 'quickbooks', 'hubspot', 'googleanalytics', 'playwright', 'cypress'],
-    ['sqlserver', 'azuresql', 'postgresql', 'mongodb', 'redis', 'elasticsearch', 'rabbitmq', 'azure', 'aws', 'docker', 'kubernetes', 'terraform', 'githubactions', 'azuredevops'],
+    ['dotnet', 'aspnetcore', 'csharp', 'angular', 'typescript', 'flutter', 'dart', 'rest'],
+    ['sqlserver', 'azure', 'aws', 'docker', 'git', 'aiagents', 'rag', 'automation'],
   ];
+  const half = (r) => [...r, ...r, ...r]; // each half (three copies) is wider than the screen, so the loop never shows a gap
   const tile = (k, hidden) => `<li ${hidden ? 'aria-hidden="true"' : ''}><span class="ag-tech__logo">${techLogo(k)}</span><span class="ag-tech__name">${TECH[k].label}</span></li>`;
-  return rows.map((r, i) => `<div class="ag-tech__lane" data-dir="${i % 2 ? 'r' : 'l'}"><ul class="ag-tech__row">${r.map((k) => tile(k)).join('')}${r.map((k) => tile(k, true)).join('')}</ul></div>`).join('');
+  return rows.map((r, i) => `<div class="ag-tech__lane" data-dir="${i % 2 ? 'r' : 'l'}"><ul class="ag-tech__row">${half(r).map((k, j) => tile(k, j >= r.length)).join('')}${half(r).map((k) => tile(k, true)).join('')}</ul></div>`).join('');
 }
 
 /* Portfolio carousel: real Techvix product screens only */

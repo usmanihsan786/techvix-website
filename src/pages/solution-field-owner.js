@@ -128,10 +128,9 @@ function services() {
 
 export default function fieldOwner() {
   return {
-    title: 'Field Owner Operating System | Techvix Solutions',
-    description: 'One connected system for service-business owners who do the work and run the office: inquiries, scheduling, technicians, customer notifications and job completion.',
+    title: 'Field Owner OS for Home Service Businesses | Techvix',
+    description: 'One system for service-business owners who do the work and run the office: inquiries, scheduling, technicians, customer texts and job completion.',
     theme: 'dark',
-    chrome: 'bar',
     mount: 'agency',
     html: `<div class="ag">${hero()}${problem()}${demo()}${services()}${closing('Discuss Your Workflow')}</div>`,
   };

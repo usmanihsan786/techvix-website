@@ -211,7 +211,7 @@ function ai() {
         <div class="a6__card">
           <div class="a6__from"><span>JL</span><div><b>Jordan Lee</b><small>9:12 AM · Support inbox</small></div></div>
           <b class="a6__subj">Can I pause my plan?</b>
-          <p>We’re travelling in August. Can we pause for a month instead of cancelling?</p>
+          <p>We’re traveling in August. Can we pause for a month instead of cancelling?</p>
         </div>
       </li>
       <li class="a6__st on" data-a6-st>
@@ -276,7 +276,7 @@ function connected() {
         <p class="s7__lbl">Where it lands, automatically</p>
         ${sys('crm', logoImg('hubspot'), 'CRM', 'Customer record', 'Contact updated')}
         ${sys('acc', logoImg('quickbooks'), 'Accounting', 'Sales receipt', 'Receipt created')}
-        ${sys('ops', '<svg viewBox="0 0 20 20"><path d="M3 4h14v12H3zM3 8h14M7 8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>', 'Internal app', 'Fulfilment queue', 'Order queued')}
+        ${sys('ops', '<svg viewBox="0 0 20 20"><path d="M3 4h14v12H3zM3 8h14M7 8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>', 'Internal app', 'Fulfillment queue', 'Order queued')}
         ${sys('mail', '<svg viewBox="0 0 20 20"><path d="M3 5h14v10H3zM3 5l7 6 7-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>', 'Email', 'Customer confirmation', 'Confirmation sent')}
       </div>
       <span class="s7__rec" data-s7-rec><b>Order #1048</b><small>J. Rivera · $186.00</small></span>
@@ -296,13 +296,13 @@ export const RP_PANELS = [
   { key: 'connected', label: 'Connected systems', tone: 'dark', build: connected },
 ];
 
-// Seconds each slide stays on screen during autoplay (≈5s each; slide 1 is the main "Less manual work. More time to grow." hero).
+// dur: seconds the story inside a slide takes to play (the slide itself never changes on its own; slide 1 is the main "Less manual work. More time to grow." hero).
 export const HERO_SLIDES = [
   { label: 'Less manual work.', dur: 5, tone: 'dark' },
   ...RP_PANELS.map((p) => ({ label: p.label, dur: 5, tone: p.tone })),
 ];
 
-// Homepage hero: an autoplay carousel. Slide 1 is the original hero; slides 2–7 are the campaigns.
+// Homepage hero: a visitor-controlled carousel (no autoplay). Slide 1 is the original hero; slides 2–7 are the campaigns.
 // Normal vertical scrolling; nothing pins. Inactive slides are hidden and inert.
 export function heroCarousel(heroHtml) {
   const n = HERO_SLIDES.length;
@@ -318,9 +318,6 @@ export function heroCarousel(heroHtml) {
       ).join('')}
     </div>
     <div class="hx__ctl" role="group" aria-label="Hero slideshow controls" data-hx-ctl>
-      <button type="button" class="hx__btn hx__pp" data-hx-pp aria-label="Pause slideshow">
-        <span class="hx__pause">${icon('M6 4h3v12H6zM11 4h3v12h-3z', true)}</span><span class="hx__play">${icon('M6 4l10 6-10 6z', true)}</span>
-      </button>
       <button type="button" class="hx__btn" data-hx-prev aria-label="Previous slide">${icon('M16 10H4M9 5l-5 5 5 5')}</button>
       <ol class="hx__dots">${HERO_SLIDES.map((sl, i) => `<li><button type="button" data-hx-go="${i}" aria-label="Slide ${i + 1} of ${n}: ${sl.label}" ${i === 0 ? 'aria-current="true" class="on"' : ''}><i><b data-hx-fill></b></i></button></li>`).join('')}</ol>
       <button type="button" class="hx__btn" data-hx-next aria-label="Next slide">${icon('M4 10h12M11 5l5 5-5 5')}</button>

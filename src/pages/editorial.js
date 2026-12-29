@@ -1,6 +1,6 @@
-import { btn, eyebrow, ctaBand, arrowRight, arrow, pageHero } from '../components/ui.js';
-import { SITE, EXT, mailto, bookAttrs, hasBooking, hasWhatsapp } from '../config/site.js';
-import { slotImg, srcAttrs } from '../components/image-slot.js';
+import { btn, bookBtn, eyebrow, ctaBand, arrowRight, arrow, pageHero } from '../components/ui.js';
+import { SITE, EXT, mailto, bookAttrs, hasBooking, hasWhatsapp, founderPhotoSrc } from '../config/site.js';
+import { slotImg, slotFile, srcAttrs } from '../components/image-slot.js';
 import { INSIGHT_COVER_ALT } from '../data/image-alt.js';
 import { INSIGHTS, insightBySlug } from '../data/insights.js';
 import { SERVICES } from '../data/services.js';
@@ -10,8 +10,8 @@ export function insightsIndex() {
   const [feat, ...rest] = INSIGHTS;
   const cats = [...new Set(INSIGHTS.map((a) => a.category))];
   return {
-    title: 'Insights | Techvix',
-    description: 'Practical writing on custom software, AI agents, automation, ecommerce and integration, and the business decisions behind them.',
+    title: 'Software & AI Automation Guides | Techvix',
+    description: 'Practical guides for business owners on custom software, AI agents, automation, ecommerce and integration, and the decisions behind each one.',
     theme: 'light',
     mount: 'insights',
     html: `
@@ -37,9 +37,21 @@ export function insightsIndex() {
     <div class="inf__grid">${rest.map((a) => `<div data-cat-item="${a.category}">${insightCard(a)}</div>`).join('')}</div>
   </div>
 </section>
-${ctaBand({ title: 'Have a problem worth writing about?', lead: 'Most of these articles started as a client question. Ask us yours.', slot: 'insights-cta' })}`,
+${ctaBand({ title: 'Have a problem worth writing about?', lead: 'Tell us what you are trying to fix, and we will give you an honest answer.', slot: 'insights-cta' })}`,
   };
 }
+
+// No datePublished: the real publish dates are not recorded. Add a `date` to each article to include one.
+const articleLd = (a) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: a.title,
+  description: a.seoDesc || a.dek,
+  ...(slotFile(`insight-${a.slug}`) ? { image: SITE.url + slotFile(`insight-${a.slug}`).split('?')[0] } : {}),
+  author: { '@type': 'Person', name: 'Muhammad Usman', url: SITE.linkedinUrl },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  mainEntityOfPage: `${SITE.url}/insights/${a.slug}`,
+});
 
 export function article({ slug }) {
   const a = insightBySlug(slug);
@@ -48,16 +60,18 @@ export function article({ slug }) {
   const svc = SERVICES.find((s) => s.name.startsWith(a.category.split(' ')[0])) || SERVICES[3];
   return {
     title: `${a.title} | Techvix Insights`,
-    description: a.dek,
+    description: a.seoDesc || a.dek,
+    crumb: a.title,
     theme: 'light',
     mount: 'article',
+    jsonLd: [articleLd(a)],
     html: `
 <article class="art">
   <header class="art__head wrap">
     <p class="mono art__crumb" data-hero-fade><a href="/insights">Insights</a> / ${a.category}</p>
     <h1 class="art__t" data-split="hero">${a.title}</h1>
     <p class="art__dek" data-hero-fade>${a.dek}</p>
-    <div class="art__meta" data-hero-fade><span>Techvix</span><span>·</span><span>${a.read}</span></div>
+    <div class="art__meta" data-hero-fade><a class="art__by" href="${SITE.linkedinUrl}" ${EXT}><img ${srcAttrs(founderPhotoSrc(), '36px')} alt="" width="36" height="36">Muhammad Usman, founder</a><span>·</span><span>${a.read}</span></div>
   </header>
   <figure class="art__img wrap" data-mask>${slotImg(`insight-${a.slug}`, { alt: INSIGHT_COVER_ALT[a.slug] || '', attrs: 'data-parallax-img' })}</figure>
   <div class="art__wrap wrap">
@@ -70,8 +84,9 @@ export function article({ slug }) {
   </div>
   <div class="art__end wrap">
     <div class="art__endc">
-      <p class="art__endt">Recognise this problem in your business?</p>
-      ${btn('Tell Us Your Problem', '/contact')}
+      <p class="art__endt">Recognize this problem in your business?</p>
+      <p class="art__endp">The Automation Audit maps where your team loses time and ends with a written plan for the 3 best automations. From $300.</p>
+      ${btn('Request an audit', '/contact?start=audit')}
     </div>
   </div>
 </article>
@@ -84,7 +99,7 @@ export function article({ slug }) {
   };
 }
 
-export const CONTACT_INDUSTRIES = ['Trucking & Freight', 'Accounting & Bookkeeping', 'Property Management', 'Staffing & Recruiting', 'Retail & Ecommerce', 'Healthcare', 'Professional Services', 'Other'];
+export const CONTACT_INDUSTRIES = ['Trucking & Freight', 'Home Services', 'Construction', 'Accounting & Bookkeeping', 'Property Management', 'Staffing & Recruiting', 'Retail & Ecommerce', 'Healthcare', 'Professional Services', 'Other'];
 export const CONTACT_HELP = ['AI & Automation', 'Custom Software', 'Web App', 'Mobile App', 'Website / Ecommerce', 'Integrations', 'Legacy modernization', 'Not sure yet'];
 export const CONTACT_START = ['Free call first', 'Automation Audit (from $300)', 'Pilot project', 'Full project'];
 const BUDGETS = ['Under $2k', '$2k–$5k', '$5k–$10k', '$10k–$25k', '$25k+', 'Not sure yet'];
@@ -96,8 +111,8 @@ const err = (name) => `<small class="fld__err" id="err-${name}" data-err="${name
 
 export function contact() {
   return {
-    title: 'Contact | Techvix',
-    description: 'What problem are we solving? Describe it in your own words. We reply within one business day, personally.',
+    title: 'Contact Us: Free 15-Minute Call | Techvix',
+    description: 'Tell us what is slowing your business down, in your own words. We reply personally within one business day, and the first 15-minute call is free.',
     theme: 'dark',
     mount: 'contact',
     html: `
@@ -124,8 +139,9 @@ export function contact() {
         <div class="form__grid">
           <label class="fld"><span>Name <i aria-hidden="true">*</i></span><input name="name" autocomplete="name" required aria-describedby="err-name">${err('name')}</label>
           <label class="fld"><span>Work email <i aria-hidden="true">*</i></span><input name="email" type="email" autocomplete="email" required aria-describedby="err-email">${err('email')}</label>
-          <label class="fld"><span>Company <i aria-hidden="true">*</i></span><input name="company" autocomplete="organization" required aria-describedby="err-company">${err('company')}</label>
+          <label class="fld"><span>Company <small>(optional)</small></span><input name="company" autocomplete="organization"></label>
           <label class="fld"><span>Industry <i aria-hidden="true">*</i></span><select name="industry" required aria-describedby="err-industry">${options(CONTACT_INDUSTRIES, 'Select your industry')}</select>${err('industry')}</label>
+          <label class="fld fld--full"><span>Phone <small>(optional)</small></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
         </div>
         <fieldset class="form__set">
           <legend class="form__lg">What do you need help with? <small>(optional, pick any)</small></legend>
@@ -142,11 +158,29 @@ export function contact() {
           <button class="btn btn--primary" type="submit" data-magnetic><span class="btn__label">Send my problem</span><span class="btn__ic">${arrow()}</span></button>
           <p class="form__status" data-form-status role="status" aria-live="polite"></p>
         </div>
-        <p class="form__req"><i aria-hidden="true">*</i> Required</p>
+        <p class="form__req"><i aria-hidden="true">*</i> Required. We reply within one business day and only use your details to reply to you. <a href="/privacy">Privacy policy</a></p>
       </form>
     </div>
   </div>
 </section>`,
+  };
+}
+
+export function thankYou() {
+  return {
+    title: 'Thank you | Techvix',
+    description: 'We have your message and will reply within one business day.',
+    theme: 'dark',
+    mount: 'basic',
+    noindex: true,
+    html: pageHero({
+      eyebrow: 'Message sent',
+      title: 'Thanks. We’ll reply within one business day.',
+      lead: hasBooking()
+        ? 'Your message is with us. If you’d rather talk sooner, pick a time for a free 15-minute call.'
+        : 'Your message is with us, and a person will read it. While you wait, you can see how we work and what we’ve built.',
+      actions: `${hasBooking() ? bookBtn() : btn('See our work', '/work')}${btn('Back to home', '/', 'ghost-light')}`,
+    }),
   };
 }
 
@@ -171,7 +205,7 @@ export function credits() {
   ];
   return {
     title: 'Image credits | Techvix',
-    description: 'Photography and logo credits for the Techvix website.',
+    description: 'Who took the photographs on the Techvix website, with links to each photographer’s original on Unsplash, and where the technology logos come from.',
     theme: 'light',
     mount: 'basic',
     html: `

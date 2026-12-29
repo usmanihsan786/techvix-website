@@ -110,3 +110,9 @@ export function tinyNote(ids) {
 export function photoCard(id, cls = '', alt) {
   return `<figure class="pcard ${cls}">${slotImg(id, { alt, attrs: 'loading="lazy"' })}</figure>`;
 }
+
+// Photo slot for an industry: its own hero, or a fitting photo already on the site until that file exists.
+export const industrySlot = (ind) => {
+  const own = `industry-${ind.slug}-hero`;
+  return !slotFile(own) && ind.fallbackSlot ? ind.fallbackSlot : own;
+};

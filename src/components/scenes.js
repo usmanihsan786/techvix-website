@@ -86,7 +86,7 @@ const genericTool = () => `
   </div>
 </div>`;
 
-const opsApp = () => browser('ops.ridgelinefreight.com', appShell('Orders', jobsTable(4), 0, 'Synced'));
+const opsApp = () => browser('ops.ridgeline-freight.example', appShell('Orders', jobsTable(4), 0, 'Synced'));
 
 // Hours lost following up by hand
 const chaseList = () => `
@@ -170,7 +170,7 @@ export const PROBLEMS = [
     with: 'A fast, modern site built to turn visitors into customers.',
     service: 'websites-ecommerce',
     sceneBefore: oldSite,
-    sceneAfter: () => browser('ridgelinefreight.com', bizSite()),
+    sceneAfter: () => browser('ridgeline-freight.example', bizSite()),
   },
   {
     key: 'staff',

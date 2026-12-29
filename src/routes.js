@@ -5,8 +5,10 @@ import service from './pages/service.js';
 import about from './pages/about.js';
 import fieldOwner from './pages/solution-field-owner.js';
 import { workIndex, caseStudy } from './pages/work.js';
-import { insightsIndex, article, contact, credits, notFound } from './pages/editorial.js';
-import { appsIndex, appPrivacy, appDeleteAccount } from './pages/legal.js';
+import { insightsIndex, article, contact, thankYou, credits, notFound } from './pages/editorial.js';
+import { appsIndex, appPrivacy, appDeleteAccount, privacy, terms } from './pages/legal.js';
+import pricing from './pages/pricing.js';
+import { SITE } from './config/site.js';
 import industry, { industriesIndex } from './pages/industry.js';
 import problems from './pages/problems.js';
 import legacy from './pages/legacy.js';
@@ -31,6 +33,10 @@ const ROUTES = [
   ['/insights', insightsIndex],
   ['/insights/:slug', article],
   ['/contact', contact],
+  ['/thank-you', thankYou],
+  ['/pricing', pricing],
+  ['/privacy', privacy],
+  ['/terms', terms],
   ['/credits', credits],
   ['/apps', appsIndex],
   ['/apps/:app/privacy', appPrivacy],
@@ -39,6 +45,20 @@ const ROUTES = [
 
 // Old URLs that moved (permanent redirects; also listed in vercel.json for the server).
 export const REDIRECTS = { '/work/truxpilot': '/work/techvix-tms' };
+
+// BreadcrumbList structured data. Only real pages are linked: /solutions and /apps/:app have no page of their own.
+const SECTIONS = { services: 'Services', work: 'Work', industries: 'Industries', insights: 'Insights', apps: 'Our Apps' };
+function breadcrumbs(path, page) {
+  const [section, leaf] = path.split('/').slice(1);
+  const items = [['Home', '/']];
+  if (leaf && SECTIONS[section]) items.push([SECTIONS[section], `/${section}`]);
+  items.push([page.crumb || page.title.split(' | ')[0], path]);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map(([name, href], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE.url + href })),
+  };
+}
 
 export function resolve(pathname) {
   const raw = pathname.replace(/\/+$/, '') || '/';
@@ -50,17 +70,20 @@ export function resolve(pathname) {
     if (m) {
       const params = Object.fromEntries(keys.map((k, i) => [k, decodeURIComponent(m[i + 1])]));
       const page = render(params);
-      if (page) return { ...page, path };
+      if (page) return { ...page, path, jsonLd: path === '/' || page.noindex ? page.jsonLd : [...(page.jsonLd || []), breadcrumbs(path, page)] };
     }
   }
-  return { ...notFound(), path, status: 404 };
+  return { ...notFound(), path, status: 404, noindex: true };
 }
 
 export const ALL_PATHS = [
-  '/', '/services', '/work', '/industries', '/problems', '/legacy-modernization', '/solutions/field-owner-os', '/about', '/insights', '/contact', '/credits', '/apps',
+  '/', '/services', '/work', '/industries', '/problems', '/legacy-modernization', '/solutions/field-owner-os', '/about', '/insights', '/contact', '/pricing', '/privacy', '/terms', '/credits', '/apps',
   ...APPS.flatMap((a) => [`/apps/${a.slug}/privacy`, `/apps/${a.slug}/delete-account`]),
   ...INDUSTRIES.map((i) => `/industries/${i.slug}`),
   ...SERVICES.map((s) => `/services/${s.slug}`),
   ...WORK.map((w) => `/work/${w.slug}`),
   ...INSIGHTS.map((a) => `/insights/${a.slug}`),
 ];
+
+// Built like every other page but kept out of the sitemap and search results.
+export const NOINDEX_PATHS = ['/thank-you'];

@@ -90,7 +90,7 @@ export const SERVICES = [
       'You need role-based access and an audit trail',
       'You are turning an internal tool into a product',
     ],
-    tech: ['angular', 'react', 'vue', 'typescript', 'dotnet', 'aspnetcore', 'node', 'sqlserver', 'postgresql', 'azure'],
+    tech: ['angular', 'react', 'typescript', 'dotnet', 'aspnetcore', 'node', 'sqlserver', 'postgresql', 'azure'],
     next: [
       ['Workflow mapping', 'We sit with the people who do the work and map every step, handoff and exception.'],
       ['Clickable prototype', 'Key screens become a prototype your team can try before we write production code.'],
@@ -99,8 +99,8 @@ export const SERVICES = [
     ],
     faqs: [
       ['Angular or React?', 'Both are excellent. Angular suits large, long-lived enterprise apps with many developers; React suits fast-moving product interfaces. If you already have a team or codebase, that usually decides it.'],
-      ['Can you work with our existing database?', 'Yes. We regularly build new applications on top of existing SQL Server, PostgreSQL or API-backed systems.'],
-      ['Do we own the code?', 'Ownership terms are agreed in the contract before work starts. Our default position is that clients own what they pay us to build.'],
+      ['Can you work with our existing database?', 'Yes. We build new applications on top of existing SQL Server, PostgreSQL or API-backed systems.'],
+      ['Do we own the code?', 'You do. You own the code and the data from day one, and you get full access to the repository and every account.'],
     ],
   },
   {
@@ -124,7 +124,7 @@ export const SERVICES = [
     ],
     builds: [
       ['Flutter apps', 'One codebase, native performance on iOS and Android.'],
-      ['Cross-platform apps', 'Ionic and web-based apps where reuse of existing web code matters.'],
+      ['Web-based apps', 'Apps that run in the phone’s browser, for simple tools that don’t need an app store.'],
       ['Business apps', 'Internal apps for approvals, inspections, requests and reporting.'],
       ['Driver apps', 'Jobs, routes, status updates, mileage, documents and earnings.'],
       ['Field applications', 'Checklists, photos, signatures and forms that work offline.'],
@@ -140,7 +140,7 @@ export const SERVICES = [
       'You need one app on both iOS and Android',
       'An existing app is unstable, outdated or unmaintained',
     ],
-    tech: ['flutter', 'dart', 'ionic', 'android', 'apple', 'firebase', 'dotnet', 'rest', 'sqlserver', 'azure'],
+    tech: ['flutter', 'dart', 'android', 'apple', 'firebase', 'dotnet', 'rest', 'sqlserver', 'azure'],
     next: [
       ['Field research', 'We learn where, when and how the app will be used, including the bad days.'],
       ['Flows & prototype', 'Core journeys become a tappable prototype on real phones.'],
@@ -189,7 +189,7 @@ export const SERVICES = [
       'Legacy software is blocking change or creating risk',
       'Growth means hiring people to do repetitive admin',
     ],
-    tech: ['dotnet', 'aspnetcore', 'csharp', 'angular', 'react', 'sqlserver', 'postgresql', 'elasticsearch', 'azure', 'docker'],
+    tech: ['dotnet', 'aspnetcore', 'csharp', 'angular', 'react', 'sqlserver', 'postgresql', 'azure', 'docker'],
     next: [
       ['Discovery', 'We map the process, data, users and edge cases, and find the highest-value first release.'],
       ['Architecture', 'Data model, integrations, security and hosting planned before code.'],
@@ -241,7 +241,7 @@ export const SERVICES = [
       'You want AI, but need control, sources and an audit trail',
       'You are deciding whether to automate a role or hire for it',
     ],
-    tech: ['aiagents', 'rag', 'automation', 'dotnet', 'rest', 'email', 'msgraph', 'sql', 'elasticsearch', 'voice', 'ocr', 'azure'],
+    tech: ['aiagents', 'rag', 'automation', 'dotnet', 'rest', 'email', 'msgraph', 'sql', 'voice', 'ocr', 'azure'],
     next: [
       ['Process audit', 'We find the steps that are repetitive, rules-based and worth automating, and the ones that are not.'],
       ['Sources & guardrails', 'We define what the AI may read, what it may do, and what always needs a human.'],
@@ -290,7 +290,7 @@ export const SERVICES = [
       'Partners or customers are asking for an API',
       'You need Outlook, Teams or SharePoint in your workflow',
     ],
-    tech: ['rest', 'msgraph', 'dotnet', 'aspnetcore', 'node', 'swagger', 'openapi', 'stripe', 'hubspot', 'quickbooks', 'shopify', 'webhooks', 'rabbitmq', 'azure', 'aws'],
+    tech: ['rest', 'msgraph', 'dotnet', 'aspnetcore', 'node', 'swagger', 'openapi', 'stripe', 'hubspot', 'quickbooks', 'shopify', 'webhooks', 'azure', 'aws'],
     next: [
       ['System map', 'We map every system, what data it owns and where it needs to go.'],
       ['Contract first', 'API contracts and data mappings agreed before implementation.'],
@@ -323,7 +323,7 @@ export const SERVICES = [
       ['Mobile as an afterthought', 'Layouts that collapse on smaller screens.'],
     ],
     builds: [
-      ['User Research', 'Interviews, observation and analytics to understand real behaviour.'],
+      ['User Research', 'Interviews, observation and analytics to understand real behavior.'],
       ['Wireframing', 'Structure and flow decided quickly, before visual detail.'],
       ['Prototyping', 'Clickable prototypes to test with users and stakeholders.'],
       ['Interface Design', 'Clear, accessible, brand-aligned interfaces for web and mobile.'],
@@ -370,10 +370,10 @@ export const SERVICES = [
     ],
     builds: [
       ['Functional Testing', 'Verify features behave as specified, including edge cases.'],
-      ['Regression Testing', 'Make sure new changes do not break existing behaviour.'],
+      ['Regression Testing', 'Make sure new changes do not break existing behavior.'],
       ['API Testing', 'Contract, integration and error-case testing for your APIs.'],
       ['UI Testing', 'Interface flows validated end to end.'],
-      ['Cross-browser Testing', 'Consistent behaviour across Chrome, Safari, Edge and Firefox.'],
+      ['Cross-browser Testing', 'Consistent behavior across Chrome, Safari, Edge and Firefox.'],
       ['Mobile Testing', 'Real-device testing across iOS and Android versions.'],
       ['Performance Testing', 'Load and stress tests to find limits before customers do.'],
       ['Automation Testing', 'Automated suites wired into CI so every change is checked.'],
@@ -392,7 +392,7 @@ export const SERVICES = [
       ['Report & improve', 'Clear reports, tracked defects and coverage that grows with the product.'],
     ],
     faqs: [
-      ['Can you test software you did not build?', 'Yes. We regularly test existing products and integrate with in-house teams and their tools.'],
+      ['Can you test software you did not build?', 'Yes. We can test products we didn’t build, and work with your in-house team and tools.'],
       ['Manual or automated?', 'Both. Automation handles repeatable regression checks; people handle exploratory and usability testing.'],
     ],
   },
@@ -424,7 +424,7 @@ export const SERVICES = [
       ['Deployment', 'Zero-downtime strategies, environments and rollbacks.'],
       ['Monitoring', 'Health checks, metrics, dashboards and alerts.'],
       ['Logging', 'Centralized, searchable logs for faster diagnosis.'],
-      ['Infrastructure Automation', 'Infrastructure as code with Terraform and pipelines.'],
+      ['Infrastructure Automation', 'Environments defined in code, so they can be rebuilt the same way.'],
       ['Security-minded deployment', 'Secrets management, least privilege, backups and hardening.'],
     ],
     when: [
@@ -433,7 +433,7 @@ export const SERVICES = [
       'Outages or slowdowns are discovered by customers',
       'You need repeatable environments for dev, staging and production',
     ],
-    tech: ['azure', 'aws', 'docker', 'kubernetes', 'terraform', 'githubactions', 'azuredevops', 'nginx', 'grafana', 'sentry', 'git', 'cloudflare'],
+    tech: ['azure', 'aws', 'docker', 'githubactions', 'azuredevops', 'nginx', 'grafana', 'sentry', 'git', 'cloudflare'],
     next: [
       ['Infrastructure review', 'We assess current hosting, pipelines, security and costs.'],
       ['Target architecture', 'A clear plan for environments, pipelines and monitoring.'],

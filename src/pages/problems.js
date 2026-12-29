@@ -31,7 +31,7 @@ function rows(list, { groupBy = false, cols }) {
 export default function problems() {
   return {
     title: 'Real Business Problems We Solve | Techvix',
-    description: 'Every business has some of these, whatever its industry. Find yours, and we’ll show you how it gets fixed.',
+    description: 'Missed calls, retyped paperwork, late invoices, reports built by hand: 39 everyday business problems, by team and industry, and how each one gets fixed.',
     theme: 'dark',
     mount: 'basic',
     html: `

@@ -3,7 +3,8 @@ import { stepPin, signal } from '../motion/common.js';
 import { mountServicesV2 } from './services-v2.js';
 import { mountRealProblems } from './real-problems.js';
 import { mountAgency } from './solutions.js';
-import { SITE, hasBooking, isPlaceholder, mailto } from '../config/site.js';
+import { SITE, isPlaceholder, mailto } from '../config/site.js';
+import { trackLead } from '../analytics.js';
 
 const $ = (r, s) => r.querySelector(s);
 const $$ = (r, s) => Array.from(r.querySelectorAll(s));
@@ -184,43 +185,6 @@ function servicesHorizontal(root) {
   });
 }
 
-function processPin(root) {
-  const sec = $(root, '[data-proc]');
-  if (!sec) return;
-  const steps = $$(sec, '[data-proc-step]');
-  const imgs = $$(sec, '[data-proc-img]');
-  const ticks = $$(sec, '[data-proc-tick]');
-  const line = $(sec, '[data-proc-line]');
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-    gsap.set(steps, { autoAlpha: 0, y: 40 });
-    gsap.set(imgs, { clipPath: 'inset(100% 0% 0% 0% round 24px)' });
-    gsap.set(line, { drawSVG: '0%' });
-    let cur = -1;
-    const go = (i) => {
-      if (cur === i) return;
-      const prev = cur;
-      cur = i;
-      steps.forEach((s, j) => gsap.to(s, { autoAlpha: j === i ? 1 : 0, y: j === i ? 0 : j < i ? -40 : 40, duration: 0.6, overwrite: true }));
-      imgs.forEach((im, j) => {
-        if (j === i) gsap.fromTo(im, { clipPath: prev < i ? 'inset(100% 0% 0% 0% round 24px)' : 'inset(0% 0% 100% 0% round 24px)', zIndex: 2 }, { clipPath: 'inset(0% 0% 0% 0% round 24px)', duration: 1, ease: 'expo.out', overwrite: true });
-        else gsap.set(im, { zIndex: 1 });
-        if (j === i) gsap.fromTo(im.querySelector('img'), { scale: 1.25 }, { scale: 1, duration: 1.4, ease: 'expo.out' });
-      });
-      ticks.forEach((t, j) => t.classList.toggle('on', j <= i));
-    };
-    stepPin({
-      trigger: sec,
-      pin: $(sec, '[data-proc-pin]'),
-      steps: steps.length,
-      length: 70,
-      onStep: go,
-      onProgress: (p) => gsap.set(line, { drawSVG: `${Math.min(100, p * 100)}%` }),
-    });
-    return () => gsap.set([...steps, ...imgs, line], { clearProps: 'all' });
-  });
-}
-
 function caseStack(root) {
   const cards = $$(root, '[data-cs]');
   if (!cards.length) return;
@@ -315,7 +279,6 @@ function mountHome(root) {
   heroParallax(root);
   problems(root);
   servicesHorizontal(root);
-  processPin(root);
   caseStack(root);
   tmsParallax(root);
   cardCascade(root);
@@ -620,7 +583,6 @@ const FORM_KEY = import.meta.env.VITE_WEB3FORMS_KEY || (isPlaceholder(SITE.formA
 const FIELD_MSG = {
   name: 'Please tell us your name.',
   email: 'Please enter a work email we can reply to, like name@company.com.',
-  company: 'Please add your company name.',
   industry: 'Please choose the closest industry, or “Other”.',
   message: 'A sentence or two about the problem is enough.',
 };
@@ -687,7 +649,7 @@ function mountContact(root) {
     const payload = {
       ...data,
       access_key: FORM_KEY,
-      subject: `New enquiry from ${data.name.trim()}${data.company ? ` (${data.company.trim()})` : ''}`,
+      subject: `New inquiry from ${data.name.trim()}${data.company ? ` (${data.company.trim()})` : ''}`,
       from_name: 'Techvix website',
       replyto: data.email,
       botcheck: '',
@@ -704,8 +666,10 @@ function mountContact(root) {
     }
     if (res.ok && body.success !== false) {
       form.reset();
-      status.innerHTML = `Thanks — we’ll reply within one business day.${hasBooking() ? ` Want to talk sooner? <a href="${SITE.bookingUrl}" target="_blank" rel="noopener noreferrer">Book a 15-minute call</a>.` : ''}`;
+      status.textContent = 'Thanks — we’ll reply within one business day.';
       status.classList.add('is-ok');
+      trackLead('contact_form');
+      document.dispatchEvent(new CustomEvent('techvix:navigate', { detail: '/thank-you' }));
     } else {
       const why = body.message ? ` (${esc(body.message)})` : res.status === 429 ? ' (too many messages in a short time)' : ` (error ${res.status})`;
       status.innerHTML = `Your message wasn’t sent${why}. Please try again in a minute, or email us at <a href="${mailto}">${SITE.email}</a>.`;
