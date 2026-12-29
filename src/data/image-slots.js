@@ -145,6 +145,11 @@ for (const [slug, name, subject] of [
   add({ id: `industry-${slug}-hero`, page: `Industry · ${name}`, section: 'Hero', name: 'Hero background', path: `/images/industries/${slug}/hero.webp`, aspect: '16:9', master: '2880×1620', subject: `${name}: ${subject}.`, overlay: 'Heading, lead and buttons on the left (image shown dimmed on navy).', tone: 'dark', place: 'corner' });
   add({ id: `industry-${slug}-cta`, page: `Industry · ${name}`, section: 'Closing CTA', name: 'CTA background', path: `/images/industries/${slug}/cta.webp`, aspect: '16:9', master: '2880×1620', subject: 'Calm, dark atmospheric workplace scene.', overlay: CTA, tone: 'dark', place: 'corner' });
 }
+{
+  // the technician kneels on the right of the photo; keep them in view on narrow screens
+  const h = S.find((s) => s.id === 'industry-home-services-hero');
+  h.fp = ['50% 50%', '78% 50%', '82% 50%'];
+}
 add({ id: 'industries-hero', page: 'Industries overview', section: 'Hero', name: 'Hero background', path: '/images/industries/hero.webp', aspect: '16:9', master: '2880×1620', subject: 'Operations teams at work across several industries.', overlay: 'Heading, lead and buttons on the left (image shown dimmed on navy).', tone: 'dark', place: 'corner' });
 add({ id: 'problems-cta', page: 'Real problems we solve', section: 'Closing CTA', name: 'CTA background', path: '/images/problems/cta.webp', aspect: '16:9', master: '2880×1620', subject: 'Calm, dark atmospheric workplace scene.', overlay: CTA, tone: 'dark', place: 'corner' });
 add({ id: 'pricing-cta', page: 'Pricing', section: 'Closing CTA', name: 'CTA background', path: '/images/pricing/cta.webp', aspect: '16:9', master: '2880×1620', subject: 'Calm, dark workplace scene.', overlay: CTA, tone: 'dark', place: 'corner' });

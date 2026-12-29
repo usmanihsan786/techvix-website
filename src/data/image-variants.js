@@ -34,6 +34,12 @@ export const IMAGE_VARIANTS = {
     960,
     1440
   ],
+  "/images/contact/hero.webp": [
+    480,
+    960,
+    1440,
+    2000
+  ],
   "/images/container-port.jpg": [
     480,
     960,
@@ -184,6 +190,12 @@ export const IMAGE_VARIANTS = {
     480,
     960,
     1440
+  ],
+  "/images/industries/home-services/hero.webp": [
+    480,
+    960,
+    1440,
+    2000
   ],
   "/images/industries/property-management/hero.webp": [
     480,

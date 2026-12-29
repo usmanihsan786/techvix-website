@@ -2,7 +2,7 @@
 
 Master image-production checklist. Generated from `src/data/image-slots.js` and the files in `public/images` (it updates itself when you add an image; edit the registry, not this file).
 
-**131 image slots · 93 present · 38 missing**
+**131 image slots · 95 present · 36 missing**
 
 ## Homepage carousel
 
@@ -37,10 +37,10 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Case study · AI Operations Platform | 2 | 0 | 2 |
 | About | 6 | 5 | 1 |
 | Insights | 7 | 6 | 1 |
-| Contact | 1 | 0 | 1 |
+| Contact | 1 | 1 | 0 |
 | 404 page | 1 | 1 | 0 |
 | Industry · Trucking & Freight | 2 | 1 | 1 |
-| Industry · Home Services | 2 | 0 | 2 |
+| Industry · Home Services | 2 | 1 | 1 |
 | Industry · Accounting & Bookkeeping | 2 | 1 | 1 |
 | Industry · Property Management | 2 | 1 | 1 |
 | Industry · Staffing & Recruiting | 2 | 1 | 1 |
@@ -48,7 +48,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Real problems we solve | 1 | 0 | 1 |
 | Pricing | 1 | 0 | 1 |
 | Legacy modernization | 2 | 0 | 2 |
-| **Total** | **131** | **93** | **38** |
+| **Total** | **131** | **95** | **36** |
 
 ---
 
@@ -2632,7 +2632,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2732,7 +2732,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Hero background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2747,7 +2747,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Rendered desktop (1440) | not shown at this width |
 | Rendered tablet (768) | not shown at this width |
 | Rendered mobile (390) | not shown at this width |
-| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| Focal point | desktop `50% 50%` · mobile `82% 50%` |
 | UI over the image | Heading, lead and buttons on the left (image shown dimmed on navy). |
 | Should show | Home Services: a home service technician at work outside a house. |
 | Visible on | Desktop, tablet and mobile |

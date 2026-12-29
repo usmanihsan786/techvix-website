@@ -9,16 +9,16 @@
 
 ## Do these first (most visible)
 
-### 1. Home Services page, top photo, and the Home Services card on the homepage (new page, I am adding it now)
+### 1. Home Services page, top photo, and the Home Services card on the homepage (DONE, already on the site)
 
 - **Save as:** `D:\Tech\public\images\industries\home-services\hero.webp`
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A home service technician in a plain navy work shirt kneeling beside an outdoor air conditioning unit at a suburban American house, tool bag open next to them, early morning light. Keep the left half darker and uncluttered because white text goes over it; put the subject on the right. Moody, deep navy blue tones. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A home service technician in a plain navy work shirt kneeling beside an outdoor air conditioning unit at a suburban American house, tool bag open next to them, early morning light. Main subject on the right third, clearly lit and easy to see. Left half simple and uncluttered. Blue hour mood with navy blue tones, medium brightness, not almost black. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
-### 2. Contact page, background behind the form
+### 2. Contact page, background behind the form (DONE, already on the site)
 
 - **Save as:** `D:\Tech\public\images\contact\hero.webp`
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
@@ -33,7 +33,7 @@ A quiet desk by a window at dusk with a closed laptop, an open notebook, a pen a
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A calm modern office after hours seen from inside, empty desks, large windows and a city skyline at blue hour. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A calm modern office after hours seen from inside, empty desks, large windows and a city skyline at blue hour. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 4. Work page, top photo
@@ -42,7 +42,7 @@ A calm modern office after hours seen from inside, empty desks, large windows an
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-Close side view of a person working at a desk with two large monitors in a dark office, screens softly blurred and glowing blue. Keep the left half darker and uncluttered because white text goes over it; put the subject on the right. Moody, deep navy blue tones. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+Close side view of a person working at a desk with two large monitors in an evening office, screens softly blurred and glowing blue. Main subject on the right third, clearly lit and easy to see. Left half simple and uncluttered. Blue hour mood with navy blue tones, medium brightness, not almost black. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 5. Techvix TMS case study, top photo
@@ -51,7 +51,7 @@ Close side view of a person working at a desk with two large monitors in a dark 
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A white semi truck without markings parked at a loading dock at twilight, dock lights on, wet asphalt reflecting the light. Keep the left half darker and uncluttered because white text goes over it; put the subject on the right. Moody, deep navy blue tones. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A white semi truck without markings parked at a loading dock at twilight, dock lights on, wet asphalt reflecting the light. Main subject on the right third, clearly lit and easy to see. Left half simple and uncluttered. Blue hour mood with navy blue tones, medium brightness, not almost black. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 6. AI Operations Platform case study, top photo
@@ -60,7 +60,7 @@ A white semi truck without markings parked at a loading dock at twilight, dock l
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A small operations team of two people in an evening office, one pointing at a monitor while the other reads, screens softly blurred. Keep the left half darker and uncluttered because white text goes over it; put the subject on the right. Moody, deep navy blue tones. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A small operations team of two people in an evening office, one pointing at a monitor while the other reads, screens softly blurred. Main subject on the right third, clearly lit and easy to see. Left half simple and uncluttered. Blue hour mood with navy blue tones, medium brightness, not almost black. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 7. Legacy modernization page, top photo
@@ -69,7 +69,7 @@ A small operations team of two people in an evening office, one pointing at a mo
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-An old beige desktop computer with a bulky monitor standing next to a slim modern laptop on the same wooden office desk, both screens softly blurred. Keep the left half darker and uncluttered because white text goes over it; put the subject on the right. Moody, deep navy blue tones. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+An old beige desktop computer with a bulky monitor standing next to a slim modern laptop on the same wooden office desk, both screens softly blurred. Main subject on the right third, clearly lit and easy to see. Left half simple and uncluttered. Blue hour mood with navy blue tones, medium brightness, not almost black. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ## Homepage and Work pictures (screens are drawn on top of these)
@@ -80,7 +80,7 @@ An old beige desktop computer with a bulky monitor standing next to a slim moder
 - **Shape:** 4:5, 1600 × 2000 px
 
 ```text
-A truck driver in a plain jacket standing beside the cab of a white semi truck at dawn, looking at a phone, seen from a short distance. Soft background, deep blue tones, calm composition because app screens sit on top. Vertical 4:5. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A truck driver in a plain jacket standing beside the cab of a white semi truck at dawn, looking at a phone, seen from a short distance. Soft simple background, navy blue tones, medium brightness, subject clearly visible. Vertical 4:5. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 9. Homepage, AI Operations Platform, behind the product screens
@@ -89,7 +89,7 @@ A truck driver in a plain jacket standing beside the cab of a white semi truck a
 - **Shape:** 4:5, 1600 × 2000 px
 
 ```text
-A support agent at a tidy desk in a dim office reading a message on a monitor, seen over the shoulder, screen softly blurred. Deep blue tones, calm composition because app screens sit on top. Vertical 4:5. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A support agent at a tidy desk in an evening office reading a message on a monitor, seen over the shoulder, screen softly blurred. Navy blue tones, medium brightness, subject clearly visible, simple background. Vertical 4:5. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 10. Work page, Techvix TMS, behind the product screens
@@ -98,7 +98,7 @@ A support agent at a tidy desk in a dim office reading a message on a monitor, s
 - **Shape:** 4:3, 1600 × 1200 px
 
 ```text
-A trucking dispatch office at night, one dispatcher with a headset in front of several softly blurred monitors, trucks visible through the window. Deep blue tones, uncluttered because app screens sit on top. 4:3. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A trucking dispatch office at night, one dispatcher with a headset in front of several softly blurred monitors, trucks visible through the window. Navy blue tones, medium brightness, subject clearly visible, simple background. 4:3. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 11. Work page, AI Operations Platform, behind the product screens
@@ -107,7 +107,7 @@ A trucking dispatch office at night, one dispatcher with a headset in front of s
 - **Shape:** 4:3, 1600 × 1200 px
 
 ```text
-A tidy operations office in the evening, three desks with softly blurred monitors, one person working. Deep blue tones, uncluttered because app screens sit on top. 4:3. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A tidy operations office in the evening, three desks with softly blurred monitors, one person working. Navy blue tones, medium brightness, subject clearly visible, simple background. 4:3. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 12. Techvix TMS case study, proof of delivery screen in the driver app
@@ -127,7 +127,7 @@ A quick phone photo taken by a delivery driver: two shrink-wrapped pallets of pl
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A plain white service van without markings parked in a suburban driveway at dusk, porch light on. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A plain white service van without markings parked in a suburban driveway at dusk, porch light on. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 14. Trucking & Freight page, last section
@@ -136,7 +136,7 @@ A plain white service van without markings parked in a suburban driveway at dusk
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-An empty highway at blue hour with one semi truck far away, long light trails on the road. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+An empty highway at blue hour with one semi truck far away, long light trails on the road. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 15. Accounting & Bookkeeping page, last section
@@ -145,7 +145,7 @@ An empty highway at blue hour with one semi truck far away, long light trails on
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A tidy accountant desk at night with a calculator, a neat stack of papers, reading glasses and a warm desk lamp at the edge of the frame. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A tidy accountant desk at night with a calculator, a neat stack of papers, reading glasses and a warm desk lamp at the edge of the frame. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 16. Property Management page, last section
@@ -154,7 +154,7 @@ A tidy accountant desk at night with a calculator, a neat stack of papers, readi
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A modern apartment building at dusk with a few warm windows lit. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A modern apartment building at dusk with a few warm windows lit. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 17. Staffing & Recruiting page, last section
@@ -163,7 +163,7 @@ A modern apartment building at dusk with a few warm windows lit. Dark, low-key s
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-An empty interview room in the evening with two chairs, a table and a glass wall, soft light from the corridor. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+An empty interview room in the evening with two chairs, a table and a glass wall, soft light from the corridor. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 18. Problems page and Industries page, last section
@@ -172,7 +172,7 @@ An empty interview room in the evening with two chairs, a table and a glass wall
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A dark office desk with a tall pile of paperwork at one side and a clean closed laptop at the other, small desk lamp. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+An office desk with a tall pile of paperwork at one side and a clean closed laptop at the other, small desk lamp. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ## Last section of each service page
@@ -183,7 +183,7 @@ A dark office desk with a tall pile of paperwork at one side and a clean closed 
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A small shop packing table in the evening with plain parcels ready to ship and a laptop at the edge, screen softly blurred. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A small shop packing table in the evening with plain parcels ready to ship and a laptop at the edge, screen softly blurred. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 20. Web App Development page, last section
@@ -192,7 +192,7 @@ A small shop packing table in the evening with plain parcels ready to ship and a
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A dark office with a row of large monitors showing softly blurred blue dashboards, one person seen from behind at the side of the frame. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A office with a row of large monitors showing softly blurred blue dashboards, one person seen from behind at the side of the frame. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 21. Mobile App Development page, last section
@@ -201,7 +201,7 @@ A dark office with a row of large monitors showing softly blurred blue dashboard
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A hand holding a phone at the edge of the frame on a city street at night, screen glowing softly and blurred, out-of-focus lights behind. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A hand holding a phone at the edge of the frame on a city street at night, screen glowing softly and blurred, out-of-focus lights behind. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 22. Custom Software page, last section
@@ -210,7 +210,7 @@ A hand holding a phone at the edge of the frame on a city street at night, scree
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A meeting room in the evening, a few people seen as silhouettes around a table at the sides, softly blurred wall screen behind them. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A meeting room in the evening, a few people seen as silhouettes around a table at the sides, softly blurred wall screen behind them. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 23. AI & Automation page, last section
@@ -219,7 +219,7 @@ A meeting room in the evening, a few people seen as silhouettes around a table a
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A person at a desk at night checking a document on a laptop, seen from the side at the edge of the frame, pen in hand, soft blue screen light. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A person at a desk at night checking a document on a laptop, seen from the side at the edge of the frame, pen in hand, soft blue screen light. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 24. API Integration page, last section
@@ -228,7 +228,7 @@ A person at a desk at night checking a document on a laptop, seen from the side 
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-Neatly arranged blue network cables running into a dark equipment rack, shallow focus, soft status lights at the edges. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+Neatly arranged blue network cables running into an equipment rack, shallow focus, soft status lights at the edges. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 25. UI/UX Design page, last section
@@ -237,7 +237,7 @@ Neatly arranged blue network cables running into a dark equipment rack, shallow 
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A designer desk at night with paper wireframe sketches, a pen and a tablet around the edges of the frame, soft lamp light. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A designer desk at night with paper wireframe sketches, a pen and a tablet around the edges of the frame, soft lamp light. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 26. Testing & QA page, last section
@@ -246,7 +246,7 @@ A designer desk at night with paper wireframe sketches, a pen and a tablet aroun
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-Several phones and a tablet lined up on a dark test bench, screens dim and blurred, arranged along the lower edge of the frame. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+Several phones and a tablet lined up on a test bench, screens softly blurred, arranged along the lower edge of the frame. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 27. DevOps & Cloud page, last section
@@ -255,7 +255,7 @@ Several phones and a tablet lined up on a dark test bench, screens dim and blurr
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A long data center aisle in darkness with small blue lights on the racks at both sides, empty floor in the middle. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A long data center aisle in low blue light with small blue lights on the racks at both sides, empty floor in the middle. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 28. Support & Maintenance page, last section
@@ -264,7 +264,7 @@ A long data center aisle in darkness with small blue lights on the racks at both
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A headset resting on a desk beside a keyboard at night, soft monitor glow, everything at the lower edge of the frame. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A headset resting on a desk beside a keyboard at night, soft monitor glow, everything at the lower edge of the frame. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ## Last section of the other pages
@@ -275,7 +275,7 @@ A headset resting on a desk beside a keyboard at night, soft monitor glow, every
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A dark wooden table with a notebook, a pen and two coffee cups placed at the sides, evening window light. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A wooden table with a notebook, a pen and two coffee cups placed at the sides, evening window light. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 30. Work page, last section
@@ -284,7 +284,7 @@ A dark wooden table with a notebook, a pen and two coffee cups placed at the sid
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A dark workshop-style office with a long empty table, blueprints rolled at one end, pendant lights above. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A workshop-style office with a long empty table, blueprints rolled at one end, pendant lights above. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 31. Techvix TMS case study, last section
@@ -293,7 +293,7 @@ A dark workshop-style office with a long empty table, blueprints rolled at one e
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A row of unmarked semi trucks parked in a yard at night under tall lights. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A row of unmarked semi trucks parked in a yard at night under tall lights. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 32. AI Operations Platform case study, last section
@@ -302,7 +302,7 @@ A row of unmarked semi trucks parked in a yard at night under tall lights. Dark,
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-An empty support office at night, monitors dimmed, one desk lamp still on at the side. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+An empty support office at night, monitors softly glowing, one desk lamp still on at the side. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 33. About page, last section
@@ -311,7 +311,7 @@ An empty support office at night, monitors dimmed, one desk lamp still on at the
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-Two people talking over a laptop in a dark office, small and seen as silhouettes at the side of the frame, city lights through the window. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+Two people talking over a laptop in an evening office, small and seen as silhouettes at the side of the frame, city lights through the window. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 34. Insights page, last section
@@ -320,7 +320,7 @@ Two people talking over a laptop in a dark office, small and seen as silhouettes
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A reading corner at night with an armchair at one side, a small stack of plain books and a floor lamp. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A reading corner at night with an armchair at one side, a small stack of plain books and a floor lamp. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
 ### 35. Legacy modernization page, last section
@@ -329,5 +329,5 @@ A reading corner at night with an armchair at one side, a small stack of plain b
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
 
 ```text
-A dim storage room with shelves of old computers and paper binders on both sides, light coming from a doorway at the far end. Dark, low-key scene in deep navy blue tones with one or two soft warm lights. Keep the center of the frame simple, dark and uncluttered because white text goes over it. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
+A storage room with shelves of old computers and paper binders on both sides, light coming from a doorway at the far end. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```

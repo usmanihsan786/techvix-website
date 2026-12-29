@@ -410,3 +410,8 @@ a.bld__c:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--
 .art__endp { max-width: 560px; opacity: .85; line-height: 1.55; }
 .form__req a { text-decoration: underline; }
 .art__meta { align-items: center; }
+
+/* Photos that are already dark: show them at (nearly) full strength, or the page overlay hides them. */
+img[data-image-slot='industry-home-services-hero'] { opacity: .95; }
+img[data-image-slot='contact-hero'] { opacity: 1; filter: brightness(1.7); }
+.ct__bg:has(img[data-image-slot='contact-hero'])::after { background: linear-gradient(90deg, rgba(11,16,32,.72) 25%, rgba(11,16,32,.2)); }
