@@ -107,6 +107,12 @@ export const IMAGE_VARIANTS = {
     960,
     1254
   ],
+  "/images/home/cta.webp": [
+    480,
+    960,
+    1440,
+    1920
+  ],
   "/images/home/process/build-test.webp": [
     480,
     960,
@@ -667,6 +673,12 @@ export const IMAGE_VARIANTS = {
     1440
   ],
   "/images/warehouse-motion.jpg": [
+    480,
+    960,
+    1440,
+    1920
+  ],
+  "/images/work/hero.webp": [
     480,
     960,
     1440,

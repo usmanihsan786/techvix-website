@@ -2,7 +2,7 @@
 
 Master image-production checklist. Generated from `src/data/image-slots.js` and the files in `public/images` (it updates itself when you add an image; edit the registry, not this file).
 
-**130 image slots · 95 present · 35 missing**
+**130 image slots · 97 present · 33 missing**
 
 ## Homepage carousel
 
@@ -20,7 +20,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 | Page | Slots | Present | Missing |
 |---|---:|---:|---:|
-| Homepage | 18 | 15 | 3 |
+| Homepage | 18 | 16 | 2 |
 | Navigation | 1 | 0 | 1 |
 | Websites & Ecommerce | 17 | 14 | 3 |
 | Web App Development | 7 | 6 | 1 |
@@ -32,7 +32,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Testing & QA | 5 | 4 | 1 |
 | DevOps & Cloud | 4 | 3 | 1 |
 | Support & Maintenance | 5 | 4 | 1 |
-| Work | 4 | 0 | 4 |
+| Work | 4 | 1 | 3 |
 | Case study · Techvix TMS | 2 | 0 | 2 |
 | Case study · AI Operations Platform | 2 | 0 | 2 |
 | About | 6 | 5 | 1 |
@@ -48,7 +48,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Real problems we solve | 1 | 0 | 1 |
 | Pricing | 1 | 0 | 1 |
 | Legacy modernization | 2 | 0 | 2 |
-| **Total** | **130** | **95** | **35** |
+| **Total** | **130** | **97** | **33** |
 
 ---
 
@@ -430,7 +430,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2128,7 +2128,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Page hero background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|

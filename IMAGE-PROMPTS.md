@@ -27,7 +27,7 @@ A home service technician in a plain navy work shirt kneeling beside an outdoor 
 A quiet desk by a window at dusk with a closed laptop, an open notebook, a pen and a cup of coffee, blurred city lights outside. Very dark, soft and calm, almost no detail, deep navy blue tones, because a form sits on top. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
-### 3. Homepage, last section
+### 3. Homepage, last section (DONE, already on the site)
 
 - **Save as:** `D:\Tech\public\images\home\cta.webp`
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
@@ -36,7 +36,7 @@ A quiet desk by a window at dusk with a closed laptop, an open notebook, a pen a
 A calm modern office after hours seen from inside, empty desks, large windows and a city skyline at blue hour. Blue hour evening mood with navy blue tones and a few warm lights. Medium brightness: the scene must be clearly visible, not almost black. Keep the center of the frame simple and uncluttered. Wide 16:9. Realistic editorial photograph, natural light and skin, no text, no logos, no brand names, no watermark.
 ```
 
-### 4. Work page, top photo
+### 4. Work page, top photo (DONE, already on the site)
 
 - **Save as:** `D:\Tech\public\images\work\hero.webp`
 - **Shape:** 16:9, 2880 × 1620 (at least 1920 × 1080) px
