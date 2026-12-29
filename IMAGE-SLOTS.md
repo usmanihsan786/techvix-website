@@ -2,7 +2,7 @@
 
 Master image-production checklist. Generated from `src/data/image-slots.js` and the files in `public/images` (it updates itself when you add an image; edit the registry, not this file).
 
-**130 image slots · 97 present · 33 missing**
+**130 image slots · 127 present · 3 missing**
 
 ## Homepage carousel
 
@@ -20,35 +20,35 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 | Page | Slots | Present | Missing |
 |---|---:|---:|---:|
-| Homepage | 18 | 16 | 2 |
+| Homepage | 18 | 18 | 0 |
 | Navigation | 1 | 0 | 1 |
-| Websites & Ecommerce | 17 | 14 | 3 |
-| Web App Development | 7 | 6 | 1 |
-| Mobile App Development | 10 | 9 | 1 |
-| Custom Software Development | 5 | 4 | 1 |
-| AI & Automation | 6 | 5 | 1 |
-| API Development & Integration | 4 | 3 | 1 |
-| UI/UX Design | 10 | 9 | 1 |
-| Testing & QA | 5 | 4 | 1 |
-| DevOps & Cloud | 4 | 3 | 1 |
-| Support & Maintenance | 5 | 4 | 1 |
-| Work | 4 | 1 | 3 |
-| Case study · Techvix TMS | 2 | 0 | 2 |
-| Case study · AI Operations Platform | 2 | 0 | 2 |
-| About | 6 | 5 | 1 |
-| Insights | 7 | 6 | 1 |
+| Websites & Ecommerce | 17 | 15 | 2 |
+| Web App Development | 7 | 7 | 0 |
+| Mobile App Development | 10 | 10 | 0 |
+| Custom Software Development | 5 | 5 | 0 |
+| AI & Automation | 6 | 6 | 0 |
+| API Development & Integration | 4 | 4 | 0 |
+| UI/UX Design | 10 | 10 | 0 |
+| Testing & QA | 5 | 5 | 0 |
+| DevOps & Cloud | 4 | 4 | 0 |
+| Support & Maintenance | 5 | 5 | 0 |
+| Work | 4 | 4 | 0 |
+| Case study · Techvix TMS | 2 | 2 | 0 |
+| Case study · AI Operations Platform | 2 | 2 | 0 |
+| About | 6 | 6 | 0 |
+| Insights | 7 | 7 | 0 |
 | Contact | 1 | 1 | 0 |
 | 404 page | 1 | 1 | 0 |
-| Industry · Trucking & Freight | 2 | 1 | 1 |
-| Industry · Home Services | 2 | 1 | 1 |
-| Industry · Accounting & Bookkeeping | 2 | 1 | 1 |
-| Industry · Property Management | 2 | 1 | 1 |
-| Industry · Staffing & Recruiting | 2 | 1 | 1 |
+| Industry · Trucking & Freight | 2 | 2 | 0 |
+| Industry · Home Services | 2 | 2 | 0 |
+| Industry · Accounting & Bookkeeping | 2 | 2 | 0 |
+| Industry · Property Management | 2 | 2 | 0 |
+| Industry · Staffing & Recruiting | 2 | 2 | 0 |
 | Industries overview | 1 | 1 | 0 |
-| Real problems we solve | 1 | 0 | 1 |
-| Pricing | 1 | 0 | 1 |
-| Legacy modernization | 2 | 0 | 2 |
-| **Total** | **130** | **97** | **33** |
+| Real problems we solve | 1 | 1 | 0 |
+| Pricing | 1 | 1 | 0 |
+| Legacy modernization | 2 | 2 | 0 |
+| **Total** | **130** | **127** | **3** |
 
 ---
 
@@ -386,7 +386,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Case card · Techvix TMS
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -408,7 +408,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Case card · AI Operations Platform
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -790,7 +790,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -948,7 +948,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -1194,7 +1194,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -1308,7 +1308,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -1356,7 +1356,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -1492,7 +1492,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -1584,7 +1584,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -1808,7 +1808,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -1922,7 +1922,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2014,7 +2014,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2150,7 +2150,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2172,7 +2172,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Techvix TMS · list photo
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2194,7 +2194,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### AI Operations Platform · list photo
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2220,7 +2220,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Hero background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2242,7 +2242,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2268,7 +2268,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Hero background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2290,7 +2290,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2426,7 +2426,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2584,7 +2584,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2684,7 +2684,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2732,7 +2732,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2780,7 +2780,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2828,7 +2828,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2876,7 +2876,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2928,7 +2928,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2954,7 +2954,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2980,7 +2980,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Hero background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -3002,7 +3002,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|

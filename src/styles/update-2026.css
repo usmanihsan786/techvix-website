@@ -428,3 +428,14 @@ img[data-image-slot='contact-hero'] { opacity: 1; filter: brightness(1.7); }
 .bw__shot { display: block; width: 100%; height: auto; max-width: none; }
 /* The driver app scans the signed paper POD; it does not capture a signature */
 .t2__sig { display: none; }
+
+/* Homepage TMS block: the driver in this photo stands behind the dashboard window, so only his legs showed.
+   Zoom in on the truck beside him instead. */
+.tms__bg img[data-image-slot='home-work-truxpilot'] { position: absolute; left: -108%; width: 212%; max-width: none; object-position: 50% 85%; }
+/* Industry label on case study heroes: readable over photos */
+.csh .wk__meta { color: rgba(255,255,255,.78); }
+
+/* Closing sections: keep the text side dark and let the photo show on the right (was the other way round) */
+@media (min-width: 1024px) {
+  .cta__bg:has(img[data-image-slot])::after { background: linear-gradient(90deg, rgba(11,16,32,.84), rgba(11,16,32,.72) 42%, rgba(11,16,32,.24) 85%), linear-gradient(180deg, rgba(11,16,32,.35), rgba(11,16,32,0) 30%, rgba(11,16,32,0) 65%, rgba(11,16,32,.9)); }
+}
