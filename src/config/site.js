@@ -27,9 +27,6 @@ export const SITE = {
   founderPhotoFallback: '/brand/founder-placeholder.svg',
 };
 
-// Status badge shown on the Techvix TMS block and case study (one editable line).
-export const TMS_STATUS = 'Driver app in closed testing on Android · Public release soon';
-
 export const mailto = `mailto:${SITE.email}`;
 
 // A placeholder value has not been replaced yet.

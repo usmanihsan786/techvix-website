@@ -1,5 +1,4 @@
 import { btn, bookBtn, eyebrow, sectionHead, pageHero, ctaBand, arrowRight, check, maskImg } from '../components/ui.js';
-import { TMS_STATUS } from '../config/site.js';
 import { slotImg } from '../components/image-slot.js';
 import { browser, phone, adminScreen, driverScreen, routeMap, inbox, approval, auditLog, sources, chat, flowLine } from '../components/visuals.js';
 import { WORK, workBySlug, workImg } from '../data/work.js';
@@ -28,7 +27,6 @@ function project(w, i) {
     <div class="wk__intro">
       <div class="wk__meta"><span class="cs__label">${w.label}</span><span class="mono">${w.industry}</span></div>
       <h2 class="wk__name" data-split>${w.name}</h2>
-      ${w.status ? `<p class="tms-badge" data-reveal><i aria-hidden="true"></i>${TMS_STATUS}</p>` : ''}
       <p class="wk__title" data-reveal>${w.title}</p>
     </div>
     <div class="wk__vis" data-reveal>${bigVisual(w)}</div>
@@ -122,7 +120,7 @@ export function caseStudy({ slug }) {
     <div class="wk__meta" data-hero-fade><span class="cs__label">${w.label}</span><span class="mono">${w.industry}</span></div>
     <h1 class="csh__t" data-split="hero">${w.heading || w.name}</h1>
     <p class="csh__lead" data-hero-fade>${w.title}</p>
-    ${w.status ? `<p class="tms-badge tms-badge--dark" data-hero-fade><i aria-hidden="true"></i>${TMS_STATUS}</p><div class="csh__actions" data-hero-fade>${bookBtn('Book a demo')}</div>` : ''}
+    ${w.status ? `<div class="csh__actions" data-hero-fade>${bookBtn('Book a demo')}</div>` : ''}
     <div class="csh__facts" data-hero-fade>
       <div><small class="mono">Industry</small><b>${w.industry}</b></div>
       <div><small class="mono">Type</small><b>${w.label}</b></div>

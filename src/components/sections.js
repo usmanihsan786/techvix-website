@@ -3,7 +3,7 @@
 import { btn, bookBtn, eyebrow, sectionHead, arrowRight, check } from './ui.js';
 import { browser, phone, adminScreen, driverScreen } from './visuals.js';
 import { slotImg, srcAttrs } from './image-slot.js';
-import { SITE, TMS_STATUS, EXT, founderPhotoSrc } from '../config/site.js';
+import { SITE, EXT, founderPhotoSrc } from '../config/site.js';
 import { INDUSTRIES, industryIcon } from '../data/industries.js';
 import { hasSlotFile, industrySlot } from './image-slot.js';
 
@@ -70,7 +70,6 @@ export function startSmall({ compact = false, id = 'start-small' } = {}) {
 }
 
 /* ---------------- 3.9 Our own product: Techvix TMS ---------------- */
-export const tmsBadge = (cls = '') => `<p class="tms-badge ${cls}" data-reveal><i aria-hidden="true"></i>${TMS_STATUS}</p>`;
 
 export function tmsBlock() {
   const bullets = [
@@ -85,7 +84,6 @@ export function tmsBlock() {
     <div class="tms__copy">
       ${eyebrow('Our own product', 'on-dark')}
       <h2 class="tms__t" data-split>Our own product: Techvix TMS</h2>
-      ${tmsBadge('tms-badge--dark')}
       <p class="tms__p" data-reveal>A trucking management system with AI built in. Rate confirmations and BOLs are read automatically and turned into loads. Dispatch, drivers, documents and billing live in one place. The Techvix Driver app lets drivers see their jobs, tap Arrive and Depart at each stop, and photograph the signed POD in the app.</p>
       <ul class="checks tms__list">${bullets.map((b) => `<li data-reveal>${check()}${b}</li>`).join('')}</ul>
       <div class="tms__actions" data-reveal>${bookBtn('Book a demo')}${btn('Read the case study', '/work/techvix-tms', 'ghost-light')}</div>

@@ -9,7 +9,7 @@ export const WORK = [
     name: 'Techvix TMS',
     heading: 'Techvix TMS + Driver App',
     label: 'Techvix product, in testing',
-    status: true, // shows the TMS_STATUS badge and a Book a demo button
+    status: true, // shows a Book a demo button
     industry: 'Trucking & Logistics',
     title: 'One connected system for dispatch, drivers and the road.',
     summary:
