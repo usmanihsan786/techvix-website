@@ -48,7 +48,7 @@ export const INSIGHT_COVER_ALT = {
   'automate-or-hire': 'A laptop showing a workflow dashboard next to a handwritten process plan on a desk.',
   'how-ai-agents-work-in-real-businesses': 'Monitors showing an AI agents dashboard with task queues and completion rates.',
   'how-to-identify-processes-worth-automating': 'Hands at a keyboard with a checklist icon and a row of documents, some of them ticked off.',
-  'shopify-vs-custom-ecommerce': 'A grid of colourful online-store sale banners showing shoppers with bags.',
+  'shopify-vs-custom-ecommerce': 'A grid of colorful online-store sale banners showing shoppers with bags.',
   'when-spreadsheets-become-custom-software': 'A person working on a large spreadsheet while a second monitor shows a dashboard.',
   'why-disconnected-tools-get-expensive': 'A frustrated man on the phone in front of a screen showing a large red error message.',
 };

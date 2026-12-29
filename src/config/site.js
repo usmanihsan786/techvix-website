@@ -14,14 +14,18 @@ export const SITE = {
   // Web3Forms access key for the contact form. Create it free at https://web3forms.com with
   // hello@techvix.us; submissions are emailed to that address. Safe to keep in public code.
   formAccessKey: 'cfe42c73-be54-4255-9c06-5c21246bdbeb',
+  // Visitor analytics. Paste the real IDs and tracking starts on the next deploy; until then nothing loads.
+  analytics: {
+    ga4Id: '{{GA4_ID}}', // G-…
+    metaPixelId: '{{META_PIXEL_ID}}', // digits only
+    clarityId: '{{CLARITY_ID}}',
+  },
+  // founder's personal profile (the company pages are in social-links.js)
   linkedinUrl: 'https://www.linkedin.com/in/usmanihsan786',
   // founder headshot; until it is provided a neutral placeholder is shown
   founderPhoto: '/brand/founder.webp',
   founderPhotoFallback: '/brand/founder-placeholder.svg',
 };
-
-// Status badge shown on the Techvix TMS block and case study (one editable line).
-export const TMS_STATUS = 'Driver app in closed testing on Android · Public release soon';
 
 export const mailto = `mailto:${SITE.email}`;
 

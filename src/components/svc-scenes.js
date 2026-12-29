@@ -15,7 +15,7 @@ export const productPage = () => {
       <small>Shop / Networking</small>
       <b class="pd__name">${p.name}</b>
       <b class="pd__price">${p.price}</b>
-      <p>Shielded patch cables, colour-coded for fast installs.</p>
+      <p>Shielded patch cables, color-coded for fast installs.</p>
       <div class="pp__opts"><span>1 m</span><span class="on">2 m</span><span>5 m</span></div>
       <div class="pp__cta"><span class="pp__qty">− 1 +</span><span class="pp__add">Add to cart</span></div>
       <div class="pd__rows"><span>${uiIcon('truck')} Ships next business day</span><span>${uiIcon('check')} 30-day returns</span></div>
@@ -174,7 +174,7 @@ export const confusingUI = () => `
 
 export const designSystem = () => `
 <div class="ui ds">
-  <div class="ds__row"><b>Colour</b>${['#0B1020', '#2F6BFF', '#38D8FF', '#F5F7FA', '#5F6673'].map((c) => `<i style="background:${c}"></i>`).join('')}</div>
+  <div class="ds__row"><b>Color</b>${['#0B1020', '#2F6BFF', '#38D8FF', '#F5F7FA', '#5F6673'].map((c) => `<i style="background:${c}"></i>`).join('')}</div>
   <div class="ds__row"><b>Type</b><span class="ds__h">Aa</span><span class="ds__m">Heading</span><span class="ds__s">Body text</span></div>
   <div class="ds__row"><b>Buttons</b><span class="ds__btn">Primary</span><span class="ds__btn ds__btn--g">Secondary</span></div>
   <div class="ds__row"><b>Status</b><i class="st st--blue">In transit</i><i class="st st--green">Delivered</i><i class="st st--grey">Assigned</i></div>

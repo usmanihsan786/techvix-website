@@ -1,8 +1,8 @@
 // Homepage hero carousel. Seven slides: the original "Built to Solve." hero, then six capability campaigns.
-// Autoplays (7s / 6s … / 7s) with GSAP wipe transitions; each campaign slide's workflow story
-// (src/mounts/home-campaigns.js) plays inside its slot. Nothing pins: the page scrolls normally at all times.
-// Pauses on: the pause button, hovering the controls or a link/button in the hero, keyboard focus inside,
-// hidden tab, hero out of view, and (phones/tablets) whenever the content below the hero is on screen. Reduced motion: no autoplay, instant slide changes, completed states.
+// The visitor changes slides (arrows, dots, swipe, arrow keys); nothing advances on its own. When a campaign
+// slide opens, its short workflow story (src/mounts/home-campaigns.js) plays once and stops on the finished state.
+// The story holds while the tab is hidden, the menu is open or the hero is out of view. Reduced motion: instant
+// slide changes and completed states. Nothing pins: the page scrolls normally at all times.
 import { gsap } from '../motion/gsap.js';
 import { signal } from '../motion/common.js';
 import { HERO_SLIDES } from '../components/real-problems.js';
@@ -51,7 +51,6 @@ export function mountRealProblems(root) {
   const pin = $(rp, '[data-rp-pin]');
   const dots = $$(rp, '[data-hx-go]');
   const fills = $$(rp, '[data-hx-fill]');
-  const pp = $(rp, '[data-hx-pp]');
   const now = $(rp, '[data-hx-now]');
   const curEl = $(rp, '[data-rp-cur]');
   const labelEl = $(rp, '[data-hx-label]');
@@ -65,10 +64,7 @@ export function mountRealProblems(root) {
   let cur = 0;
   let seq = null; // current slide's autoplay timeline (indicator fill + workflow steps)
   let wipe = null;
-  const why = { user: rm.matches, hover: false, focus: false, hidden: document.hidden, off: false, below: false, menu: false };
-  // On phones/tablets slides differ in height; never change slide while the next section is visible.
-  const narrow = window.matchMedia('(max-width: 1023px)');
-  const checkBelow = () => { const b = narrow.matches && rp.getBoundingClientRect().bottom < window.innerHeight - 8; if (b !== why.below) { why.below = b; applyPause(); } };
+  const why = { hidden: document.hidden, off: false, menu: false };
   const paused = () => Object.values(why).some(Boolean);
 
   const navTone = (i) => HERO_SLIDES[i].tone;
@@ -78,18 +74,14 @@ export function mountRealProblems(root) {
     const p = paused();
     if (seq) p ? seq.pause() : seq.resume();
     rp.classList.toggle('is-paused', p);
-    pp.setAttribute('aria-label', why.user ? 'Play slideshow' : 'Pause slideshow');
-    pp.classList.toggle('is-play', why.user);
-    now.setAttribute('aria-live', why.user ? 'polite' : 'off');
   }
 
-  // Autoplay timeline for slide i: fills its indicator over the slide duration and walks the workflow.
+  // Timeline for slide i: marks its indicator and walks the slide's workflow once.
   function schedule(i) {
     seq && seq.kill();
     const d = HERO_SLIDES[i].dur;
-    fills.forEach((f, j) => gsap.set(f, { scaleX: j < i ? 1 : 0 }));
-    seq = gsap.timeline({ paused: true, onComplete: () => go(cur + 1, 1) });
-    seq.to(fills[i], { scaleX: 1, duration: d, ease: 'none' }, 0);
+    fills.forEach((f, j) => gsap.set(f, { scaleX: j === i ? 1 : 0 }));
+    seq = gsap.timeline({ paused: true });
     const sl = slides[i];
     if (sl.dataset.cmp) {
       if (sl._story) sl._story.kill();
@@ -163,8 +155,7 @@ export function mountRealProblems(root) {
   dots.forEach((d) => d.addEventListener('click', () => { const i = +d.dataset.hxGo; go(i, i >= cur ? 1 : -1); }, { signal: sig }));
   $(rp, '[data-hx-prev]').addEventListener('click', () => go(cur - 1, -1), { signal: sig });
   $(rp, '[data-hx-next]').addEventListener('click', () => go(cur + 1, 1), { signal: sig });
-  pp.addEventListener('click', () => { why.user = !why.user; applyPause(); }, { signal: sig });
-  // hold the slideshow while the mobile menu covers it
+  // hold the story while the mobile menu covers it
   const menuWatch = new MutationObserver(() => { const m = document.body.classList.contains('menu-open'); if (m !== why.menu) { why.menu = m; applyPause(); } });
   menuWatch.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   sig.addEventListener('abort', () => menuWatch.disconnect());
@@ -174,19 +165,10 @@ export function mountRealProblems(root) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, -1); }
   }, { signal: sig });
 
-  // Pause while the pointer is on the controls or on a link/button in the hero. (Pausing on any hover
-  // would stop a full-screen hero whenever a mouse rests on it; the pause button covers the rest.)
-  const hoverTarget = (t) => t && t.closest && t.closest('[data-hx-ctl], a, button');
-  rp.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') { why.hover = !!hoverTarget(e.target); applyPause(); } }, { signal: sig });
-  rp.addEventListener('pointerleave', () => { why.hover = false; applyPause(); }, { signal: sig });
-  // keyboard focus inside pauses; a mouse click on a control does not leave it paused
-  rp.addEventListener('focusin', (e) => { why.focus = e.target.matches(':focus-visible'); applyPause(); }, { signal: sig });
-  rp.addEventListener('focusout', (e) => { if (!rp.contains(e.relatedTarget)) { why.focus = false; applyPause(); } }, { signal: sig });
   document.addEventListener('visibilitychange', () => { why.hidden = document.hidden; applyPause(); }, { signal: sig });
   const io = new IntersectionObserver(([en]) => { why.off = en.intersectionRatio < 0.3; applyPause(); }, { threshold: [0, 0.3, 0.6] });
   io.observe(rp);
-  window.addEventListener('scroll', () => { setNav(); checkBelow(); }, { passive: true, signal: sig });
-  window.addEventListener('resize', checkBelow, { passive: true, signal: sig });
+  window.addEventListener('scroll', setNav, { passive: true, signal: sig });
 
   // Touch swipe: horizontal swipes change slides; vertical swipes scroll the page (touch-action: pan-y).
   let sx = 0, sy = 0, st = 0, touching = false;
@@ -199,7 +181,7 @@ export function mountRealProblems(root) {
   }, { signal: sig });
   rp.addEventListener('pointercancel', () => { touching = false; }, { signal: sig });
 
-  rm.addEventListener('change', () => { why.user = rm.matches; slides.forEach((s) => isPanel(s) && s !== slides[cur] && complete(s)); schedule(cur); applyPause(); }, { signal: sig });
+  rm.addEventListener('change', () => { slides.forEach((s) => isPanel(s) && s !== slides[cur] && complete(s)); schedule(cur); applyPause(); }, { signal: sig });
 
   // campaign connection lines follow the live layout
   const wires = () => slides.forEach((sl) => sl.dataset.cmp === 'connected' && drawWires(sl));
@@ -208,6 +190,7 @@ export function mountRealProblems(root) {
   window.addEventListener('resize', wires, { passive: true, signal: sig });
 
   setActiveUI(0);
+  now.setAttribute('aria-live', 'polite');
   applyPause();
   schedule(0);
 

@@ -2,7 +2,7 @@
 
 Master image-production checklist. Generated from `src/data/image-slots.js` and the files in `public/images` (it updates itself when you add an image; edit the registry, not this file).
 
-**128 image slots · 93 present · 35 missing**
+**130 image slots · 127 present · 3 missing**
 
 ## Homepage carousel
 
@@ -20,33 +20,35 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 | Page | Slots | Present | Missing |
 |---|---:|---:|---:|
-| Homepage | 18 | 15 | 3 |
+| Homepage | 18 | 18 | 0 |
 | Navigation | 1 | 0 | 1 |
-| Websites & Ecommerce | 17 | 14 | 3 |
-| Web App Development | 7 | 6 | 1 |
-| Mobile App Development | 10 | 9 | 1 |
-| Custom Software Development | 5 | 4 | 1 |
-| AI & Automation | 6 | 5 | 1 |
-| API Development & Integration | 4 | 3 | 1 |
-| UI/UX Design | 10 | 9 | 1 |
-| Testing & QA | 5 | 4 | 1 |
-| DevOps & Cloud | 4 | 3 | 1 |
-| Support & Maintenance | 5 | 4 | 1 |
-| Work | 4 | 0 | 4 |
-| Case study · Techvix TMS | 3 | 0 | 3 |
-| Case study · AI Operations Platform | 2 | 0 | 2 |
-| About | 6 | 5 | 1 |
-| Insights | 7 | 6 | 1 |
-| Contact | 1 | 0 | 1 |
+| Websites & Ecommerce | 17 | 15 | 2 |
+| Web App Development | 7 | 7 | 0 |
+| Mobile App Development | 10 | 10 | 0 |
+| Custom Software Development | 5 | 5 | 0 |
+| AI & Automation | 6 | 6 | 0 |
+| API Development & Integration | 4 | 4 | 0 |
+| UI/UX Design | 10 | 10 | 0 |
+| Testing & QA | 5 | 5 | 0 |
+| DevOps & Cloud | 4 | 4 | 0 |
+| Support & Maintenance | 5 | 5 | 0 |
+| Work | 4 | 4 | 0 |
+| Case study · Techvix TMS | 2 | 2 | 0 |
+| Case study · AI Operations Platform | 2 | 2 | 0 |
+| About | 6 | 6 | 0 |
+| Insights | 7 | 7 | 0 |
+| Contact | 1 | 1 | 0 |
 | 404 page | 1 | 1 | 0 |
-| Industry · Trucking & Freight | 2 | 1 | 1 |
-| Industry · Accounting & Bookkeeping | 2 | 1 | 1 |
-| Industry · Property Management | 2 | 1 | 1 |
-| Industry · Staffing & Recruiting | 2 | 1 | 1 |
+| Industry · Trucking & Freight | 2 | 2 | 0 |
+| Industry · Home Services | 2 | 2 | 0 |
+| Industry · Accounting & Bookkeeping | 2 | 2 | 0 |
+| Industry · Property Management | 2 | 2 | 0 |
+| Industry · Staffing & Recruiting | 2 | 2 | 0 |
 | Industries overview | 1 | 1 | 0 |
-| Real problems we solve | 1 | 0 | 1 |
-| Legacy modernization | 2 | 0 | 2 |
-| **Total** | **128** | **93** | **35** |
+| Real problems we solve | 1 | 1 | 0 |
+| Pricing | 1 | 1 | 0 |
+| Legacy modernization | 2 | 2 | 0 |
+| **Total** | **130** | **127** | **3** |
 
 ---
 
@@ -384,7 +386,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Case card · Techvix TMS
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -406,7 +408,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Case card · AI Operations Platform
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -428,7 +430,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -788,7 +790,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -946,7 +948,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -1192,7 +1194,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -1306,7 +1308,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -1354,7 +1356,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -1490,7 +1492,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -1582,7 +1584,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -1806,7 +1808,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -1920,7 +1922,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2012,7 +2014,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2126,7 +2128,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Page hero background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2148,7 +2150,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2170,7 +2172,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Techvix TMS · list photo
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2192,7 +2194,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### AI Operations Platform · list photo
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2218,7 +2220,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Hero background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2240,7 +2242,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2260,35 +2262,13 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Should show | Calm, dark photo related to Techvix TMS. |
 | Visible on | Desktop, tablet and mobile |
 
-### Proof-of-delivery photo
-
-- [ ] **MISSING**
-
-| | |
-|---|---|
-| Page | Case study · Techvix TMS |
-| Section | Driver app · proof of delivery screen |
-| Slot | `work-truxpilot-pod-photo` |
-| Filename | `pod-photo.webp` |
-| File path | `D:\Tech\public\images\work\truxpilot\pod-photo.webp` |
-| Browser path | `/images/work/truxpilot/pod-photo.webp` |
-| Recommended source | 1200×600 |
-| Aspect ratio | 2:1 |
-| Rendered desktop (1440) | 142×81px |
-| Rendered tablet (768) | 142×81px |
-| Rendered mobile (390) | 108×62px |
-| Focal point | desktop `50% 50%` · mobile `50% 50%` |
-| UI over the image | Coded driver-app screen around it. |
-| Should show | Photo a driver takes on delivery: pallets at a loading dock. |
-| Visible on | Techvix TMS case study and the /services portfolio carousel |
-
 ---
 
 ## Case study · AI Operations Platform
 
 ### Hero background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2310,7 +2290,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2446,7 +2426,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2604,7 +2584,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2630,7 +2610,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### Background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2704,7 +2684,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2714,6 +2694,54 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 | Filename | `cta.webp` |
 | File path | `D:\Tech\public\images\industries\trucking-freight\cta.webp` |
 | Browser path | `/images/industries/trucking-freight/cta.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and two buttons centred over the image (image shown at 80% opacity on navy). |
+| Should show | Calm, dark atmospheric workplace scene. |
+| Visible on | Desktop, tablet and mobile |
+
+---
+
+## Industry · Home Services
+
+### Hero background
+
+- [x] **PRESENT**
+
+| | |
+|---|---|
+| Page | Industry · Home Services |
+| Section | Hero |
+| Slot | `industry-home-services-hero` |
+| Filename | `hero.webp` |
+| File path | `D:\Tech\public\images\industries\home-services\hero.webp` |
+| Browser path | `/images/industries/home-services/hero.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `82% 50%` |
+| UI over the image | Heading, lead and buttons on the left (image shown dimmed on navy). |
+| Should show | Home Services: a home service technician at work outside a house. |
+| Visible on | Desktop, tablet and mobile |
+
+### CTA background
+
+- [x] **PRESENT**
+
+| | |
+|---|---|
+| Page | Industry · Home Services |
+| Section | Closing CTA |
+| Slot | `industry-home-services-cta` |
+| Filename | `cta.webp` |
+| File path | `D:\Tech\public\images\industries\home-services\cta.webp` |
+| Browser path | `/images/industries/home-services/cta.webp` |
 | Recommended source | 2880×1620 |
 | Aspect ratio | 16:9 |
 | Rendered desktop (1440) | not shown at this width |
@@ -2752,7 +2780,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2800,7 +2828,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2848,7 +2876,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2900,7 +2928,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2922,11 +2950,37 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ---
 
+## Pricing
+
+### CTA background
+
+- [x] **PRESENT**
+
+| | |
+|---|---|
+| Page | Pricing |
+| Section | Closing CTA |
+| Slot | `pricing-cta` |
+| Filename | `cta.webp` |
+| File path | `D:\Tech\public\images\pricing\cta.webp` |
+| Browser path | `/images/pricing/cta.webp` |
+| Recommended source | 2880×1620 |
+| Aspect ratio | 16:9 |
+| Rendered desktop (1440) | not shown at this width |
+| Rendered tablet (768) | not shown at this width |
+| Rendered mobile (390) | not shown at this width |
+| Focal point | desktop `50% 50%` · mobile `50% 50%` |
+| UI over the image | Heading, lead and two buttons centred over the image (image shown at 80% opacity on navy). |
+| Should show | Calm, dark workplace scene. |
+| Visible on | Desktop, tablet and mobile |
+
+---
+
 ## Legacy modernization
 
 ### Hero background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|
@@ -2948,7 +3002,7 @@ Always save into `D:\Tech\public\images\…` and never into `dist` (that is buil
 
 ### CTA background
 
-- [ ] **MISSING**
+- [x] **PRESENT**
 
 | | |
 |---|---|

@@ -2,7 +2,7 @@
 // and paints instantly; the client app then mounts motion on top of it.
 import fs from 'node:fs';
 import path from 'node:path';
-import { resolve, ALL_PATHS, REDIRECTS } from '../src/routes.js';
+import { resolve, ALL_PATHS, NOINDEX_PATHS, REDIRECTS } from '../src/routes.js';
 import { nav, footer } from '../src/components/ui.js';
 import { SITE } from '../src/config/site.js';
 import { preloadTag } from '../src/components/image-slot.js';
@@ -20,12 +20,12 @@ function render(p) {
     .replace(/<meta property="og:title" content=".*?">/, `<meta property="og:title" content="${esc(page.title)}">`)
     .replace(/<meta property="og:description" content=".*?">/, `<meta property="og:description" content="${esc(page.description)}">`)
     .replace(/<meta property="og:url" content=".*?">/, `<meta property="og:url" content="${SITE.url}${p === '/' ? '/' : p}">`)
-    .replace(/<link rel="canonical" href=".*?">/, page.status === 404 ? '' : `<link rel="canonical" href="${SITE.url}${p === '/' ? '/' : p}">`)
+    .replace(/<link rel="canonical" href=".*?">/, page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE.url}${p === '/' ? '/' : p}">`)
     .replace('</head>', `${page.preload ? preloadTag(page.preload) : ''}${(page.jsonLd || []).map((o) => `<script type="application/ld+json" data-page-ld>${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('')}</head>`)
     .replace('<div id="app"></div>', `<div id="app" data-prerendered="${p}">${body}</div>`);
 }
 
-for (const p of ALL_PATHS) {
+for (const p of [...ALL_PATHS, ...NOINDEX_PATHS]) {
   const out = p === '/' ? path.join(dist, 'index.html') : path.join(dist, p, 'index.html');
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, render(p));

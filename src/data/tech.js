@@ -92,12 +92,12 @@ export const TECH = {
   monitoring: S('Monitoring', 'monitoring', 'Cloud'),
 };
 
-// The core stack shown on the homepage, grouped.
+// The core stack shown on the About page, grouped. List only tools used in real projects.
 export const CORE_STACK = [
-  { group: 'Backend & APIs', items: ['dotnet', 'aspnetcore', 'csharp', 'node', 'rest', 'msgraph'] },
-  { group: 'Frontend', items: ['angular', 'react', 'vue', 'typescript', 'javascript'] },
-  { group: 'Mobile', items: ['flutter', 'ionic'] },
-  { group: 'Data', items: ['sqlserver', 'sql', 'mongodb', 'elasticsearch'] },
+  { group: 'Backend & APIs', items: ['dotnet', 'aspnetcore', 'csharp', 'rest'] },
+  { group: 'Frontend', items: ['angular', 'typescript', 'javascript'] },
+  { group: 'Mobile', items: ['flutter', 'dart'] },
+  { group: 'Data', items: ['sqlserver', 'sql'] },
   { group: 'Cloud & DevOps', items: ['azure', 'aws', 'docker', 'git'] },
   { group: 'AI & Automation', items: ['aiagents', 'rag', 'automation'] },
 ];

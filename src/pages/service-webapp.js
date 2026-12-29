@@ -1,7 +1,8 @@
 // Web App Development: the reference layout for service pages (visual-first rhythm).
 // All copy comes from data/services.js; secondary detail is progressively revealed.
 import { btn, eyebrow, faq, ctaBand, arrowRight, check } from '../components/ui.js';
-import { startSmall } from '../components/sections.js';
+import { startSmall, serviceLd, faqLd } from '../components/sections.js';
+import { SERVICE_SEO } from '../data/seo.js';
 import { browser, phone, appShell, requestsTable, approval, auditLog, designMorph, uiIcon } from '../components/visuals.js';
 import { beforeAfter } from '../components/scenes.js';
 import { releases, rollout, workflowMap, scatteredWork, onePortal } from '../components/webapp-scenes.js';
@@ -43,7 +44,7 @@ function problem(s) {
       <div class="wap__acc">${faq(s.problems)}</div>
     </div>
     <div class="wap__vis" data-reveal>
-      ${beforeAfter(`<div class="wap__scene">${scatteredWork()}</div>`, `<div class="wap__scene wap__scene--after">${browser('ops.ridgelinefreight.com', onePortal())}</div>`, { labelA: 'Inboxes & spreadsheets', labelB: 'One portal', end: 38 })}
+      ${beforeAfter(`<div class="wap__scene">${scatteredWork()}</div>`, `<div class="wap__scene wap__scene--after">${browser('ops.ridgeline-freight.example', onePortal())}</div>`, { labelA: 'Inboxes & spreadsheets', labelB: 'One portal', end: 38 })}
       <p class="wap__hint mono">Drag to compare</p>
     </div>
   </div>
@@ -53,7 +54,7 @@ function problem(s) {
 /* C. What we build: the list is pinned beside one photograph of a team using browser software; a small
    label on the photo names the selected kind of application */
 function builds(s) {
-  const urls = { 'Angular applications': 'Angular · enterprise front end', 'React applications': 'React · product UI', 'SaaS dashboards': 'app.ridgelinefreight.com', 'Customer portals': 'portal.ridgelinefreight.com', 'Internal portals': 'team.ridgelinefreight.com', 'Operational platforms': 'ops.ridgelinefreight.com', 'Admin systems': 'admin.ridgelinefreight.com' };
+  const urls = { 'Angular applications': 'Angular · enterprise front end', 'React applications': 'React · product UI', 'SaaS dashboards': 'app.ridgeline-freight.example', 'Customer portals': 'portal.ridgeline-freight.example', 'Internal portals': 'team.ridgeline-freight.example', 'Operational platforms': 'ops.ridgeline-freight.example', 'Admin systems': 'admin.ridgeline-freight.example' };
   return `
 <section class="seq seq--wa" data-seq data-theme="dark">
   <div class="seq__pin" data-seq-pin>
@@ -142,7 +143,7 @@ function when(s) {
 /* G. Technologies: one compact moving strip */
 function tech(s) {
   const set = Array.from({ length: Math.ceil(14 / s.tech.length) }, () => s.tech).flat();
-  const tiles = (hid) => set.map((k, j) => `<span class="eco__tile wat__tile" ${j >= s.tech.length ? 'data-eco-dup' : ''} ${hid ? 'aria-hidden="true"' : ''}><span class="eco__logo">${techLogo(k)}</span><span class="eco__name">${TECH[k].label}</span></span>`).join('');
+  const tiles = (hid) => set.map((k, j) => `<span class="eco__tile wat__tile" ${j >= s.tech.length ? 'data-eco-dup' : ''} ${hid || j >= s.tech.length ? 'aria-hidden="true"' : ''}><span class="eco__logo">${techLogo(k)}</span><span class="eco__name">${TECH[k].label}</span></span>`).join('');
   return `
 <section class="wat" aria-label="Technologies">
   <div class="wrap wat__head"><p class="mono">Built with</p><p class="wat__line">Chosen for your problem, your team and the systems you already run.</p></div>
@@ -164,8 +165,10 @@ function faqs(s) {
 
 export default function webAppPage(s) {
   return {
-    title: `${s.name} | Techvix`,
-    description: s.short,
+    title: SERVICE_SEO[s.slug][0],
+    description: SERVICE_SEO[s.slug][1],
+    crumb: s.name,
+    jsonLd: [serviceLd(s), faqLd(s.faqs)],
     theme: 'dark',
     mount: 'service',
     html: [hero(s), problem(s), builds(s), how(s), useCase(), when(s), tech(s), faqs(s), related(s), startSmall({ compact: true }), ctaBand({ slot: 'svc-web-app-development-cta' })].join(''),

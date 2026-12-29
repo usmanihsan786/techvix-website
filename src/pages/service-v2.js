@@ -9,7 +9,8 @@ import {
   arrowRight,
   check,
 } from "../components/ui.js";
-import { startSmall } from "../components/sections.js";
+import { startSmall, serviceLd, faqLd } from "../components/sections.js";
+import { SERVICE_SEO } from "../data/seo.js";
 import { INDUSTRIES } from "../data/industries.js";
 import { buildCards } from "./industry.js";
 import {
@@ -194,7 +195,7 @@ function tech(s) {
     set
       .map(
         (k, j) =>
-          `<span class="eco__tile wat__tile" ${j >= s.tech.length ? "data-eco-dup" : ""} ${hid ? 'aria-hidden="true"' : ""}><span class="eco__logo">${techLogo(k)}</span><span class="eco__name">${TECH[k].label}</span></span>`
+          `<span class="eco__tile wat__tile" ${j >= s.tech.length ? "data-eco-dup" : ""} ${hid || j >= s.tech.length ? 'aria-hidden="true"' : ""}><span class="eco__logo">${techLogo(k)}</span><span class="eco__name">${TECH[k].label}</span></span>`
       )
       .join("");
   return `
@@ -226,15 +227,15 @@ const CENTER = {
     const frames = [
       [
         "Old website",
-        `<div class="jr__bw">${browser("ridgelinefreight.com", oldSite())}</div>`,
+        `<div class="jr__bw">${browser("ridgeline-freight.example", oldSite())}</div>`,
       ],
       [
         "Modern, responsive site",
-        `<div class="jr__bw">${browser("ridgelinesupply.com", storefront())}</div>`,
+        `<div class="jr__bw">${browser("ridgeline-supply.example", storefront())}</div>`,
       ],
       [
         "Product page",
-        `<div class="jr__bw">${browser("ridgelinesupply.com/cat6-patch-kit", productPage())}</div>`,
+        `<div class="jr__bw">${browser("ridgeline-supply.example/cat6-patch-kit", productPage())}</div>`,
       ],
       ["Cart", `<div class="jr__card">${cartScene()}</div>`],
       ["Checkout", `<div class="jr__card jr__card--co">${checkout()}</div>`],
@@ -281,7 +282,7 @@ const CENTER = {
       [
         "Notification",
         "A new job arrives as a push notification.",
-        driverScreen("notify"),
+        driverScreen("jobs"),
       ],
       [
         "Task",
@@ -301,7 +302,7 @@ const CENTER = {
       [
         "Capture proof",
         "Photos and a signature, captured offline if needed.",
-        driverScreen("offline"),
+        driverScreen("pod"),
       ],
       [
         "Sync",
@@ -506,10 +507,10 @@ export const CONFIG = {
     // hero device screens are replaceable images: public/images/services/websites-ecommerce/
     // website-checkout.webp is a complete checkout card; without it the coded card is shown
     hero: () =>
-      `<div class="hv__a">${browser("ridgelinesupply.com", slotBox("ecom-website-desktop", "islot--site-desktop"))}</div><div class="hv__b">${phone(slotBox("ecom-website-mobile", "islot--site-mobile"))}</div><div class="hv__c">${hasSlotFile("ecom-website-checkout") ? slotBox("ecom-website-checkout", "ui islot--checkout", "Checkout: ergonomic task chair and desk mat, total $898.00") : checkout((p, i) => slotTile(i ? "ecom-website-checkout-2" : "ecom-website-checkout-1", "co__thumb"), ["ecom-website-checkout-1", "ecom-website-checkout-2"])}</div>`,
+      `<div class="hv__a">${browser("ridgeline-supply.example", slotBox("ecom-website-desktop", "islot--site-desktop"))}</div><div class="hv__b">${phone(slotBox("ecom-website-mobile", "islot--site-mobile"))}</div><div class="hv__c">${hasSlotFile("ecom-website-checkout") ? slotBox("ecom-website-checkout", "ui islot--checkout", "Checkout: ergonomic task chair and desk mat, total $898.00") : checkout((p, i) => slotTile(i ? "ecom-website-checkout-2" : "ecom-website-checkout-1", "co__thumb"), ["ecom-website-checkout-1", "ecom-website-checkout-2"])}</div>`,
     problemBA: [
       () => `<div class="spx__site">${oldSite()}</div>`,
-      () => inBrowser("ridgelinefreight.com", bizSite()),
+      () => inBrowser("ridgeline-freight.example", bizSite()),
       "Outdated site",
       "Rebuilt",
     ],
@@ -541,7 +542,7 @@ export const CONFIG = {
       () => `<div class="ui">${spreadsheet()}</div>`,
       () =>
         inBrowser(
-          "ops.ridgelinefreight.com",
+          "ops.ridgeline-freight.example",
           appShell("Requests", requestsTable(4), 0, "Synced")
         ),
       "Spreadsheets",
@@ -650,8 +651,10 @@ function legacyLink() {
 export default function serviceV2Page(s) {
   const c = CONFIG[s.slug];
   return {
-    title: `${s.name} | Techvix`,
-    description: s.short,
+    title: SERVICE_SEO[s.slug][0],
+    description: SERVICE_SEO[s.slug][1],
+    crumb: s.name,
+    jsonLd: [serviceLd(s), faqLd(s.faqs)],
     theme: c.tone,
     mount: "service",
     html: [

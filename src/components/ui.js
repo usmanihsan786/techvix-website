@@ -70,6 +70,7 @@ export function nav() {
         ${megaMenu()}
       </div>
       <a href="/work" class="nav__link" data-nav-link="work">Work</a>
+      <a href="/pricing" class="nav__link" data-nav-link="pricing">Pricing</a>
       <a href="/about" class="nav__link" data-nav-link="about">About</a>
       <a href="/insights" class="nav__link" data-nav-link="insights">Insights</a>
       <a href="/contact" class="nav__link" data-nav-link="contact">Contact</a>
@@ -90,6 +91,7 @@ export function nav() {
       </div>
       ${mobileServices()}
       <a href="/work">Work</a>
+      <a href="/pricing">Pricing</a>
       <a href="/about">About</a>
       <a href="/insights">Insights</a>
       <a href="/contact">Contact</a>
@@ -105,12 +107,11 @@ export function footer() {
   <div class="footer__top wrap">
     <div class="footer__brand">
       ${logo('light', 'footer__logo')}
-      <p class="footer__tag">${SITE.tagline}</p>
       <p class="footer__txt">${SITE.message}</p>
       <ul class="footer__contact">
         <li><a href="${mailto}">${SITE.email}</a></li>
         ${hasWhatsapp() ? `<li><a href="${SITE.whatsappUrl}" ${EXT}>WhatsApp</a></li>` : ''}
-        <li><a href="${SITE.linkedinUrl}" ${EXT}>LinkedIn</a></li>
+        <li><a href="${SITE.linkedinUrl}" ${EXT}>Founder on LinkedIn</a></li>
       </ul>
       ${bookBtn()}
       ${socialIcons()}
@@ -128,8 +129,11 @@ export function footer() {
       <div>
         <p class="mono">Company</p>
         <a href="/about">About</a>
+        <a href="/pricing">Pricing</a>
         <a href="/work">Work</a>
         <a href="/work/techvix-tms">Techvix TMS</a>
+        <a href="/work/ai-operations-platform">AI Operations Platform</a>
+        <a href="/solutions/field-owner-os">Field Owner OS</a>
         <a href="/insights">Insights</a>
         <a href="/contact">Contact</a>
         <a href="/legacy-modernization">Legacy modernization</a>
@@ -139,7 +143,7 @@ export function footer() {
   <div class="footer__giant" aria-hidden="true">${mark('light', 'footer__mark')}<span>Less manual work.<br>More time to grow.</span></div>
   <div class="footer__bottom wrap">
     <span>© <span data-year>2026</span> Techvix. All rights reserved.</span>
-     <span class="footer__legal"><a href="/apps">App Privacy</a> · <a href="/credits">Image credits</a></span>
+     <span class="footer__legal"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/apps">App Privacy</a> · <a href="/credits">Image credits</a></span>
   </div>
 </footer>`;
 }

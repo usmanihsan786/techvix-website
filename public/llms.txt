@@ -1,0 +1,36 @@
+# Techvix
+
+> Techvix is a founder-led software and AI studio for US businesses, run by Muhammad Usman, with an engineering team in Pakistan. It automates paperwork, follow-ups and dispatch, and builds custom software, web and mobile apps, integrations and websites.
+
+## Who it is for
+- [Trucking & Freight](https://techvix.us/industries/trucking-freight)
+- [Home Services](https://techvix.us/industries/home-services)
+- [Accounting & Bookkeeping](https://techvix.us/industries/accounting-bookkeeping)
+- [Property Management](https://techvix.us/industries/property-management)
+- [Staffing & Recruiting](https://techvix.us/industries/staffing-recruiting)
+
+## Prices
+- 15-minute call: free
+- Automation Audit (one week, written plan with the 3 best automations): from $300
+- Pilot project: small fixed price, agreed up front
+- Legacy system assessment: from $300
+- Larger projects and monthly support: quoted in writing
+- [Pricing page](https://techvix.us/pricing)
+
+## Services
+- [All services](https://techvix.us/services)
+- [AI & Automation](https://techvix.us/services/ai-automation)
+- [Custom software](https://techvix.us/services/custom-software)
+- [Web apps](https://techvix.us/services/web-app-development)
+- [Mobile apps](https://techvix.us/services/mobile-app-development)
+- [API integration](https://techvix.us/services/api-integration)
+- [Legacy modernization (Access, VB6, early .NET)](https://techvix.us/legacy-modernization)
+
+## Products and concepts
+- [Techvix TMS + Driver App](https://techvix.us/work/techvix-tms): Techvix's own trucking product
+- [AI Operations Platform](https://techvix.us/work/ai-operations-platform): concept
+- [Field Owner OS](https://techvix.us/solutions/field-owner-os): solution concept for home service businesses
+
+## Contact
+- Email: hello@techvix.us
+- [Contact form](https://techvix.us/contact)

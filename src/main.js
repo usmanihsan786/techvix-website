@@ -25,6 +25,7 @@ import { nav, footer } from './components/ui.js';
 import { mountCommon, heroIntro } from './motion/common.js';
 import { MOUNTS } from './mounts/index.js';
 import { SITE } from './config/site.js';
+import { initAnalytics, trackPage } from './analytics.js';
 
 document.documentElement.classList.add('js');
 const app = document.getElementById('app');
@@ -48,6 +49,13 @@ function setMeta(page) {
   set('meta[property="og:title"]', page.title);
   set('meta[property="og:description"]', page.description);
   set('meta[property="og:url"]', SITE.url + (page.path === '/' ? '/' : page.path));
+  let robots = document.querySelector('meta[name="robots"]');
+  if (page.noindex && !robots) {
+    robots = document.createElement('meta');
+    robots.name = 'robots';
+    robots.content = 'noindex';
+    document.head.appendChild(robots);
+  } else if (!page.noindex && robots) robots.remove();
   const can = document.querySelector('link[rel="canonical"]');
   if (can) can.setAttribute('href', SITE.url + (page.path === '/' ? '/' : page.path));
   // page-level structured data (FAQPage, …); the Organization block in the shell stays
@@ -251,6 +259,7 @@ async function navigate(url, { push = true } = {}) {
   if (ctx) { ctx.revert(); ctx = null; }
   ScrollTrigger.getAll().forEach((t) => t.kill());
   const page = renderPage(u.pathname);
+  trackPage();
   window.scrollTo(0, 0);
   mountPage(page);
   if (!reduce) {
@@ -287,6 +296,8 @@ document.addEventListener('click', (e) => {
   navigate(a.href);
 });
 
+// pages can ask for a client-side navigation (the contact form opens /thank-you)
+document.addEventListener('techvix:navigate', (e) => navigate(e.detail));
 window.addEventListener('popstate', () => navigate(location.href, { push: false }));
 
 /* ---------------- boot ---------------- */
@@ -296,6 +307,8 @@ const here = location.pathname.replace(/\/+$/, '') || '/';
 const hydrate = app.dataset.prerendered === here;
 const first = renderPage(location.pathname, { hydrate });
 mountPage(first);
+initAnalytics();
+trackPage();
 // Start the intro once fonts are ready (so SplitText measures real lines), but never wait long.
 Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]).then(() => {
   ctx.add(() => heroIntro(document.getElementById('main'), 0.1, { animateCopy: false }));

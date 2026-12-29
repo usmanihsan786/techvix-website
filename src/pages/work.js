@@ -1,7 +1,6 @@
 import { btn, bookBtn, eyebrow, sectionHead, pageHero, ctaBand, arrowRight, check, maskImg } from '../components/ui.js';
-import { TMS_STATUS } from '../config/site.js';
 import { slotImg } from '../components/image-slot.js';
-import { browser, phone, dispatchApp, driverScreen, routeMap, inbox, approval, auditLog, sources, chat, flowLine } from '../components/visuals.js';
+import { browser, phone, adminScreen, driverScreen, routeMap, inbox, approval, auditLog, sources, chat, flowLine } from '../components/visuals.js';
 import { WORK, workBySlug, workImg } from '../data/work.js';
 import { productStory } from '../components/story.js';
 import { techChip, techTile } from '../data/tech.js';
@@ -10,8 +9,8 @@ function bigVisual(w) {
   if (w.slug === 'techvix-tms')
     return `<div class="wk__comp wk__comp--trux">
       <div class="wk__photo">${slotImg(`work-${workImg(w)}-overview`, { attrs: 'loading="lazy" data-parallax-img' })}</div>
-      ${browser('Techvix TMS · Admin', dispatchApp(), 'wk__bw')}
-      ${phone(driverScreen('job'), 'wk__ph')}
+      ${browser('Techvix TMS · Dashboard', adminScreen(), 'wk__bw')}
+      ${phone(driverScreen('jobs'), 'wk__ph')}
     </div>`;
   return `<div class="wk__comp wk__comp--ai">
     <div class="wk__photo">${slotImg(`work-${workImg(w)}-overview`, { attrs: 'loading="lazy" data-parallax-img' })}</div>
@@ -28,7 +27,6 @@ function project(w, i) {
     <div class="wk__intro">
       <div class="wk__meta"><span class="cs__label">${w.label}</span><span class="mono">${w.industry}</span></div>
       <h2 class="wk__name" data-split>${w.name}</h2>
-      ${w.status ? `<p class="tms-badge" data-reveal><i aria-hidden="true"></i>${TMS_STATUS}</p>` : ''}
       <p class="wk__title" data-reveal>${w.title}</p>
     </div>
     <div class="wk__vis" data-reveal>${bigVisual(w)}</div>
@@ -45,7 +43,7 @@ function project(w, i) {
 
 export function workIndex() {
   return {
-    title: 'Work | Techvix',
+    title: 'Case Studies: TMS & AI Automation | Techvix',
     description: 'Techvix products and case studies: Techvix TMS for trucking operations and an AI Operations Platform for grounded, human-approved automation.',
     theme: 'dark',
     mount: 'work',
@@ -57,6 +55,18 @@ ${pageHero({
   slot: 'work-hero',
 })}
 <section class="wkx">${WORK.map(project).join('')}</section>
+<section class="sbox section">
+  <div class="wrap">
+    <div class="sbox__card" data-reveal>
+      <div>
+        ${eyebrow('Solution concept')}
+        <h2 class="sbox__t">Field Owner OS</h2>
+        <p class="sbox__sub">One system for service-business owners who do the work and run the office: inquiries, scheduling, technicians, notifications and job completion.</p>
+      </div>
+      <div class="sbox__actions">${btn('See Field Owner OS', '/solutions/field-owner-os', 'dark')}</div>
+    </div>
+  </div>
+</section>
 <section class="wknext section">
   <div class="wrap wknext__wrap">
     <div>
@@ -80,11 +90,15 @@ export function caseStudy({ slug }) {
   const screens =
     w.slug === 'techvix-tms'
       ? [
-          ['Admin · Dispatch board', browser('Techvix TMS · Admin', dispatchApp()), 'wide'],
-          ['Driver app · Active job', phone(driverScreen('job')), 'phone'],
-          ['Driver app · New job', phone(driverScreen('notify')), 'phone'],
-          ['Driver app · Proof of delivery', phone(driverScreen('offline')), 'phone'],
-          ['Driver app · Earnings', phone(driverScreen('earn')), 'phone'],
+          ['Office app · Dashboard', browser('Techvix TMS · Dashboard', adminScreen()), 'wide'],
+          ['Office app · Shipments', browser('Techvix TMS · Shipments', adminScreen('shipments')), 'wide'],
+          ['Office app · Drivers', browser('Techvix TMS · Drivers', adminScreen('drivers')), 'wide'],
+          ['Driver app · My jobs', phone(driverScreen('jobs')), 'phone'],
+          ['Driver app · Route stops', phone(driverScreen('stops')), 'phone'],
+          ['Driver app · Arrive and depart', phone(driverScreen('arrive')), 'phone'],
+          ['Driver app · Proof of delivery', phone(driverScreen('pod')), 'phone'],
+          ['Driver app · Load documents', phone(driverScreen('docs')), 'phone'],
+          ['Driver app · Sign in', phone(driverScreen('login')), 'phone'],
         ]
       : [
           ['Email UI · Classified inbox', `<div class="ui gl__pad">${inbox()}</div>`, ''],
@@ -95,7 +109,7 @@ export function caseStudy({ slug }) {
         ];
   return {
     title: `${w.name} case study | Techvix`,
-    description: w.summary,
+    description: w.seoDesc,
     theme: 'dark',
     mount: 'case',
     html: `
@@ -106,7 +120,7 @@ export function caseStudy({ slug }) {
     <div class="wk__meta" data-hero-fade><span class="cs__label">${w.label}</span><span class="mono">${w.industry}</span></div>
     <h1 class="csh__t" data-split="hero">${w.heading || w.name}</h1>
     <p class="csh__lead" data-hero-fade>${w.title}</p>
-    ${w.status ? `<p class="tms-badge tms-badge--dark" data-hero-fade><i aria-hidden="true"></i>${TMS_STATUS}</p><div class="csh__actions" data-hero-fade>${bookBtn('Book a demo')}</div>` : ''}
+    ${w.status ? `<div class="csh__actions" data-hero-fade>${bookBtn('Book a demo')}</div>` : ''}
     <div class="csh__facts" data-hero-fade>
       <div><small class="mono">Industry</small><b>${w.industry}</b></div>
       <div><small class="mono">Type</small><b>${w.label}</b></div>

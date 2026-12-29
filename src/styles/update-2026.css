@@ -111,9 +111,6 @@
 @media (max-width: 960px) { .start__grid { grid-template-columns: 1fr; } .start__c { grid-template-rows: none; } }
 
 /* ---------------- 3.9 Techvix TMS ---------------- */
-.tms-badge { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 99px; background: #fff4e0; color: #8a5200; font-weight: 600; font-size: 13.5px; line-height: 1.35; }
-.tms-badge i { width: 8px; height: 8px; border-radius: 50%; background: #e08a00; flex: none; box-shadow: 0 0 0 4px rgba(224,138,0,.2); }
-.tms-badge--dark { background: rgba(255,186,73,.12); color: #ffd08a; box-shadow: inset 0 0 0 1px rgba(255,186,73,.3); }
 .tms { overflow: hidden; }
 .tms__wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
 .tms__copy { display: grid; gap: 22px; justify-items: start; }
@@ -363,3 +360,79 @@ a.bld__c:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--
 .spx__scene .spx__site .old { font-size: .95em; }
 .spx__scene .spx__site { margin-top: 2.6em; height: calc(100% - 2.6em); }
 .spx__scene .spx__site .old__flag { text-align: left; }
+
+/* ---------------- Audit round (Dec 29, 2026) ---------------- */
+/* six industry cards: three per row, two on tablets */
+.who__grid { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1180px) { .who__grid { grid-template-columns: repeat(2, 1fr); } .who__grid li:last-child { grid-column: auto; } }
+@media (max-width: 600px) { .who__grid { grid-template-columns: 1fr; } }
+.bld--ind .bld__grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+
+/* homepage facts strip */
+.trst { border-bottom: 1px solid var(--line); background: #fff; }
+.trst__l { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 28px; padding-block: 30px; }
+.trst__l li { display: flex; gap: 12px; align-items: flex-start; }
+.trst__l .ic { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--blue); }
+.trst__l b { display: block; font-size: 16.5px; line-height: 1.3; }
+.trst__l span { color: var(--muted); font-size: 15px; line-height: 1.45; }
+@media (max-width: 1023px) { .trst__l { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .trst__l { grid-template-columns: 1fr; } }
+
+/* single article on the homepage: photo beside text */
+.insx__one .ins { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 48px; row-gap: 12px; max-width: 1060px; }
+.insx__one .ins__img { grid-row: 1 / span 4; margin: 0; }
+.insx__one .ins__meta { align-self: end; }
+.insx__one .link { justify-self: start; align-self: start; }
+@media (max-width: 760px) { .insx__one .ins { grid-template-columns: 1fr; grid-template-rows: none; } .insx__one .ins__img { grid-row: auto; } }
+
+/* pricing */
+.price__c .price__v { color: var(--ink); font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+.price__c .btn { justify-self: start; margin-top: 8px; }
+.price__c { grid-template-rows: auto auto auto 1fr auto; }
+
+/* services hub: facts row sits under the hero instead of overlapping it */
+.ag-strip--flat { margin-top: 32px; border-top: 1px solid var(--ag-line); box-shadow: none; }
+.ag-strip--flat .ag-strip__facts b { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -.02em; }
+.ag-strip--flat .ag-strip__facts span { font-size: 14px; letter-spacing: 0; text-transform: none; }
+
+/* About: headline on the left, logo artwork beside it, never behind the words */
+@media (min-width: 768px) {
+  .abh__glow { right: 1vw; width: 33vw; }
+  .abh__glow img { opacity: .4; -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent 100%); mask-image: radial-gradient(closest-side, #000 60%, transparent 100%); }
+  .abh__t { max-width: 58vw; font-size: clamp(44px, 6vw, 104px); }
+}
+
+.art__by { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: inherit; }
+.art__by img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.art__endp { max-width: 560px; opacity: .85; line-height: 1.55; }
+.form__req a { text-decoration: underline; }
+.art__meta { align-items: center; }
+
+/* Photos that are already dark: show them at (nearly) full strength, or the page overlay hides them. */
+img[data-image-slot='industry-home-services-hero'] { opacity: .95; }
+img[data-image-slot='contact-hero'] { opacity: 1; filter: brightness(1.7); }
+.ct__bg:has(img[data-image-slot='contact-hero'])::after { background: linear-gradient(90deg, rgba(11,16,32,.72) 25%, rgba(11,16,32,.2)); }
+
+/* Real driver app screens inside the phone frame */
+.ph__shot { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; }
+.ph__frame:has(.ph__shot) .ph__status { color: #fff; }
+.ph__frame:has(.ph__shot) .ph__sig i { background: #fff; }
+.ph__frame:has(.ph__shot) .ph__screen { background: #06182d; aspect-ratio: 827 / 1840; }
+.ph__frame:has(.ph__shot) .ph__island { top: 3.7%; width: 30%; height: auto; aspect-ratio: 3.6; margin-left: -15%; }
+@media (max-width: 767px) { .tms__ph .ph__status { display: none; } }
+
+/* Real Techvix TMS office screens inside the browser frame */
+.bw__shot { display: block; width: 100%; height: auto; max-width: none; }
+/* The driver app scans the signed paper POD; it does not capture a signature */
+.t2__sig { display: none; }
+
+/* Homepage TMS block: the driver in this photo stands behind the dashboard window, so only his legs showed.
+   Zoom in on the truck beside him instead. */
+.tms__bg img[data-image-slot='home-work-truxpilot'] { position: absolute; left: -108%; width: 212%; max-width: none; object-position: 50% 85%; }
+/* Industry label on case study heroes: readable over photos */
+.csh .wk__meta { color: rgba(255,255,255,.78); }
+
+/* Closing sections: keep the text side dark and let the photo show on the right (was the other way round) */
+@media (min-width: 1024px) {
+  .cta__bg:has(img[data-image-slot])::after { background: linear-gradient(90deg, rgba(11,16,32,.84), rgba(11,16,32,.72) 42%, rgba(11,16,32,.24) 85%), linear-gradient(180deg, rgba(11,16,32,.35), rgba(11,16,32,0) 30%, rgba(11,16,32,0) 65%, rgba(11,16,32,.9)); }
+}

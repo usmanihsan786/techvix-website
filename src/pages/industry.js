@@ -1,8 +1,9 @@
 // IndustryPage template (/industries/:slug) and its sections. Content lives in src/data/industries.js;
 // the legacy-modernization page reuses the same building blocks.
-import { btn, bookBtn, eyebrow, sectionHead, pageHero, ctaBand, arrowRight } from '../components/ui.js';
+import { faqLd } from '../components/sections.js';
+import { faq, btn, bookBtn, eyebrow, sectionHead, pageHero, ctaBand, arrowRight } from '../components/ui.js';
 import { INDUSTRIES, industryBySlug, industryIcon } from '../data/industries.js';
-import { slotImg } from '../components/image-slot.js';
+import { slotImg, industrySlot } from '../components/image-slot.js';
 
 export function painList(pains, { title = 'Sound familiar?', lead = '' } = {}) {
   return `
@@ -65,26 +66,36 @@ export function startBox(text, { label = 'Start a pilot', href = '/contact?start
 </section>`;
 }
 
+const industryFaq = (ind) => `
+<section class="sfq section">
+  <div class="wrap sfq__wrap">
+    <div>${eyebrow('FAQ')}<h2 class="sfq__t" data-split>${ind.name}: common questions.</h2></div>
+    ${faq(ind.faqs)}
+  </div>
+</section>`;
+
 export default function industryPage({ slug }) {
   const ind = industryBySlug(slug);
   if (!ind) return null;
   const [secLabel, secHref] = ind.secondary || ['Start a pilot', '/contact?start=pilot'];
   return {
-    title: `${ind.name} Software & AI Automation | Techvix`,
-    description: ind.lead,
+    title: ind.seoTitle,
+    description: ind.seoDesc,
     theme: 'dark',
     mount: 'basic',
+    jsonLd: [faqLd(ind.faqs)],
     html: [
       pageHero({
         eyebrow: ind.name,
         title: ind.title,
         lead: ind.lead,
-        slot: `industry-${slug}-hero`,
+        slot: industrySlot(ind),
         actions: `${bookBtn()}${btn(secLabel, secHref, 'ghost-light')}`,
       }),
       painList(ind.pains),
       buildCards(ind.builds),
       ind.workflow ? workflow(ind.workflow) : '',
+      industryFaq(ind),
       startBox(ind.startSmall),
       ctaBand({ slot: `industry-${slug}-cta` }),
     ].join(''),
@@ -94,8 +105,8 @@ export default function industryPage({ slug }) {
 // /industries: overview of every industry page
 export function industriesIndex() {
   return {
-    title: 'Industries We Help | Techvix',
-    description: 'Software and AI for trucking, accounting, property management and staffing teams, and any business where people do work software should do.',
+    title: 'Industries: Trucking, Home Services & More | Techvix',
+    description: 'Software and AI for US trucking, home service, accounting, property management and staffing teams, and any business stuck doing work software should do.',
     theme: 'dark',
     mount: 'basic',
     html: `
@@ -112,7 +123,7 @@ ${pageHero({
       ${INDUSTRIES.map(
         (i) => `
       <li><a class="indx__c" href="/industries/${i.slug}">
-        <figure class="indx__img">${slotImg(`industry-${i.slug}-hero`, { alt: '', attrs: 'loading="lazy" data-parallax-img', sizes: '(max-width: 760px) 92vw, 46vw' })}</figure>
+        <figure class="indx__img">${slotImg(industrySlot(i), { alt: '', attrs: 'loading="lazy" data-parallax-img', sizes: '(max-width: 760px) 92vw, 46vw' })}</figure>
         <div class="indx__body">
           <span class="who__ic">${industryIcon(i.icon)}</span>
           <h2>${i.name}</h2>
@@ -123,7 +134,7 @@ ${pageHero({
       </a></li>`
       ).join('')}
     </ul>
-    <p class="who__note">Don’t see your industry? <a href="/contact">Tell us the problem</a>. Most of our work is the same problem in a different industry.</p>
+    <p class="who__note">Don’t see your industry? <a href="/contact">Tell us the problem</a>. It is often the same problem in a different industry.</p>
   </div>
 </section>
 ${ctaBand({ slot: 'problems-cta' })}`,

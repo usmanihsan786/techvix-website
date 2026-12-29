@@ -8,7 +8,7 @@ export const INSIGHTS = [
     category: 'Custom Software',
     read: '6 min read',
     body: `
-<p>Nearly every custom system we design starts life as a spreadsheet. That is not a failure. Spreadsheets are flexible, familiar and fast to change, which is exactly why businesses use them to run processes nobody planned for.</p>
+<p>Many custom systems start life as a spreadsheet. That is not a failure. Spreadsheets are flexible, familiar and fast to change, which is exactly why businesses use them to run processes nobody planned for.</p>
 <p>The problem is that spreadsheets are very good at being a tool and very bad at being a system. The moment one crosses that line is rarely obvious, because it happens gradually: one more tab, one more person with edit access, one more macro.</p>
 <h2>Signs your spreadsheet has become a system</h2>
 <ul>
@@ -105,10 +105,11 @@ export const INSIGHTS = [
     slug: 'shopify-vs-custom-ecommerce',
     title: 'Shopify vs custom ecommerce',
     dek: 'Shopify is excellent at what most stores need. Custom ecommerce earns its cost only when your business model genuinely does not fit. Here is how to tell the difference.',
+    seoDesc: 'Shopify is excellent at what most stores need. Custom ecommerce earns its cost only when your business model does not fit. How to tell the difference.',
     category: 'Websites & Ecommerce',
     read: '6 min read',
     body: `
-<p>"Should we build our own store?" is one of the most common questions we hear, and the honest answer is usually no, at least not entirely. Hosted platforms like Shopify handle checkout, payments, security, hosting and a large app ecosystem that would be expensive to rebuild.</p>
+<p>"Should we build our own store?" is a common question, and the honest answer is usually no, at least not entirely. Hosted platforms like Shopify handle checkout, payments, security, hosting and a large app ecosystem that would be expensive to rebuild.</p>
 <h2>Where Shopify shines</h2>
 <ul>
 <li>Standard product catalogs with variants</li>
@@ -139,6 +140,7 @@ export const INSIGHTS = [
     slug: 'why-disconnected-tools-get-expensive',
     title: 'Why disconnected tools get expensive',
     dek: 'Each new SaaS tool solves a problem. Together, unconnected, they create a new one: people become the integration layer. The cost is real, even when it does not show up on an invoice.',
+    seoDesc: 'Each new SaaS tool solves a problem. Unconnected, they create a new one: people become the integration layer. What that really costs, and how to fix it.',
     category: 'API & Integration',
     read: '5 min read',
     body: `

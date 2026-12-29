@@ -23,7 +23,7 @@ ${pageHero({
   title: 'Still running on Microsoft Access or VB6? Let’s move it forward safely.',
   lead: 'We rebuild old Access, VB6 and early .NET applications as modern, secure .NET web apps, keeping the business rules your team depends on.',
   slot: 'legacy-hero',
-  actions: `${bookBtn()}${btn('Request a free assessment', '/contact?start=audit&service=legacy-modernization', 'ghost-light')}`,
+  actions: `${bookBtn()}${btn('Request an assessment', '/contact?start=audit&service=legacy-modernization', 'ghost-light')}`,
 })}
 ${painList([
   'Only one person still knows how the old system works.',
