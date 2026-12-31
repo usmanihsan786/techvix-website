@@ -1,6 +1,8 @@
 # Implementation summary, 31 December 2026
 
-On local branch `meta-ads-readiness`. **Not committed, pushed or deployed.**
+> Written before the nine-slide carousel. For the homepage hero, `CAROUSEL_IMPLEMENTATION.md` replaces what is said here.
+
+From branch `meta-ads-readiness` (de1ced1). **Merged in pull request 6 and live on techvix.us.**
 
 ## What changed
 

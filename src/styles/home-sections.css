@@ -79,3 +79,10 @@
   .footer__cols { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }
   .footer__cols > :first-child { grid-row: 1 / 3; }
 }
+
+/* the rest of the lifecycle, right under "What we build" */
+.wwb__all { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px clamp(32px, 6vw, 96px); align-items: center; margin-top: 40px; }
+.wwb__all p { font-size: clamp(19px, 1.7vw, 24px); font-weight: 600; line-height: 1.4; letter-spacing: -.015em; max-width: 36ch; }
+.wwb__all ul { display: grid; grid-template-columns: repeat(2, auto); gap: 4px 32px; }
+.wwb__all a { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 767px) { .wwb__all { grid-template-columns: 1fr; margin-top: 28px; } .wwb__all ul { gap: 0 20px; } }

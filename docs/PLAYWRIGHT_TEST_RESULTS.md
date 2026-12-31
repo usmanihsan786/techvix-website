@@ -1,5 +1,7 @@
 # Test results, 31 December 2026
 
+> Results of the version before the nine-slide carousel. Newer: `CAROUSEL_TEST_RESULTS.md` and `PERFORMANCE_REPORT.md`.
+
 Run on the final files with `npx playwright test` (Playwright 1.66.1, this computer). **307 passed, 0 failed, 1 skipped, no retries.**
 Skipped: the skip-link test in WebKit, because Safari does not move Tab to links unless the visitor changes a setting.
 

@@ -47,6 +47,23 @@ test('after Accept: one PageView per page, ViewContent, demo events once, clean 
   expect((await named(page, 'ViewContent')).length).toBe(2);
 });
 
+test('carousel: a button press reaches Meta and GA4 once, slide views reach GA4 only', async ({ page }) => {
+  await tags(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/?${UTM}`);
+  await page.locator('[data-hx-next]').click(); // the cookie question does not cover the controls
+  await expect(page.locator('.consent')).toBeVisible();
+  await page.locator('.consent').getByRole('button', { name: 'Accept' }).click();
+  const ga = (n) => page.evaluate((k) => window.dataLayer.map((a) => [...a]).filter((a) => a[0] === 'event' && a[1] === k).map(([, , p]) => { const { page_location, ...rest } = p; return rest; }), n);
+  await page.getByRole('tab', { name: 'Websites' }).click();
+  await expect.poll(() => ga('carousel_slide_view'), { timeout: 6000 }).toEqual([{ item: 'websites', position: 4 }]);
+  await page.locator('.hs.is-active .hs__acts a').click();
+  await expect(page).toHaveURL(/services\/websites-ecommerce/);
+  expect(await ga('carousel_cta')).toEqual([{ item: 'websites', button: 'primary' }]);
+  expect(await named(page, 'CarouselCTA')).toEqual([['trackCustom', 'CarouselCTA', { content_name: 'websites' }]]);
+  expect((await fb(page)).some((a) => /slide/i.test(a[1]))).toBe(false);
+});
+
 test('Lead: only when accepted, once, with an ID and without personal details', async ({ page }) => {
   await tags(page);
   const sent = await mockMail(page);

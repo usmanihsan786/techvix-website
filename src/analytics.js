@@ -68,16 +68,18 @@ function start() {
 }
 
 // Our event names and what each tool calls them. Meta standard events go out with `track`, the rest with
-// `trackCustom`. Form starts and video plays stay in GA4 only.
+// `trackCustom`. Form starts, video plays and carousel slide views stay in GA4 only:
+// they say what people look at, not who is likely to buy.
 const EVENTS = {
   view_content: { meta: 'ViewContent', standard: true, ga: 'view_content' },
   demo_started: { meta: 'DemoStarted' },
   demo_completed: { meta: 'DemoCompleted' },
+  carousel_cta: { meta: 'CarouselCTA' },
   booking_click: { meta: 'BookingClick' },
   lead: { meta: 'Lead', standard: true, ga: 'generate_lead' },
   schedule: { meta: 'Schedule', standard: true },
 };
-const ONCE_PER_PAGE = new Set(['view_content', 'demo_started', 'demo_completed', 'form_start', 'video_play']);
+const ONCE_PER_PAGE = new Set(['view_content', 'carousel_slide_view', 'demo_started', 'demo_completed', 'form_start', 'video_play']);
 let seen = new Set(); // emptied on every page view
 
 export function track(name, params = {}, { id } = {}) {

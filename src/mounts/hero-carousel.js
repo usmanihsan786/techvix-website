@@ -1,212 +1,167 @@
-// Homepage hero carousel. Eight slides: the main hero, the POD demo, then six capability campaigns.
-// The visitor changes slides (arrows, dots, swipe, arrow keys); nothing advances on its own. When a campaign
-// slide opens, its short workflow story (src/mounts/hero-stories.js) plays once and stops on the finished state.
-// The story holds while the tab is hidden, the menu is open or the hero is out of view. Reduced motion: instant
-// slide changes and completed states. Nothing pins: the page scrolls normally at all times.
-import { gsap } from 'gsap';
+// Homepage carousel behaviour: named tabs, arrows, arrow keys and swipe. The visitor is always in charge;
+// slides never change on their own. Content: src/components/hero/slides.js. Tracking: ./hero-tracking.js.
+//
+// A change is a class change plus one interruptible CSS transition (styles/hero.css), so any number of fast
+// clicks ends on the right slide: the state is set at once and the picture catches up.
 import { signal } from '../motion/common.js';
-import { HERO_SLIDES } from '../components/hero-carousel.js';
-import { campaignStory, drawWires } from './hero-stories.js';
+import { mountHeroTracking } from './hero-tracking.js';
 
-const $ = (r, s) => r.querySelector(s);
-const $$ = (r, s) => Array.from(r.querySelectorAll(s));
-const WIPE = 1.05; // seconds per transition
-
-/* ---- step states inside a campaign slide (see src/components/hero-carousel.js) ---- */
-function cache(panel) {
-  if (!panel._els)
-    panel._els = { at: $$(panel, '[data-at]'), out: $$(panel, '[data-out]'), until: $$(panel, '[data-until]'), cur: $$(panel, '[data-cur]') };
-  return panel._els;
-}
-function setStep(panel, s) {
-  if (panel._s === s) return;
-  panel._s = s;
-  panel.dataset.s = s;
-  const e = cache(panel);
-  e.at.forEach((el) => el.classList.toggle('is-on', s >= +el.dataset.at));
-  e.out.forEach((el) => el.classList.toggle('is-out', s >= +el.dataset.out));
-  e.until.forEach((el) => el.classList.toggle('is-off', s >= +el.dataset.until));
-  e.cur.forEach((el) => {
-    const n = +el.dataset.cur;
-    el.classList.toggle('is-cur', s === n);
-    el.classList.toggle('is-past', s > n);
-  });
-}
-function complete(panel) {
-  panel.classList.remove('is-live');
-  delete panel._s;
-  delete panel.dataset.s;
-  const e = cache(panel);
-  [...e.at, ...e.out, ...e.until, ...e.cur].forEach((el) => el.classList.remove('is-on', 'is-out', 'is-off', 'is-cur', 'is-past'));
-  panel.style.removeProperty('--fill');
-  if (panel._story) { panel._story.kill(); panel._story = null; }
-}
+const WIPE = 420; // ms, same as --wipe in hero.css
+const SWIPE = 45; // px
 
 export function mountHeroCarousel(root) {
-  const rp = $(root, '[data-rp]');
+  const rp = root.querySelector('[data-rp]');
   if (!rp) return;
-  if (/[?&]slots\b/.test(location.search)) rp.classList.add('rp--slots');
-  const slides = $$(rp, '[data-slide]');
-  const n = slides.length;
-  const pin = $(rp, '[data-rp-pin]');
-  const dots = $$(rp, '[data-hx-go]');
-  const fills = $$(rp, '[data-hx-fill]');
-  const now = $(rp, '[data-hx-now]');
-  const curEl = $(rp, '[data-rp-cur]');
-  const labelEl = $(rp, '[data-hx-label]');
+  const all = (s) => [...rp.querySelectorAll(s)];
+  const one = (s) => rp.querySelector(s);
+  const slides = all('[data-slide]');
+  const tabs = all('[data-hx-go]');
+  const strip = one('[data-hx-tabs]');
+  const count = one('[data-hx-cur]');
+  const status = one('[data-hx-status]');
   const nav = document.querySelector('[data-nav]');
+  const n = slides.length;
   const sig = signal();
-  const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const isPanel = (el) => el.hasAttribute('data-rpp');
-  // campaign slides move only their text column during the wipe, so edge-to-edge photos stay put
-  const content = (el) => (isPanel(el) ? $(el, '[data-cmp-copy]') || $(el, '.rpp__in') : $(el, '.hero__inner'));
-
-  // the photo in a hidden slide loads when that slide, or the one before it, is opened
-  const photos = (el) => $$(el, 'img[data-src]').forEach((im) => {
-    im.srcset = im.dataset.srcset || '';
-    im.src = im.dataset.src;
-    im.removeAttribute('data-src');
-    im.removeAttribute('data-srcset');
-  });
-
-  // One main heading whichever slide shows; slides that are not showing are inert, so theirs is not announced.
-  slides.slice(1).forEach((s) => $(s, 'h2')?.setAttribute('aria-level', '1'));
+  const on = (el, type, fn, opts = {}) => el.addEventListener(type, fn, { signal: sig, ...opts });
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const tracking = mountHeroTracking(rp, sig);
   let cur = 0;
-  let seq = null; // current slide's autoplay timeline (indicator fill + workflow steps)
-  let wipe = null;
-  const why = { hidden: document.hidden, off: false, menu: false };
-  const paused = () => Object.values(why).some(Boolean);
+  let top = 1;
+  let warm = 0;
 
-  const navTone = (i) => HERO_SLIDES[i].tone;
-  const setNav = () => { if (nav && scrollY < 40) nav.dataset.over = navTone(cur); };
-
-  function applyPause() {
-    const p = paused();
-    if (seq) p ? seq.pause() : seq.resume();
-    rp.classList.toggle('is-paused', p);
-  }
-
-  // Timeline for slide i: marks its indicator and walks the slide's workflow once.
-  function schedule(i) {
-    seq && seq.kill();
-    const d = HERO_SLIDES[i].dur;
-    fills.forEach((f, j) => gsap.set(f, { scaleX: j === i ? 1 : 0 }));
-    seq = gsap.timeline({ paused: true });
-    const sl = slides[i];
-    if (sl.dataset.cmp) {
-      if (sl._story) sl._story.kill();
-      sl.classList.toggle('is-live', !rm.matches);
-      const story = (sl._story = campaignStory(sl));
-      if (story) {
-        if (rm.matches) story.progress(1, false);
-        else {
-          story.progress(0.001, true); // show the "before" state as the slide wipes in
-          const room = d - 1.4; // start after the wipe, leave the finished story on screen
-          if (story.duration() > room) story.timeScale(story.duration() / room);
-          seq.add(story.play(0), 0.55);
-        }
-      }
-    } else if (isPanel(sl) && !rm.matches) {
-      const steps = +sl.dataset.steps;
-      sl.classList.add('is-live');
-      setStep(sl, 0);
-      // steps run from just after the wipe to ~75% of the slot, leaving the finished story on screen
-      for (let s = 1; s < steps; s++) seq.call(() => setStep(sl, s), null, 0.55 + (d * 0.75 - 0.55) * (s / (steps - 1)));
+  // a slide's images load when it, or its neighbour, is opened
+  const load = (i) => slides[(i + n) % n].querySelectorAll('img[data-src]').forEach((im) => {
+    if (im.dataset.srcset) im.srcset = im.dataset.srcset;
+    im.src = im.dataset.src;
+    delete im.dataset.src;
+    delete im.dataset.srcset;
+  });
+  // The first time a slide is drawn costs a slow phone about 100 ms. Pay it while nothing is happening: the
+  // neighbours are laid out once behind the current slide, so pressing Next only has to show them.
+  const ready = new Set([0]);
+  const whenIdle = window.requestIdleCallback ? (fn) => requestIdleCallback(fn, { timeout: 2000 }) : (fn) => setTimeout(fn, 200);
+  const prepare = (i, then) => whenIdle(() => {
+    const j = (i + n) % n;
+    if (sig.aborted) return;
+    load(j);
+    if (!ready.has(j)) {
+      ready.add(j);
+      const s = slides[j];
+      if (j !== cur) { s.classList.add('is-warming', 'is-live'); void s.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => { s.classList.remove('is-warming'); if (j !== cur) s.classList.remove('is-live'); })); }
     }
-    if (!paused()) seq.play();
+    then?.();
+  });
+  // a picture that fails to load is taken out, and the frame behind it stays (its own color, no broken icon)
+  on(rp, 'error', (e) => e.target.matches?.('.hx__view img') && e.target.classList.add('is-missing'), { capture: true });
+
+  const header = () => { if (nav) nav.dataset.over = slides[cur].dataset.theme; }; // used at the top of the page; once scrolled the header is always white
+  const center = (smooth) => strip.scrollTo({ left: tabs[cur].offsetLeft - (strip.clientWidth - tabs[cur].offsetWidth) / 2, behavior: smooth && !calm.matches ? 'smooth' : 'auto' });
+
+  function play(slide) {
+    slide.classList.remove('is-live');
+    if (calm.matches) return;
+    void slide.offsetWidth; // start the slide's short animation from the beginning
+    slide.classList.add('is-live');
   }
 
-  function setActiveUI(i) {
-    curEl.textContent = String(i + 1).padStart(2, '0');
-    labelEl.textContent = HERO_SLIDES[i].label;
-    pin.dataset.tone = HERO_SLIDES[i].tone;
-    dots.forEach((d, j) => {
-      d.classList.toggle('on', j === i);
-      if (j === i) d.setAttribute('aria-current', 'true');
-      else d.removeAttribute('aria-current');
-    });
-    setNav();
-  }
-
-  function go(i, dir = 1) {
-    i = (i + n) % n;
-    if (i === cur) { schedule(i); return; }
-    if (wipe) wipe.progress(1);
+  function go(to, dir, { announce = true } = {}) {
+    const i = (to + n) % n;
+    if (i === cur) return;
     const out = slides[cur];
     const inc = slides[i];
     cur = i;
-    photos(inc);
-    photos(slides[(i + dir + n) % n]);
-    inc.removeAttribute('inert');
-    inc.removeAttribute('aria-hidden');
-    out.setAttribute('inert', '');
-    out.setAttribute('aria-hidden', 'true');
-    // slides differ in height on phones: after using the controls below a slide, start the next one at its top
-    if (window.matchMedia('(max-width: 1023px)').matches && rp.getBoundingClientRect().top < -4) window.scrollTo({ top: rp.offsetTop, behavior: 'instant' });
-    setActiveUI(i);
-    schedule(i); // resets the incoming slide's workflow to step 0 before it is revealed
-    const finish = () => {
-      out.classList.remove('is-leaving');
-      gsap.set([inc, content(out), content(inc)], { clearProps: 'clipPath,x,opacity,visibility,transform' });
-      if (isPanel(out)) complete(out);
-      wipe = null;
-    };
-    inc.classList.add('is-active');
-    out.classList.remove('is-active');
-    out.classList.add('is-leaving');
-    if (rm.matches) { finish(); return; }
-    const lines = isPanel(inc) ? $$(inc, '.rpl > span, .rpc > span') : $$(inc, '.hero__title .word');
-    const fades = isPanel(inc) ? $$(inc, '.rpk, .rpp__lead, .rpso, .rpp__in .btn, .cmp-fade') : $$(inc, '[data-hero-fade], [data-hc-item]');
-    wipe = gsap.timeline({ onComplete: finish });
-    wipe.fromTo(inc, { clipPath: dir > 0 ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: WIPE, ease: 'power3.inOut' }, 0);
-    wipe.to(content(out), { x: -dir * 80, autoAlpha: 0.35, duration: WIPE, ease: 'power2.in' }, 0);
-    wipe.fromTo(content(inc), { x: dir * 60 }, { x: 0, duration: WIPE + 0.2, ease: 'power3.out' }, 0.1);
-    if (lines.length) wipe.fromTo(lines, { yPercent: 115 }, { yPercent: 0, duration: 0.9, stagger: 0.05, ease: 'power4.out' }, 0.4);
-    if (fades.length) wipe.fromTo(fades, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.05, ease: 'power3.out' }, 0.55);
+    load(i);
+    ready.add(i);
+    clearTimeout(warm);
+    warm = setTimeout(() => prepare(i + dir, () => prepare(i - dir)), WIPE + 60);
+
+    // the new slide is drawn over the old one, from the side the visitor is heading to
+    inc.style.setProperty('--from', dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)');
+    inc.style.setProperty('--nudge', `${dir * 48}px`);
+    inc.style.zIndex = ++top;
+    inc.classList.add('is-entering');
+    void inc.offsetWidth;
+    slides.forEach((s) => {
+      s.classList.toggle('is-active', s === inc);
+      s.inert = s !== inc;
+      if (s !== inc) s.classList.remove('is-live');
+    });
+    // the page's h1 is on slide 1 and hidden with it, so the slide being read takes over as the main heading
+    const h = inc.querySelector('.hs__h');
+    h.setAttribute('role', 'heading');
+    h.setAttribute('aria-level', '1');
+    clearTimeout(out._off);
+    clearTimeout(inc._off);
+    out.classList.add('is-under');
+    inc.classList.remove('is-entering', 'is-under');
+    out._off = setTimeout(() => out.classList.remove('is-under'), calm.matches ? 0 : WIPE);
+    play(inc);
+
+    tabs.forEach((t, j) => {
+      t.setAttribute('aria-selected', String(j === i));
+      t.tabIndex = j === i ? 0 : -1;
+    });
+    count.textContent = i + 1;
+    if (announce) status.textContent = slides[i].getAttribute('aria-label'); // a focused tab already says this itself
+    center(true);
+    header();
+    tracking.shown(slides[i], i);
   }
 
-  /* ---- controls ---- */
-  dots.forEach((d) => d.addEventListener('click', () => { const i = +d.dataset.hxGo; go(i, i >= cur ? 1 : -1); }, { signal: sig }));
-  $(rp, '[data-hx-prev]').addEventListener('click', () => go(cur - 1, -1), { signal: sig });
-  $(rp, '[data-hx-next]').addEventListener('click', () => go(cur + 1, 1), { signal: sig });
-  // hold the story while the mobile menu covers it
-  const menuWatch = new MutationObserver(() => { const m = document.body.classList.contains('menu-open'); if (m !== why.menu) { why.menu = m; applyPause(); } });
-  menuWatch.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  sig.addEventListener('abort', () => menuWatch.disconnect());
-  rp.addEventListener('keydown', (e) => {
-    if (!e.target.closest('[data-hx-ctl]')) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1, 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, -1); }
-  }, { signal: sig });
+  /* controls */
+  on(one('[data-hx-prev]'), 'click', () => go(cur - 1, -1));
+  on(one('[data-hx-next]'), 'click', () => go(cur + 1, 1));
+  tabs.forEach((t, i) => on(t, 'click', () => go(i, i > cur ? 1 : -1, { announce: false })));
+  on(one('[data-hx-ctl]'), 'keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    const end = { Home: 0, End: n - 1 }[e.key];
+    if (e.altKey || e.ctrlKey || e.metaKey || (!step && end === undefined)) return;
+    e.preventDefault();
+    const inTabs = e.target.matches('[role="tab"]');
+    if (step) go(cur + step, step, { announce: !inTabs });
+    else go(end, end > cur ? 1 : -1, { announce: !inTabs });
+    if (inTabs) tabs[cur].focus({ preventScroll: true });
+  });
 
-  document.addEventListener('visibilitychange', () => { why.hidden = document.hidden; applyPause(); }, { signal: sig });
-  const io = new IntersectionObserver(([en]) => { why.off = en.intersectionRatio < 0.3; applyPause(); }, { threshold: [0, 0.3, 0.6] });
+  /* swipe: the slide follows the finger a little, then changes or settles back. touch-action: pan-y leaves
+     vertical movement to the page, and the browser cancels ours when it starts to scroll. */
+  let drag = null;
+  const view = one('.hx__view');
+  const settle = () => { if (drag) { drag.el.style.translate = ''; drag.el.classList.remove('is-dragged'); drag = null; } };
+  on(view, 'pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || !e.isPrimary) return;
+    drag = { x: e.clientX, y: e.clientY, t: e.timeStamp, el: slides[cur].querySelector('.hs__in') };
+  });
+  on(view, 'pointermove', (e) => {
+    if (!drag || !e.isPrimary) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
+    drag.el.classList.add('is-dragged');
+    drag.el.style.translate = `${dx * 0.3}px`;
+  });
+  on(view, 'pointerup', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    const quick = Math.abs(dx) / Math.max(1, e.timeStamp - drag.t) > 0.3;
+    settle();
+    if (Math.abs(dx) > Math.abs(dy) * 1.4 && (Math.abs(dx) > SWIPE * 2 || (quick && Math.abs(dx) > SWIPE))) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  });
+  on(view, 'pointercancel', settle);
+  // a swipe that ends on a button is not a click on it
+  let moved = 0;
+  on(view, 'pointerdown', (e) => { moved = e.clientX; }, { capture: true });
+  on(view, 'click', (e) => { if (e.pointerType === 'touch' && Math.abs(e.clientX - moved) > SWIPE) e.preventDefault(); }, { capture: true });
+
+  /* hold the animation while nobody can see it */
+  const io = new IntersectionObserver(([en]) => rp.classList.toggle('is-away', !en.isIntersecting));
   io.observe(rp);
-  window.addEventListener('scroll', setNav, { passive: true, signal: sig });
+  sig.addEventListener('abort', () => { io.disconnect(); clearTimeout(warm); });
+  on(document, 'visibilitychange', () => rp.classList.toggle('is-hidden-tab', document.hidden));
+  on(window, 'resize', () => center(false), { passive: true });
 
-  // Touch swipe: horizontal swipes change slides; vertical swipes scroll the page (touch-action: pan-y).
-  let sx = 0, sy = 0, st = 0, touching = false;
-  rp.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' || e.target.closest('[data-hx-ctl]')) return; touching = true; sx = e.clientX; sy = e.clientY; st = Date.now(); }, { signal: sig });
-  rp.addEventListener('pointerup', (e) => {
-    if (!touching) return;
-    touching = false;
-    const dx = e.clientX - sx, dy = e.clientY - sy;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4 && Date.now() - st < 900) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
-  }, { signal: sig });
-  rp.addEventListener('pointercancel', () => { touching = false; }, { signal: sig });
-
-  rm.addEventListener('change', () => { slides.forEach((s) => isPanel(s) && s !== slides[cur] && complete(s)); schedule(cur); applyPause(); }, { signal: sig });
-
-  // campaign connection lines follow the live layout
-  const wires = () => slides.forEach((sl) => sl.dataset.cmp === 'connected' && drawWires(sl));
-  wires();
-  document.fonts?.ready.then(wires);
-  window.addEventListener('resize', wires, { passive: true, signal: sig });
-
-  setActiveUI(0);
-  now.setAttribute('aria-live', 'polite');
-  applyPause();
-  schedule(0);
-
-  sig.addEventListener('abort', () => { io.disconnect(); seq && seq.kill(); wipe && wipe.kill(); });
+  header();
+  // the next slide's pictures come in once the page itself has finished loading
+  const idle = () => prepare(1);
+  document.readyState === 'complete' ? idle() : on(window, 'load', idle, { once: true });
 }

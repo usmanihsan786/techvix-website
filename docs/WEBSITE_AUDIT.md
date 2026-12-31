@@ -1,5 +1,7 @@
 # Website audit, 31 December 2026
 
+> Audit before the nine-slide carousel. Items 10, 13 and 16 and the first "different from the brief" point are out of date: see `REMAINING_FIXES_REPORT.md`.
+
 Compared with the version live on techvix.us (`main`, f77de5d). Statuses: **FV** fixed and verified · **EC** implemented but awaiting external configuration · **OK** existing behavior already correct · **OD** requires business-owner decision · **MA** blocked by missing asset.
 
 ## Issues found
