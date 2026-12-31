@@ -1,6 +1,6 @@
 // /problems: "Real problems we solve", by business area and by industry.
 // Desktop shows table-like rows; phones get stacked cards (no wide tables).
-import { bookBtn, btn, eyebrow, pageHero, ctaBand, arrowRight } from '../components/ui.js';
+import { bookBtn, btn, pageHero, ctaBand, arrowRight } from '../components/ui.js';
 import { BY_AREA, BY_INDUSTRY } from '../data/problems.js';
 
 const linkLabel = (href) => (href.startsWith('/industries/') ? 'See the industry page' : href === '/legacy-modernization' ? 'See legacy modernization' : 'See the service');
@@ -8,7 +8,7 @@ const linkLabel = (href) => (href.startsWith('/industries/') ? 'See the industry
 function rows(list, { groupBy = false, cols }) {
   const head = `<div class="prb__head" aria-hidden="true">${cols.map((c) => `<span class="mono">${c}</span>`).join('')}<span></span></div>`;
   const row = ([k, p, b, href]) => `
-    <li class="prb__row" data-reveal>
+    <li class="prb__row">
       ${groupBy ? '' : `<p class="prb__k"><span class="prb__lbl mono">${cols[0]}</span>${k}</p>`}
       <p class="prb__p"><span class="prb__lbl mono">${cols[groupBy ? 1 : 1]}</span>${p}</p>
       <p class="prb__b"><span class="prb__lbl mono">${cols[2]}</span>${b}</p>
@@ -36,7 +36,7 @@ export default function problems() {
     mount: 'basic',
     html: `
 ${pageHero({
-  eyebrow: 'Problems we solve',
+  label: 'Problems we solve',
   title: 'Real problems we solve',
   lead: 'Every business has some of these, whatever its industry. Find yours, and we’ll show you how it gets fixed.',
   actions: `${bookBtn()}${btn('Tell us about yours', '/contact', 'ghost-light')}`,
@@ -47,25 +47,24 @@ ${pageHero({
 </nav>
 <section class="prb section" id="by-area" aria-labelledby="by-area-t">
   <div class="wrap">
-    <header class="prb__h">${eyebrow('By business area')}<h2 id="by-area-t" class="prb__t" data-split>Find the problem in your team.</h2></header>
+    <header class="prb__h"><h2 id="by-area-t" class="prb__t">Find the problem in your team.</h2></header>
     ${rows(BY_AREA, { groupBy: true, cols: ['Area', 'Real problem', 'What Techvix builds'] })}
   </div>
 </section>
 <section class="prb prb--ind section" id="by-industry" aria-labelledby="by-industry-t">
   <div class="wrap">
-    <header class="prb__h">${eyebrow('By industry')}<h2 id="by-industry-t" class="prb__t" data-split>Find your industry.</h2></header>
+    <header class="prb__h"><h2 id="by-industry-t" class="prb__t">Find your industry.</h2></header>
     ${rows(BY_INDUSTRY, { cols: ['Industry', 'Real problems', 'What Techvix builds'] })}
   </div>
 </section>
 <section class="sbox section">
   <div class="wrap">
-    <div class="sbox__card" data-reveal>
+    <div class="sbox__card">
       <div>
-        ${eyebrow('Not on the list?')}
         <h2 class="sbox__t">Don’t see your problem here?</h2>
         <p class="sbox__sub">If your team does it by hand more than once a week, we can probably automate it.</p>
       </div>
-      <div class="sbox__actions">${btn('Tell us about it', '/contact')}${bookBtn('Book a 15-min call', 'ghost')}</div>
+      <div class="sbox__actions">${btn('Tell us about it', '/contact')}${bookBtn('Book a Free 15-Minute Call', 'ghost')}</div>
     </div>
   </div>
 </section>

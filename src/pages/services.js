@@ -6,10 +6,10 @@ import { cardGrid, techRows, workCarousel, closing, button, arrowLink } from '..
 
 const hero = () =>
   pageHero({
-    eyebrow: 'Built for US service businesses',
+    label: 'Built for US service businesses',
     title: 'Software, AI and web engineering for growing US businesses',
     lead: 'From websites and web applications to mobile apps, AI automation and connected systems. We start with the problem, not the tools.',
-    actions: `${bookBtn()}${btn('See our work', '/work', 'ghost-light')}`,
+    actions: `${bookBtn()}${btn('See Our Work', '/work', 'ghost-light')}`,
   });
 
 function strip() {
@@ -20,10 +20,10 @@ function strip() {
 function intro() {
   return `
 <section class="ag-intro">
-  <div class="ag-intro__in" data-reveal>
+  <div class="ag-intro__in">
     <h2 class="ag-h2">One team for the whole problem</h2>
     <p class="ag-intro__p">Techvix designs, builds and looks after the technology your business runs on, so nothing falls between separate vendors.</p>
-    <div class="ag-btns">${button('See Our Work', '/work')}${button('Tell Us Your Problem', '/contact', 'secondary')}</div>
+    <div class="ag-btns">${button('See Our Work', '/work')}${button('Discuss a Project', '/contact', 'secondary')}</div>
   </div>
 </section>`;
 }
@@ -41,12 +41,12 @@ function featured() {
   return `
 <section class="ag-sec" id="featured">
   <div class="ag-container">
-    <header class="ag-head" data-reveal>
+    <header class="ag-head">
       <h2 class="ag-h2">What We Build</h2>
       <p class="ag-lead">One team across design, engineering and ongoing care, so the solution fits the problem instead of the other way around.</p>
     </header>
     ${cardGrid(items)}
-    <div class="ag-more" data-reveal>
+    <div class="ag-more">
       <p class="ag-more__label">Also from Techvix</p>
       <ul>${more.map(([t, h]) => `<li>${arrowLink(t, h)}</li>`).join('')}</ul>
     </div>
@@ -57,7 +57,7 @@ function featured() {
 function tech() {
   return `
 <section class="ag-tech">
-  <header class="ag-head" data-reveal>
+  <header class="ag-head">
     <h2 class="ag-h2">Our Technology Stack</h2>
     <p class="ag-lead">Proven, well-supported tools, chosen for the problem.</p>
   </header>
@@ -69,7 +69,7 @@ function work() {
   return `
 <section class="ag-sec ag-sec--rule">
   <div class="ag-container">
-    <header class="ag-head" data-reveal><h2 class="ag-h2">Our Work</h2></header>
+    <header class="ag-head"><h2 class="ag-h2">Our Work</h2></header>
     ${workCarousel()}
   </div>
 </section>`;
@@ -84,8 +84,8 @@ function examples() {
   return `
 <section class="ag-sec ag-sec--rule">
   <div class="ag-container">
-    <header class="ag-head" data-reveal><h2 class="ag-h2">Solution Examples</h2></header>
-    <div class="ag-ex" data-reveal>
+    <header class="ag-head"><h2 class="ag-h2">Solution Examples</h2></header>
+    <div class="ag-ex">
       ${items.map(([kind, name, ind, href, text]) => `
       <a class="ag-ex__card" href="${href}">
         <span class="ag-ex__kind ${kind.startsWith('Solution') ? 'is-concept' : ''}">${kind}</span>
@@ -105,6 +105,6 @@ export default function services() {
     description: 'Web apps, mobile apps, custom software, AI automation, integrations, websites, design, testing, cloud and support for US businesses, from one team.',
     theme: 'dark',
     mount: 'agency',
-    html: `<div class="ag">${hero()}${strip()}${intro()}${featured()}${tech()}${work()}${examples()}${closing('Let’s Build Your System')}</div>`,
+    html: `<div class="ag">${hero()}${strip()}${intro()}${featured()}${tech()}${work()}${examples()}${closing('Discuss a Project')}</div>`,
   };
 }

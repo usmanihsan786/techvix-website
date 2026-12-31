@@ -9,6 +9,9 @@ import { preloadTag } from '../src/components/image-slot.js';
 
 const dist = path.resolve('dist');
 const shell = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+// The text font is needed for the first paint; its built file name carries a hash.
+const font = fs.readdirSync(path.join(dist, 'assets')).find((f) => /^manrope-latin-wght.*\.woff2$/.test(f));
+const fontTag = font ? `<link rel="preload" as="font" type="font/woff2" href="/assets/${font}" crossorigin>` : '';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 function render(p) {
@@ -21,8 +24,8 @@ function render(p) {
     .replace(/<meta property="og:description" content=".*?">/, `<meta property="og:description" content="${esc(page.description)}">`)
     .replace(/<meta property="og:url" content=".*?">/, `<meta property="og:url" content="${SITE.url}${p === '/' ? '/' : p}">`)
     .replace(/<link rel="canonical" href=".*?">/, page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE.url}${p === '/' ? '/' : p}">`)
-    .replace('</head>', `${page.preload ? preloadTag(page.preload) : ''}${(page.jsonLd || []).map((o) => `<script type="application/ld+json" data-page-ld>${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('')}</head>`)
-    .replace('<div id="app"></div>', `<div id="app" data-prerendered="${p}">${body}</div>`);
+    .replace('</head>', `${fontTag}${page.preload ? preloadTag(page.preload) : ''}${(page.jsonLd || []).map((o) => `<script type="application/ld+json" data-page-ld>${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('')}</head>`)
+    .replace('<div id="app"></div>', `<div id="app" data-prerendered="${page.status === 404 ? '404' : p}" data-page-theme="${page.theme}" data-page-mount="${page.mount || ''}" data-page-chrome="${page.chrome || ''}">${body}</div>`);
 }
 
 for (const p of [...ALL_PATHS, ...NOINDEX_PATHS]) {

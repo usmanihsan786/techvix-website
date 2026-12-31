@@ -3,7 +3,7 @@
 .nav__drop { position: static; }
 .nav__chev { width: 12px; height: 12px; transition: transform .3s var(--ease); }
 .nav__drop.is-open .nav__chev { transform: rotate(180deg); }
-.nav__drop.is-open > .nav__link { background: rgba(47,107,255,.12); color: var(--blue); }
+.nav__drop.is-open > .nav__link { background: rgba(47,107,255,.12); color: var(--blue-ink); }
 .nav[data-over='dark']:not(.is-scrolled) .nav__drop.is-open > .nav__link { background: rgba(255,255,255,.12); color: #fff; }
 
 .mega { position: absolute; top: calc(100% + 12px); left: 50%; width: min(1260px, calc(100vw - 2 * var(--gutter))); transform: translate(-50%, 8px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .28s var(--ease), transform .38s var(--ease), visibility 0s linear .38s; z-index: 10; }
@@ -18,7 +18,7 @@
 .mega__k { color: var(--cyan); }
 .mega__line { font-size: 20px; line-height: 1.2; letter-spacing: -0.03em; font-weight: 600; color: #fff; }
 .mega__all { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: #fff; padding: 10px 14px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line-d2); justify-self: start; transition: background .25s, box-shadow .25s; }
-.mega__all:hover, .mega__all:focus-visible { background: var(--blue); box-shadow: none; }
+.mega__all:hover, .mega__all:focus-visible { background: var(--blue-fill); box-shadow: none; }
 .mega__all .ic { width: 16px; height: 16px; transition: transform .3s var(--ease); }
 .mega__all:hover .ic { transform: translateX(3px); }
 
@@ -27,7 +27,7 @@
 .mega__gt { color: rgba(255,255,255,.45); margin-bottom: 8px; padding-left: 14px; }
 .mega__g ul { list-style: none; display: grid; gap: 1px; }
 .mega__item { position: relative; display: flex; align-items: baseline; gap: 12px; padding: 10px 14px; border-radius: 12px; color: rgba(255,255,255,.72); transition: color .2s, background .2s; }
-.mega__item::before { content: ''; position: absolute; left: 0; top: 50%; width: 2px; height: 0; border-radius: 2px; background: var(--blue); transform: translateY(-50%); transition: height .3s var(--ease); }
+.mega__item::before { content: ''; position: absolute; left: 0; top: 50%; width: 2px; height: 0; border-radius: 2px; background: var(--blue-fill); transform: translateY(-50%); transition: height .3s var(--ease); }
 .mega__item.on, .mega__item:focus-visible { color: #fff; background: rgba(255,255,255,.06); }
 .mega__item.on::before, .mega__item:focus-visible::before { height: 60%; }
 .mega__item.is-current .mega__name::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-radius: 50%; background: var(--cyan); vertical-align: middle; }
@@ -44,7 +44,6 @@
 .mega__phones { display: flex; align-items: center; gap: 14px; }
 .mega__arrow { color: var(--cyan); font-size: 22px; }
 .mega__card { width: 92%; --ui: 6.4px; }
-.mega__card--pl { width: 100%; --ui: 5.6px; background: var(--navy-2); border-radius: 1.4em; box-shadow: inset 0 0 0 1px var(--line-d); }
 .mega__hub { width: 260px; }
 .mega__hub .hub__logo { width: 34px; }
 .mega__hub .hub__node small { font-size: 9.5px; padding: 1px 6px; }
@@ -60,7 +59,7 @@
 }
 
 /* ================= Services accordion (mobile drawer) ================= */
-.macc__btn { display: flex; align-items: center; justify-content: space-between; width: 100%; font-size: clamp(38px, 10vw, 56px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.12; color: #fff; text-align: left; }
+.macc__btn { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; color: #fff; text-align: left; }
 .macc__ic { position: relative; width: 22px; height: 22px; flex: none; margin-right: 6px; }
 .macc__ic::before, .macc__ic::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--cyan); border-radius: 2px; transition: transform .35s var(--ease); }
 .macc__ic::after { transform: rotate(90deg); }
@@ -78,7 +77,7 @@
 .mega__flow { display: flex; flex-wrap: wrap; gap: 14px 6px; align-items: center; justify-content: center; max-width: 380px; }
 .mega__flow b { width: 14px; height: 2px; background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: 2px; }
 .mega__fn { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px 8px 8px; border-radius: 99px; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px var(--line-d2); font-size: 12.5px; font-weight: 600; color: #fff; white-space: nowrap; }
-.mega__fn i { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); font-style: normal; font-size: 10.5px; }
+.mega__fn i { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-fill); font-style: normal; font-size: 10.5px; }
 .mega__fn--human { background: rgba(56,216,255,.14); box-shadow: inset 0 0 0 1px rgba(56,216,255,.6); }
 .mega__fn em { position: absolute; top: -9px; right: -4px; font-style: normal; font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 99px; background: var(--cyan); color: var(--navy); }
 
@@ -86,7 +85,7 @@
 .mega__pipe { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 360px; display: grid; gap: 6px; position: relative; }
 .mega__pipe::before { content: ''; position: absolute; left: 13px; top: 16px; bottom: 16px; width: 2px; background: linear-gradient(var(--blue), var(--cyan)); border-radius: 2px; }
 .mega__pipe li { position: relative; display: grid; grid-template-columns: 28px 86px 1fr auto; align-items: center; gap: 8px; padding: 7px 10px 7px 0; border-radius: 10px; font-size: 12px; color: rgba(255,255,255,.62); }
-.mega__pipe i { width: 16px; height: 16px; margin-left: 6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px var(--navy-2); position: relative; z-index: 1; }
+.mega__pipe i { width: 16px; height: 16px; margin-left: 6px; border-radius: 50%; background: var(--blue-fill); box-shadow: 0 0 0 3px var(--navy-2); position: relative; z-index: 1; }
 .mega__pipe i::after { content: ''; position: absolute; left: 5px; top: 3.5px; width: 4px; height: 7px; border: solid #fff; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); }
 .mega__pipe b { color: #fff; font-weight: 600; font-size: 13px; }
 .mega__pipe em { font-style: normal; font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.07); color: rgba(255,255,255,.75); }

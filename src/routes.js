@@ -5,9 +5,10 @@ import service from './pages/service.js';
 import about from './pages/about.js';
 import fieldOwner from './pages/solution-field-owner.js';
 import { workIndex, caseStudy } from './pages/work.js';
-import { insightsIndex, article, contact, thankYou, credits, notFound } from './pages/editorial.js';
+import { insightsIndex, article, contact, thankYou, booked, credits, notFound } from './pages/editorial.js';
 import { appsIndex, appPrivacy, appDeleteAccount, privacy, terms } from './pages/legal.js';
 import pricing from './pages/pricing.js';
+import podVerification from './pages/pod-verification.js';
 import { SITE } from './config/site.js';
 import industry, { industriesIndex } from './pages/industry.js';
 import problems from './pages/problems.js';
@@ -17,6 +18,8 @@ import { APPS } from './data/apps.js';
 import { SERVICES } from './data/services.js';
 import { WORK } from './data/work.js';
 import { INSIGHTS } from './data/insights.js';
+
+export const SITE_URL = SITE.url;
 
 const ROUTES = [
   ['/', home],
@@ -33,7 +36,9 @@ const ROUTES = [
   ['/insights', insightsIndex],
   ['/insights/:slug', article],
   ['/contact', contact],
+  ['/pod-verification', podVerification],
   ['/thank-you', thankYou],
+  ['/booked', booked],
   ['/pricing', pricing],
   ['/privacy', privacy],
   ['/terms', terms],
@@ -77,7 +82,7 @@ export function resolve(pathname) {
 }
 
 export const ALL_PATHS = [
-  '/', '/services', '/work', '/industries', '/problems', '/legacy-modernization', '/solutions/field-owner-os', '/about', '/insights', '/contact', '/pricing', '/privacy', '/terms', '/credits', '/apps',
+  '/', '/services', '/work', '/industries', '/problems', '/legacy-modernization', '/pod-verification', '/solutions/field-owner-os', '/about', '/insights', '/contact', '/pricing', '/privacy', '/terms', '/credits', '/apps',
   ...APPS.flatMap((a) => [`/apps/${a.slug}/privacy`, `/apps/${a.slug}/delete-account`]),
   ...INDUSTRIES.map((i) => `/industries/${i.slug}`),
   ...SERVICES.map((s) => `/services/${s.slug}`),
@@ -86,4 +91,4 @@ export const ALL_PATHS = [
 ];
 
 // Built like every other page but kept out of the sitemap and search results.
-export const NOINDEX_PATHS = ['/thank-you'];
+export const NOINDEX_PATHS = ['/thank-you', '/booked'];

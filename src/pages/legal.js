@@ -2,9 +2,9 @@
 // Routes: /apps, /apps/:app/privacy, /apps/:app/delete-account
 
 import { APPS, findApp } from '../data/apps.js';
-import { SITE, mailto, isPlaceholder, hasBooking } from '../config/site.js';
+import { SITE, ANALYTICS, mailto, hasBooking } from '../config/site.js';
 
-const UPDATED = 'December 29, 2026'; // change when the privacy policy or terms change
+const UPDATED = 'December 31, 2026'; // change when the privacy policy or terms change
 
 const CONTACT = 'support@techvix.us'; // make sure this inbox exists and is monitored
 
@@ -17,8 +17,8 @@ const page = ({ title, description, heading, lead, body }) => ({
   mount: 'basic',
   html: `
 <section class="inh" data-theme="light"><div class="wrap">
-  <h1 class="inh__t" data-split="hero">${heading}</h1>
-  <p class="inh__lead" data-hero-fade>${lead}</p>
+  <h1 class="inh__t">${heading}</h1>
+  <p class="inh__lead">${lead}</p>
 </div></section>
 <section class="section"><div class="wrap legal">${body}
 </div></section>`,
@@ -132,12 +132,11 @@ export function appsIndex() {
 const mail = `<a href="${mailto}">${SITE.email}</a>`;
 
 export function privacy() {
-  const a = SITE.analytics;
   // described only while the tool is really switched on (src/config/site.js)
   const tools = [
-    !isPlaceholder(a.ga4Id) && '<b>Google Analytics</b>, to see which pages are visited and how people find us',
-    !isPlaceholder(a.metaPixelId) && '<b>Meta Pixel</b>, to measure our Facebook and Instagram ads',
-    !isPlaceholder(a.clarityId) && '<b>Microsoft Clarity</b>, to see how pages are used (clicks and scrolling)',
+    ANALYTICS.ga4Id && '<b>Google Analytics</b>, to see which pages are visited and how people find us',
+    ANALYTICS.metaPixelId && '<b>Meta Pixel</b>, to measure our Facebook and Instagram ads',
+    ANALYTICS.clarityId && '<b>Microsoft Clarity</b>, to see how pages are used (clicks and scrolling)',
   ].filter(Boolean);
   return page({
     title: 'Privacy Policy | Techvix',
@@ -149,8 +148,9 @@ export function privacy() {
 
   <h2>1. What we collect</h2>
   ${list([
-    '<b>What you send us.</b> The contact form asks for your name, email, industry and message. Company, phone, budget, timeline and the other choices are optional. If you email us, we receive what you write.',
+    '<b>What you send us.</b> The contact form asks for your name, email and message. Company, phone, industry, budget, timeline and the other choices are optional. If you email us, we receive what you write.',
     '<b>Technical data.</b> Our hosting provider processes standard request data, such as IP address, browser type and the page requested, to deliver the site and keep it secure.',
+    '<b>How you found us.</b> If you arrive from an ad or a tagged link, your browser remembers the campaign name until you close the tab. We receive it only if you send the form or open our booking calendar.',
   ])}
   <p>Please don’t send passwords, card numbers or confidential records through the form.</p>
 
@@ -158,14 +158,14 @@ export function privacy() {
   <p>We use your details to reply to you and to prepare the work you ask about. We do not sell or rent personal information, and we do not add you to a mailing list because you used the form.</p>
 
   <h2>3. Cookies and analytics</h2>
-  ${tools.length ? `<p>We use these tools, which may set cookies:</p>${list(tools)}<p>We do not load them if your browser sends a Global Privacy Control or Do Not Track signal.</p>` : '<p>This website does not use analytics or advertising cookies.</p>'}
+  ${tools.length ? `<p>With your permission, we use these tools, which may set cookies:</p>${list(tools)}<p>Nothing loads until you accept. To change your mind, clear this site’s data in your browser and you will be asked again. We never load them if your browser sends a Global Privacy Control or Do Not Track signal.</p>` : '<p>This website does not use analytics or advertising cookies.</p>'}
 
   <h2>4. Who processes it</h2>
   ${list([
     '<b>Web3Forms</b> delivers contact form messages to our inbox.',
     '<b>Vercel</b> hosts the website.',
     'Our email provider stores the messages we receive.',
-    ...(hasBooking() ? ['Our booking provider handles the details you enter when you schedule a call.'] : []),
+    ...(hasBooking() ? ['<b>Cal.com</b> runs our booking calendar and handles the details you enter when you schedule a call.'] : []),
   ])}
   <p>Our team works from Pakistan and our providers may process data in the United States and other countries, so your information may be handled outside your own country. We may also share information when the law requires it.</p>
 

@@ -28,6 +28,7 @@ export const INDUSTRIES = [
     builds: [
       ['Document automation', 'Rate cons, BOLs, PODs and carrier packets read by AI and turned into loads and invoices.', '/services/ai-automation'],
       ['Techvix TMS + Driver App', 'Dispatch, drivers, documents and billing in one place, with photo POD at the stop.', '/work/techvix-tms'],
+      ['POD verification', 'AI checks each POD for a blurry image or missing information, so the office can ask for a new photo at the dock.', '/pod-verification'],
       ['Detention & accessorial recovery', 'Arrival and departure times captured in the driver app, with detention invoices created from that timestamped proof.', '/services/mobile-app-development'],
       ['Carrier checks', 'Warning signs (new authority, changed contact details, insurance gaps) flagged before you tender.', '/services/ai-automation'],
       ['Quote automation', 'Shipper quote emails read, lane history checked, and a quote drafted for your approval.', '/services/ai-automation'],
@@ -40,7 +41,7 @@ export const INDUSTRIES = [
         'The rate con arrives by email; AI reads it and creates the load.',
         'Dispatch assigns the driver; the job appears in the driver app.',
         'The driver taps Arrive and Depart and photographs the POD at the stop.',
-        'Billing sees the POD right away and invoices the same day.',
+        'Once the office approves the POD, billing can see it on the load and invoice.',
       ],
     },
     startSmall: 'Send us 10–20 of your rate cons or BOLs and we’ll show you the result on your own documents.',
@@ -70,7 +71,7 @@ export const INDUSTRIES = [
       ['Technician app', 'Today’s jobs with address, notes and photos, and one tap to mark the work done.', '/services/mobile-app-development'],
       ['Automatic customer texts', 'Booking confirmations, reminders and “on my way” messages sent without anyone typing them.', '/services/api-integration'],
       ['Review requests', 'A polite request after each finished job, with replies drafted for you to approve.', '/services/ai-automation'],
-      ['Invoice on completion', 'The invoice is created from the finished job and sent the same day, connected to your accounting software.', '/services/api-integration'],
+      ['Invoice on completion', 'The invoice is created from the finished job, ready to send, and connected to your accounting software.', '/services/api-integration'],
     ],
     workflow: {
       title: 'How a job flows with Techvix',

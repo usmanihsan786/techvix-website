@@ -1,6 +1,4 @@
 // Agency pages (/services, /solutions/*): portfolio carousel arrows + dots.
-// Entrances use the site-wide [data-reveal]; logo rows and the hero ring are CSS animations
-// disabled under prefers-reduced-motion.
 import { signal } from '../motion/common.js';
 
 export function mountAgency(root) {

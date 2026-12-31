@@ -1,8 +1,8 @@
-// Workflow stories for the six homepage campaign slides (see src/components/real-problems.js).
+// Workflow stories for the six homepage campaign slides (see src/components/hero-carousel.js).
 // Each builder returns a paused GSAP timeline that starts from the slide's "before" state and ends on
 // its finished state (the state the markup shows without JS). The carousel mount plays it inside the
 // slide's autoplay slot, or jumps straight to the end under reduced motion.
-import { gsap } from '../motion/gsap.js';
+import { gsap } from 'gsap';
 
 const $ = (r, s) => r.querySelector(s);
 const $$ = (r, s) => Array.from(r.querySelectorAll(s));

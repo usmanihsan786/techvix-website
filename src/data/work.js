@@ -4,14 +4,14 @@
 export const WORK = [
   {
     slug: 'techvix-tms',
-    seoDesc: 'How Techvix TMS and its driver app bring dispatch, drivers and documents into one system for trucking companies.',
+    seoDesc: 'Techvix TMS AI connects dispatch, drivers and delivery documents in one Trucking Management System, with AI checks on every proof of delivery.',
     imgKey: 'truxpilot', // image slot ids keep the original key so existing photos still load
     name: 'Techvix TMS',
-    heading: 'Techvix TMS + Driver App',
+    heading: 'From dispatch to proof of delivery, in one connected workflow.',
     label: 'Techvix product',
     status: true, // shows a Book a demo button
     industry: 'Trucking & Logistics',
-    title: 'One connected system for dispatch, drivers and the road.',
+    title: 'Techvix TMS AI is a Trucking Management System for your office, with the Techvix TMS Driver app for the road.',
     summary:
       'Trucking operations that ran across phone calls, text messages, spreadsheets and paper logs, rebuilt as one platform: an admin system for dispatch and a mobile app for drivers, kept in sync through APIs.',
     challenge: {
@@ -26,13 +26,13 @@ export const WORK = [
       ],
     },
     flow: ['Dispatch', 'Driver', 'Route', 'Status', 'Documents', 'Sync'],
-    storyTitle: 'One job, from dispatch to sync.',
+    storyTitle: 'One load, start to finish',
     flowDetail: [
       ['Dispatch', 'The dispatcher creates the job with pickup, destination and load details, and assigns the nearest available driver.', 'dispatch'],
       ['Driver', 'The driver gets a push notification and accepts the job in the mobile app.', 'driver'],
       ['Route', 'Pickup and destination are attached to the job; the route opens in navigation.', 'route'],
       ['Status', 'The driver taps Arrived and Departing at each stop, so the office sees progress without calling.', 'status'],
-      ['Documents', 'The driver scans or uploads the signed POD at the stop, and it goes to the office for review.', 'documents'],
+      ['Documents', 'The driver scans or uploads the signed POD at the stop, and AI checks it for blur and missing information before the office reviews it.', 'documents'],
       ['Sync', 'Every update syncs through REST APIs, so the admin board shows the same job, live.', 'sync'],
     ],
     modules: [
@@ -40,7 +40,7 @@ export const WORK = [
       ['Driver management', 'Driver profiles, availability, documents and job history.'],
       ['Jobs & routes', 'Pickup, destination, stops and routing attached to every job.'],
       ['Job status tracking', 'A clear status timeline for every load, updated from the road.'],
-      ['Load documents', 'PODs scanned or uploaded at each stop, stored on the load and marked for review.'],
+      ['Load documents', 'PODs scanned or uploaded at each stop, checked by AI, and accepted or rejected by the office.'],
       ['Notifications', 'Push notifications for new jobs, changes and reminders.'],
       ['Driver mobile app', 'Flutter app for jobs, stops, navigation, status and documents.'],
       ['API sync layer', '.NET REST APIs keeping the admin system and app consistent.'],
@@ -57,7 +57,7 @@ export const WORK = [
     slug: 'ai-operations-platform',
     seoDesc: 'A Techvix concept: AI that classifies email, finds answers in your documents and drafts replies for a person to approve, with every step logged.',
     name: 'AI Operations Platform',
-    label: 'Concept / Product Case Study',
+    label: 'Concept',
     industry: 'Operations & Customer Service',
     title: 'AI that reads, routes and drafts, while people stay in control.',
     summary:
@@ -74,7 +74,7 @@ export const WORK = [
       ],
     },
     flow: ['Email', 'Classify', 'Retrieve', 'Verify', 'Approve', 'Send', 'Audit'],
-    storyTitle: 'One message, from inbox to audit.',
+    storyTitle: 'One message, from inbox to audit log',
     flowDetail: [
       ['Email', 'A customer email arrives in the shared inbox, connected through Microsoft 365.', 'email'],
       ['Classify', 'The agent identifies intent, priority, customer and the team that owns it.', 'classify'],

@@ -73,7 +73,7 @@ function missing(id, cls, tag = 'span') {
 }
 
 // Photo areas that already have a sized frame (backgrounds, cards, figures): replaces the <img>.
-// attrs keeps the element's existing behaviour (loading, data-parallax-img, data-hero-img, …).
+// attrs keeps the element's existing behaviour (loading,,, …).
 // alt: pass '' to force a decorative image (e.g. inside a link that already names the page); when left out,
 // the slot's entry in src/data/image-alt.js is used, if it has one.
 const altFor = (id, alt) => esc(alt ?? IMAGE_ALT[id] ?? '');

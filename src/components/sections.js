@@ -1,48 +1,37 @@
-// Sections shared across pages: Who we help, Start small,
-// Techvix TMS product block, Founder, and FAQ structured data.
-import { btn, bookBtn, eyebrow, sectionHead, arrowRight, check } from './ui.js';
+// Sections shared across pages: Who we help, Start small, Techvix TMS, founder, plus structured data.
+import { btn, bookBtn, sectionHead, arrowRight } from './ui.js';
+import { slotImg, srcAttrs, industrySlot } from './image-slot.js';
 import { browser, phone, adminScreen, driverScreen } from './visuals.js';
-import { slotImg, srcAttrs } from './image-slot.js';
-import { SITE, EXT, founderPhotoSrc } from '../config/site.js';
 import { INDUSTRIES, industryIcon } from '../data/industries.js';
-import { hasSlotFile, industrySlot } from './image-slot.js';
+import { SITE, EXT, founderPhotoSrc } from '../config/site.js';
 
-/* ---------------- 3.3 Who we help ---------------- */
+/* ---------------- Who we help: trucking first, the other industries as a plain list ---------------- */
 export function whoWeHelp() {
-  // card photos appear once every industry has one, so the row stays even
-  const photos = INDUSTRIES.every((i) => hasSlotFile(industrySlot(i)));
-  const cards = [
-    ...INDUSTRIES.map((i) => [i.icon, i.name, i.card, `/industries/${i.slug}`, industrySlot(i)]),
-    ['spark', 'Any growing business', 'Retail, services, healthcare, logistics: if work is repetitive, it can usually be automated. We’ll tell you honestly if it can’t.', '/contact', null],
-  ];
+  const [lead, ...rest] = INDUSTRIES;
   return `
 <section class="who section" id="who-we-help">
   <div class="wrap">
-    ${sectionHead({ eyebrow: 'Who we help', title: 'Built for teams that run on operations', lead: 'Different industries, same problem: good people stuck doing work software should do.' })}
-    <ul class="who__grid">
-      ${cards
-        .map(
-          ([ic, t, d, href, slot]) => `
-      <li><a class="who__c ${photos && slot ? 'who__c--photo' : ''}" href="${href}">
-        ${photos && slot ? `<figure class="who__img">${slotImg(slot, { attrs: 'loading="lazy"', sizes: '(max-width: 600px) 92vw, (max-width: 1180px) 46vw, 22vw' })}</figure>` : ''}
-        <span class="who__ic">${industryIcon(ic)}</span>
-        <h3>${t}</h3>
-        <p>${d}</p>
-        <span class="who__go">${href === '/contact' ? 'Tell us the problem' : 'See how we help'} ${arrowRight()}</span>
-      </a></li>`
-        )
-        .join('')}
-    </ul>
-    <p class="who__note" data-reveal>Don’t see your industry? <a href="/contact">Tell us the problem</a>. It is often the same problem in a different industry. <a class="link" href="/problems">See all problems we solve ${arrowRight()}</a></p>
+    ${sectionHead({ title: 'Built for teams that run on operations', lead: 'Different industries, same problem: good people stuck doing work software should do.' })}
+    <div class="who__in">
+      <a class="who__lead" href="/industries/${lead.slug}">
+        <figure>${slotImg(industrySlot(lead), { attrs: 'loading="lazy"', sizes: '(max-width: 900px) 92vw, 52vw' })}</figure>
+        <div><h3>${lead.name}</h3><p>${lead.card}</p><span class="who__go">See trucking software ${arrowRight()}</span></div>
+      </a>
+      <ul class="who__list">
+        ${rest.map((i) => `<li><a href="/industries/${i.slug}"><span class="who__ic">${industryIcon(i.icon)}</span><span><b>${i.name}</b><span>${i.card}</span></span>${arrowRight()}</a></li>`).join('')}
+        <li><a href="/contact"><span class="who__ic">${industryIcon('spark')}</span><span><b>Something else</b><span>If the work is repetitive, it can usually be automated. We’ll tell you if it can’t.</span></span>${arrowRight()}</a></li>
+      </ul>
+    </div>
+    <p class="who__more"><a class="link" href="/problems">See all problems we solve ${arrowRight()}</a></p>
   </div>
 </section>`;
 }
 
 /* ---------------- 3.7 Start small ---------------- */
 const STEPS = [
-  ['Free 15-minute call', 'We listen to the problem and tell you honestly whether software or AI can fix it, and roughly what it would take.', 'Free', ['Book a call', 'book']],
-  ['Automation Audit', 'One week mapping where your team loses time, then a written plan with the 3 best automations, their savings and costs.', 'From $300', ['Request an audit', '/contact?start=audit']],
-  ['Pilot project', 'We build one automation on your real work, for example 10–20 of your real documents or one workflow, so you see it working before you commit.', 'Small fixed price, agreed up front', ['Start a pilot', '/contact?start=pilot']],
+  ['Free 15-minute call', 'We listen to the problem and tell you honestly whether software or AI can fix it, and roughly what it would take.', 'Free', ['Book a Free Call', 'book']],
+  ['Automation Audit', 'One week mapping where your team loses time, then a written plan with the 3 best automations, their savings and costs.', 'From $300', ['Request an Audit', '/contact?start=audit']],
+  ['Pilot project', 'We build one automation on your real work, for example 10–20 of your real documents or one workflow, so you see it working before you commit.', 'Small fixed price, agreed up front', ['Discuss a Pilot', '/contact?start=pilot']],
 ];
 
 export function startSmall({ compact = false, id = 'start-small' } = {}) {
@@ -50,73 +39,70 @@ export function startSmall({ compact = false, id = 'start-small' } = {}) {
 <section class="start ${compact ? 'start--compact' : ''} section" id="${id}">
   <div class="wrap">
     ${compact
-      ? `<header class="start__head"><h2 class="start__t" data-reveal>Start small. See results first.</h2><p data-reveal>No big contracts up front. Pick the step that fits.</p></header>`
-      : sectionHead({ eyebrow: 'How to start', title: 'Start small. See results first.', lead: 'No big contracts up front. Pick the step that fits.' })}
+      ? `<header class="start__head"><h2 class="start__t">Start small. See results first.</h2><p>No big contracts up front. Pick the step that fits.</p></header>`
+      : sectionHead({ title: 'Start small. See results first.', lead: 'No big contracts up front. Pick the step that fits.' })}
     <ol class="start__grid">
       ${STEPS.map(
         ([t, d, price, [label, href]], i) => `
       <li class="start__c ${i === 0 ? 'start__c--free' : ''}">
-        <span class="mono start__n">Step ${i + 1}</span>
+        <span class="start__n">Step ${i + 1}</span>
         <h3>${t}</h3>
         <p class="start__d">${d}</p>
-        <p class="start__price"><small class="mono">Price</small>${price}</p>
-        ${href === 'book' ? bookBtn(label, 'primary', 'btn--sm') : btn(label, href, 'dark', '').replace('class="btn btn--dark"', 'class="btn btn--dark btn--sm"')}
+        <p class="start__price"><small>Price</small>${price}</p>
+        ${href === 'book' ? bookBtn(label, 'primary', 'btn--sm') : btn(label, href, 'dark', '').replace('btn--dark"', 'btn--dark btn--sm"')}
       </li>`
       ).join('')}
     </ol>
-    <p class="start__after" data-reveal>After launch, we stay on with monthly support and improvements, so you’re never left with software nobody maintains.</p>
+    <p class="start__after">After launch, we stay on with monthly support and improvements, so you’re never left with software nobody maintains.</p>
   </div>
 </section>`;
 }
 
-/* ---------------- 3.9 Our own product: Techvix TMS ---------------- */
+/* ---------------- Our own product: Techvix TMS, screen by screen ---------------- */
+const TMS_VIEWS = [
+  ['Dashboard', 'See the fleet, active loads and recent shipments when you open the office app.', () => browser('Techvix TMS', adminScreen())],
+  ['Shipments', 'Every load with its driver, stops and status in one list, instead of in calls and texts.', () => browser('Techvix TMS', adminScreen('shipments'))],
+  ['Driver jobs', 'Drivers open the app and see their next job, with pickup and delivery details.', () => phone(driverScreen('jobs'))],
+  ['Proof of delivery', 'The driver scans or uploads the signed POD at the stop, and it goes to the office for review.', () => phone(driverScreen('pod'))],
+];
 
 export function tmsBlock() {
-  const bullets = [
-    'AI reads rate cons and BOLs and creates the load',
-    'Dispatch board, drivers, trucks and trailers in one system',
-    'Driver app: stops, status, photo POD/BOL, location at Arrive/Depart',
-    'Documents attached to the right load, ready for billing',
-  ];
   return `
-<section class="tms section" id="work" data-theme="dark">
-  <div class="wrap tms__wrap">
+<section class="tms section" id="product" data-theme="dark">
+  <div class="wrap tms__wrap" data-steps="tms_screens" data-step="0">
     <div class="tms__copy">
-      ${eyebrow('Our own product', 'on-dark')}
-      <h2 class="tms__t" data-split>Our own product: Techvix TMS</h2>
-      <p class="tms__p" data-reveal>A trucking management system with AI built in. Rate confirmations and BOLs are read automatically and turned into loads. Dispatch, drivers, documents and billing live in one place. The Techvix Driver app lets drivers see their jobs, tap Arrive and Depart at each stop, and photograph the signed POD in the app.</p>
-      <ul class="checks tms__list">${bullets.map((b) => `<li data-reveal>${check()}${b}</li>`).join('')}</ul>
-      <div class="tms__actions" data-reveal>${bookBtn('Book a demo')}${btn('Read the case study', '/work/techvix-tms', 'ghost-light')}</div>
+      <h2 class="tms__t">Techvix TMS AI, our own trucking software</h2>
+      <p class="tms__p">A Trucking Management System for the office and an app for the driver, working from the same load. These are its screens, with demo data.</p>
+      <ol class="tms__list" data-rail>
+        ${TMS_VIEWS.map(([t, d], i) => `<li class="${i ? '' : 'on'}"><button type="button" data-go="${i}"${i ? '' : ' aria-current="step"'}>${t}</button><p>${d}</p></li>`).join('')}
+      </ol>
+      <div class="tms__actions">${btn('See Techvix TMS', '/work/techvix-tms', 'light')}<a class="link" href="/pod-verification">How POD checks work ${arrowRight()}</a></div>
     </div>
-    <div class="tms__vis" aria-hidden="true" data-tms>
-      <div class="tms__bg">${slotImg('home-work-truxpilot', { attrs: 'loading="lazy" data-parallax-img' })}</div>
-      ${browser('Techvix TMS · Dashboard', adminScreen(), 'tms__bw')}
-      ${phone(driverScreen('jobs'), 'tms__ph')}
+    <div class="tms__vis">
+      ${TMS_VIEWS.map(([, , v], i) => `<div class="tms__v ${i ? '' : 'on'}" data-panel="${i}" aria-hidden="true">${v()}</div>`).join('')}
     </div>
   </div>
-  <p class="wrap tms__after" data-reveal>We built it for trucking. We can build the same for your operations.</p>
 </section>`;
 }
 
-/* ---------------- 3.12 Founder ---------------- */
+/* ---------------- Founder ---------------- */
 export function founder({ headingLevel = 2, id = 'founder' } = {}) {
   const h = `h${headingLevel}`;
   return `
 <section class="fdr section" id="${id}">
   <div class="wrap fdr__wrap">
-    <figure class="fdr__photo" data-mask><img ${srcAttrs(founderPhotoSrc(), '(max-width: 760px) 240px, 400px')} alt="Muhammad Usman, founder of Techvix" width="400" height="400" loading="lazy" decoding="async"></figure>
+    <figure class="fdr__photo"><img ${srcAttrs(founderPhotoSrc(), '(max-width: 760px) 240px, 400px')} alt="Muhammad Usman, founder of Techvix" width="400" height="400" loading="lazy" decoding="async"></figure>
     <div class="fdr__copy">
-      ${eyebrow('Founder-led')}
-      <${h} class="fdr__t" data-split>The person behind Techvix</${h}>
-      <div class="fdr__txt" data-reveal>
+      <${h} class="fdr__t">The person behind Techvix</${h}>
+      <div class="fdr__txt">
         <p>Hi, I’m Muhammad Usman, founder of Techvix. I’m a full-stack .NET and AI developer, and I started Techvix after building software for logistics and ecommerce businesses and seeing the same thing everywhere: talented people losing hours to work a computer should do.</p>
         <p>We start with your problem, not with technology. You’ll talk directly to me, get plain-English updates every week, and see working software early.</p>
         <p>Our engineers are in Pakistan and plan their hours to overlap with your business day, so you get answers from the people doing the work, at offshore rates.</p>
       </div>
-      <p class="fdr__facts mono" data-reveal>.NET · Angular · Flutter · AI integration · Azure &amp; AWS · Builder of Techvix TMS</p>
-      <div class="fdr__actions" data-reveal>
-        <a class="btn btn--dark" href="${SITE.linkedinUrl}" ${EXT} data-magnetic><span class="btn__label">Connect on LinkedIn</span><span class="btn__ic">${arrowRight()}</span></a>
-        ${bookBtn('Book a 15-min call', 'ghost')}
+      <p class="fdr__facts">.NET · Angular · Flutter · AI integration · Azure &amp; AWS · Builder of Techvix TMS</p>
+      <div class="fdr__actions">
+        ${bookBtn(undefined, 'dark')}
+        <a class="link" href="${SITE.linkedinUrl}" ${EXT}>Connect on LinkedIn ${arrowRight()}</a>
       </div>
     </div>
   </div>

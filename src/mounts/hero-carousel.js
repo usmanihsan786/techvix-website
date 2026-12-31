@@ -1,18 +1,18 @@
-// Homepage hero carousel. Seven slides: the original "Built to Solve." hero, then six capability campaigns.
+// Homepage hero carousel. Eight slides: the main hero, the POD demo, then six capability campaigns.
 // The visitor changes slides (arrows, dots, swipe, arrow keys); nothing advances on its own. When a campaign
-// slide opens, its short workflow story (src/mounts/home-campaigns.js) plays once and stops on the finished state.
+// slide opens, its short workflow story (src/mounts/hero-stories.js) plays once and stops on the finished state.
 // The story holds while the tab is hidden, the menu is open or the hero is out of view. Reduced motion: instant
 // slide changes and completed states. Nothing pins: the page scrolls normally at all times.
-import { gsap } from '../motion/gsap.js';
+import { gsap } from 'gsap';
 import { signal } from '../motion/common.js';
-import { HERO_SLIDES } from '../components/real-problems.js';
-import { campaignStory, drawWires } from './home-campaigns.js';
+import { HERO_SLIDES } from '../components/hero-carousel.js';
+import { campaignStory, drawWires } from './hero-stories.js';
 
 const $ = (r, s) => r.querySelector(s);
 const $$ = (r, s) => Array.from(r.querySelectorAll(s));
 const WIPE = 1.05; // seconds per transition
 
-/* ---- step states inside a campaign slide (see src/components/real-problems.js) ---- */
+/* ---- step states inside a campaign slide (see src/components/hero-carousel.js) ---- */
 function cache(panel) {
   if (!panel._els)
     panel._els = { at: $$(panel, '[data-at]'), out: $$(panel, '[data-out]'), until: $$(panel, '[data-until]'), cur: $$(panel, '[data-cur]') };
@@ -42,7 +42,7 @@ function complete(panel) {
   if (panel._story) { panel._story.kill(); panel._story = null; }
 }
 
-export function mountRealProblems(root) {
+export function mountHeroCarousel(root) {
   const rp = $(root, '[data-rp]');
   if (!rp) return;
   if (/[?&]slots\b/.test(location.search)) rp.classList.add('rp--slots');
@@ -60,6 +60,14 @@ export function mountRealProblems(root) {
   const isPanel = (el) => el.hasAttribute('data-rpp');
   // campaign slides move only their text column during the wipe, so edge-to-edge photos stay put
   const content = (el) => (isPanel(el) ? $(el, '[data-cmp-copy]') || $(el, '.rpp__in') : $(el, '.hero__inner'));
+
+  // the photo in a hidden slide loads when that slide, or the one before it, is opened
+  const photos = (el) => $$(el, 'img[data-src]').forEach((im) => {
+    im.srcset = im.dataset.srcset || '';
+    im.src = im.dataset.src;
+    im.removeAttribute('data-src');
+    im.removeAttribute('data-srcset');
+  });
 
   let cur = 0;
   let seq = null; // current slide's autoplay timeline (indicator fill + workflow steps)
@@ -125,10 +133,14 @@ export function mountRealProblems(root) {
     const out = slides[cur];
     const inc = slides[i];
     cur = i;
+    photos(inc);
+    photos(slides[(i + dir + n) % n]);
     inc.removeAttribute('inert');
     inc.removeAttribute('aria-hidden');
     out.setAttribute('inert', '');
     out.setAttribute('aria-hidden', 'true');
+    // slides differ in height on phones: after using the controls below a slide, start the next one at its top
+    if (window.matchMedia('(max-width: 1023px)').matches && rp.getBoundingClientRect().top < -4) window.scrollTo({ top: rp.offsetTop, behavior: 'instant' });
     setActiveUI(i);
     schedule(i); // resets the incoming slide's workflow to step 0 before it is revealed
     const finish = () => {

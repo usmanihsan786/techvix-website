@@ -1,7 +1,7 @@
 {
   "name": "techvix-website",
   "version": "1.0.0",
-  "description": "Techvix \u2014 Built to Solve.",
+  "description": "Techvix — Built to Solve.",
   "scripts": {
     "dev": "node scripts/image-variants.mjs && vite",
     "build": "node scripts/image-variants.mjs && vite build && node scripts/prerender.mjs",
@@ -11,10 +11,10 @@
     "images:measure": "node scripts/image-measure.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/manrope": "^5.3.0",
-    "@fontsource/instrument-serif": "^5.3.0",
-    "gsap": "^3.15.0"
+    "@fontsource/instrument-serif": "^5.3.1",
+    "gsap": "^3.15.1"
   },
   "devDependencies": {
     "devicon": "^2.17.0",
