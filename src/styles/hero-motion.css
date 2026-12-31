@@ -1,0 +1,21 @@
+/* The one short animation each slide plays when it opens. It explains a workflow, then stops (all under 3 s).
+   The finished picture is the default: without .is-live (reduced motion, no JavaScript) it just stands there. */
+.vb s, .vb u { text-decoration: none; }
+.mo-old { opacity: 0; }
+.hs.is-live .mo { animation: an-up .32s var(--ease-out) both; animation-delay: var(--d, 0s); }
+.hs.is-live .mo--fade { animation-name: an-in; animation-duration: .22s; }
+.hs.is-live .mo-old { animation: an-gone .16s ease both; animation-delay: var(--d, 0s); }
+@keyframes an-up { from { opacity: 0; translate: 0 12px; } }
+@keyframes an-in { from { opacity: 0; } }
+@keyframes an-gone { from { opacity: 1; } }
+/* the scan line on the receipt */
+.v3__scan { opacity: 0; }
+.hs.is-live .v3__scan { animation: v3-scan .8s .2s var(--ease-in-out) both; }
+@keyframes v3-scan { 0% { opacity: 0; translate: 0 0; } 12%, 88% { opacity: 1; } 100% { opacity: 0; translate: 0 44em; } }
+/* nobody is looking: hold */
+.hx.is-away .hs *, .hx.is-hidden-tab .hs * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hs.is-active, .hs.is-active .hs__copy, .hs__in, .hx__tab::after { transition: none; }
+  .hx__btn { transition: background-color .16s ease; }
+}

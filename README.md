@@ -1,6 +1,6 @@
 # Techvix website
 
-Built to Solve. Marketing site for Techvix: Vite and vanilla ES modules. GSAP is used by the homepage carousel only.
+Built to Solve. Marketing site for Techvix: Vite and vanilla ES modules. The homepage carousel is documented in docs/CAROUSEL_IMPLEMENTATION.md.
 
 ## Run
 

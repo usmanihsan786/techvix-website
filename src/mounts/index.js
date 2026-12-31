@@ -1,5 +1,4 @@
 // Page behaviour, loaded per page so a visitor only downloads what the page they are on needs.
-import { fitHeroStage } from '../components/home-hero.js';
 import { stepper } from './steps.js';
 import { signal } from '../motion/common.js';
 import { POD_STATES } from '../data/pod-states.js';
@@ -35,17 +34,6 @@ function problems(root) {
       show((d + btns.length) % btns.length, true);
     });
   });
-}
-
-// The product composition in the first hero slide is drawn at 640 x 600 and scaled to its column.
-function fitStage(root) {
-  const stage = $(root, '[data-stage="640x600"]');
-  if (!stage) return;
-  const fit = () => fitHeroStage(stage);
-  fit();
-  const ro = new ResizeObserver(() => requestAnimationFrame(fit));
-  ro.observe(stage.parentElement);
-  signal().addEventListener('abort', () => ro.disconnect());
 }
 
 /* ---------- Insights ---------- */
@@ -84,8 +72,6 @@ function product(root) {
 export const MOUNTS = {
   home: (root) => {
     problems(root);
-    steps(root);
-    fitStage(root);
     return import('./hero-carousel.js').then((m) => root.querySelector('[data-rp]') && m.mountHeroCarousel(root));
   },
   insights,

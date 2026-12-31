@@ -7,8 +7,6 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-prac
 // Known false report: on /services axe takes the page colour from behind the navy section under the fixed menu.
 // On screen the menu is white (#fff) on navy (#07182f), a contrast of about 17 to 1.
 const FALSE_REPORT = (page, v) => v.id === 'color-contrast' && /\/services$/.test(page.url()) && v.nodes.every((n) => /nav-link|\.active/.test(n.target.join(' ')));
-// Known and left as it is: slides 3 to 7 of the homepage carousel have low-contrast small text (see
-// docs/WEBSITE_AUDIT.md). The owner asked to keep that carousel's look, so those slides are checked for everything else.
 const scan = async (page, { skip = [] } = {}) => {
   // colours and hidden parts are only settled once a fade has started and finished
   await page.waitForTimeout(80);
@@ -38,9 +36,9 @@ test('states: every demo step, form errors, open menu, every carousel slide', as
   await page.getByRole('button', { name: 'Request a Demo Video' }).click();
   expect(await scan(page), 'form errors').toEqual([]);
   await open(page, '/');
-  for (let i = 1; i < 8; i++) {
+  for (let i = 0; i < 9; i++) {
     await page.locator(`[data-hx-go="${i}"]`).evaluate((e) => e.click());
-    expect(await scan(page, { skip: i > 1 && i < 7 ? ['color-contrast'] : [] }), `slide ${i + 1}`).toEqual([]);
+    expect(await scan(page), `slide ${i + 1}`).toEqual([]);
   }
   await page.locator('[data-burger]').click();
   expect(await scan(page), 'open menu').toEqual([]);

@@ -1,10 +1,9 @@
 import { btn, bookBtn, arrowRight, faq, check, sectionHead, ctaBand } from '../components/ui.js';
 import { faqLd, whoWeHelp, startSmall, tmsBlock, founder } from '../components/sections.js';
-import { eyebrow, heroComposition, fitNow } from '../components/home-hero.js';
 import { slotImg, srcAttrs, industrySlot } from '../components/image-slot.js';
 import { INDUSTRIES } from '../data/industries.js';
 import { PROBLEMS, beforeAfter } from '../components/scenes.js';
-import { heroCarousel } from '../components/hero-carousel.js';
+import { heroCarousel } from '../components/hero/index.js';
 import { SITE, EXT, hasWhatsapp } from '../config/site.js';
 
 const HOME_FAQ = [
@@ -16,30 +15,6 @@ const HOME_FAQ = [
   ['Where is your team, and how do we communicate?', `Our engineering team is in Pakistan and plans its hours to overlap with your business day. You talk directly to the founder by ${hasWhatsapp() ? `email, video call or <a class="link" href="${SITE.whatsappUrl}" ${EXT}>WhatsApp</a>` : 'email or video call'}, and get a written update every week.`],
   ['Who owns the code and the data?', 'You do. You own the code and the data from day one, and you get full access to the repository and every account.'],
 ];
-
-function hero() {
-  return `
-<section class="hero hero--v2" data-theme="dark" data-hero>
-  <div class="hero__bg" aria-hidden="true"><img ${srcAttrs('/images/architecture-glass.jpg')} alt="" fetchpriority="high" decoding="async"><div class="hero__shade"></div><div class="hero__grid"></div></div>
-  <div class="hero__inner wrap">
-    <div class="hero__copy">
-      <span data-hero-fade>${eyebrow('Custom software &amp; AI automation for US businesses', 'on-dark')}</span>
-      <h1 class="hero__title">Less manual work. <em>More time to grow.</em></h1>
-      <p class="hero__body" data-hero-fade>For US trucking, home service and accounting businesses: we automate paperwork, follow-ups and dispatch so you can grow without hiring more office staff. You approve everything.</p>
-      <div class="hero__actions" data-hero-fade>
-        ${bookBtn({ label: 'Book a 15-min call' })}
-        ${btn('See what we’ve built', '/work', 'ghost-light')}
-      </div>
-      <ul class="hero__trust" data-hero-fade>
-        <li>${check()}Free 15-minute call</li>
-        <li>${check()}Start with a small pilot</li>
-        <li>${check()}Talk directly to the founder</li>
-      </ul>
-    </div>
-    <div class="hero__visual"><div class="hero__stage" data-stage="640x600">${heroComposition()}</div>${fitNow()}</div>
-  </div>
-</section>`;
-}
 
 function problems() {
   return `
@@ -74,6 +49,7 @@ function problems() {
 const BUILDS = [
   ['ai', 'AI and automation', 'AI drafts replies and reads documents using your approved information. Your team reviews and sends.', 'Teams handling a lot of email and documents', '/services/ai-automation'],
   ['custom', 'Custom business software', 'One system built around how your team works, instead of spreadsheets, email and scattered tools.', 'Firms running key work through spreadsheets', '/services/custom-software'],
+  ['webapp', 'Web apps, dashboards and portals', 'One place in the browser for your team, your customers or your employees to handle requests, records and approvals.', 'Operations teams and their customers', '/services/web-app-development'],
   ['mobile', 'Mobile apps', 'iOS and Android apps for your customers and your team, on a reliable backend.', 'Field teams, customers and members', '/services/mobile-app-development'],
   ['connected', 'Connected systems', 'Your store, CRM, accounting and payments sharing the same data, so nobody types it twice.', 'Businesses whose apps don’t work together', '/services/api-integration'],
   ['ecom', 'Websites and online stores', 'Fast sites and stores that make it easier for customers to find products and buy.', 'Retailers and businesses moving online', '/services/websites-ecommerce'],
@@ -92,11 +68,15 @@ function builds() {
     ${sectionHead({ title: 'What we build', lead: 'Most projects start as one of these. Many end up joining two or three together.' })}
     <ul class="wwb__l">
       ${BUILDS.map(([key, t, d, who, href]) => `<li><a href="${href}">
-        <figure><img ${srcAttrs(`/images/home-carousel/${BUILD_PHOTO[key][0]}.webp`, '(max-width: 760px) 92vw, 34vw')} alt="${BUILD_PHOTO[key][1]}" loading="lazy" decoding="async"></figure>
+        <figure>${key === 'webapp' ? slotImg('webapp-operations-team', { attrs: 'loading="lazy"', sizes: '(max-width: 760px) 92vw, 34vw' }) : `<img ${srcAttrs(`/images/home-carousel/${BUILD_PHOTO[key][0]}.webp`, '(max-width: 760px) 92vw, 34vw')} alt="${BUILD_PHOTO[key][1]}" loading="lazy" decoding="async">`}</figure>
         <div><h3>${t}</h3><p>${d}</p><p class="wwb__for">For: ${who}</p></div>
         <span class="wwb__go">${arrowRight()}</span>
       </a></li>`).join('')}
     </ul>
+    <div class="wwb__all">
+      <p>From interface design and development to testing, deployment and ongoing support, we handle the complete software lifecycle.</p>
+      <ul>${[['UI/UX design', 'ui-ux'], ['Testing and QA', 'testing-qa'], ['DevOps and cloud', 'devops-cloud'], ['Support and maintenance', 'support-maintenance']].map(([t, s]) => `<li><a class="link" href="/services/${s}">${t} ${arrowRight()}</a></li>`).join('')}</ul>
+    </div>
   </div>
 </section>`;
 }
@@ -169,7 +149,7 @@ export default function home() {
     mount: 'home',
     jsonLd: [faqLd(HOME_FAQ), { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: `${SITE.url}/`, inLanguage: 'en-US' }],
     html: [
-      `<div class="hm">${heroCarousel(hero())}</div>`, trust(), tmsBlock(), problems(), selectedWork(), builds(), whoWeHelp(),
+      heroCarousel(), trust(), tmsBlock(), problems(), selectedWork(), builds(), whoWeHelp(),
       startSmall(), founder(), faqSection(), ctaBand({ slot: 'home-cta' }),
     ].join(''),
   };

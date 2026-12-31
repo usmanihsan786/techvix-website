@@ -1,6 +1,4 @@
 import '@fontsource-variable/manrope/wght.css';
-import '@fontsource-variable/jetbrains-mono/wght.css';
-import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import './styles/base.css';
 import './styles/components.css';
@@ -20,8 +18,9 @@ import './styles/pod.css';
 import './styles/product.css';
 import './styles/mobile.css';
 import './styles/home-sections.css';
-import './styles/home-classic.css';
-import './styles/home-phone.css';
+import './styles/hero.css';
+import './styles/hero-slides.css';
+import './styles/hero-motion.css';
 import './styles/selected-work.css';
 
 import { mountCommon } from './motion/common.js';
