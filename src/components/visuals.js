@@ -274,7 +274,7 @@ export const flowLine = (steps, cls = '', id = 'fl') => `
   <ol class="flow__nodes">${steps.map((s, i) => `<li class="flow__node" data-flow-node><span class="flow__dot">${String(i + 1).padStart(2, '0')}</span><span class="flow__lbl">${s}</span></li>`).join('')}</ol>
 </div>`;
 
-export const flowChips = (steps) => `<ol class="fchips" data-fchips>${steps.map((s, i) => `<li><span class="mono">${String(i + 1).padStart(2, '0')}</span>${s}</li>`).join('<li class="fchips__ar" aria-hidden="true">→</li>')}</ol>`;
+
 
 /* ---------- Integration hub ---------- */
 export const hub = (items = [['hubspot', 'CRM'], ['quickbooks', 'Accounting'], ['msgraph', 'Microsoft 365'], ['stripe', 'Payments'], ['shopify', 'Commerce'], ['sqlserver', 'Database'], ['azure', 'Cloud'], ['rest', 'Partner API']]) => {
@@ -391,7 +391,7 @@ export const tickets = () => `
     ['Feature', 'Export jobs to CSV', 'Planned', 'grey'],
     ['Security', 'Dependency patch round', 'In progress', 'blue'],
   ]
-    .map(([t, n, s, c]) => `<div class="tk__r" data-reveal><span class="tag tag--${c === 'green' ? 'cyan' : c}">${t}</span><b>${n}</b><i class="st st--${c}">${s}</i></div>`)
+    .map(([t, n, s, c]) => `<div class="tk__r"><span class="tag tag--${c === 'green' ? 'cyan' : c}">${t}</span><b>${n}</b><i class="st st--${c}">${s}</i></div>`)
     .join('')}
 </div>`;
 
@@ -417,19 +417,7 @@ export const designMorph = (table = jobsTable) => `
 </div>`;
 
 /* ---------- Hero composition: one lit, layered scene ---------- */
-export const heroComposition = () => `
-<div class="hc" data-hc>
-  <div class="hc__halo" aria-hidden="true"></div>
-  <div class="hc__floor" aria-hidden="true"></div>
-  <div class="hc__scene">
-    <div class="hc__item hc__web" data-hc-item data-depth="0.35">${browser('ridgeline-supply.example', storefront({ legacy: true }))}</div>
-    <div class="hc__item hc__app" data-hc-item data-depth="0.7">${browser('Techvix TMS · Dashboard', adminScreen())}
-      <div class="ui hc__dock"><span class="hc__dockl"><i></i>Connected</span>${['stripe', 'hubspot', 'msgraph', 'quickbooks', 'shopify'].map((k) => `<span class="hc__chip">${techLogo(k, { named: true })}</span>`).join('')}</div>
-    </div>
-    <div class="hc__item hc__phone" data-hc-item data-depth="1.2">${phone(driverScreen('jobs'))}</div>
-    <div class="hc__item hc__auto" data-hc-item data-depth="1">${autoCard('New lead workflow', [['bolt', 'Website form submitted'], ['user', 'Routed to the right rep'], ['mail', 'Personal reply drafted']])}</div>
-  </div>
-</div>`;
+
 
 /* ---------- Story screens: the same job / the same message across every step ---------- */
 const assignPop = () => `<div class="ui pop"><small>Assign driver</small><div class="pop__r on"><span class="ib__av">D</span><b>D-104</b><small>12 mi away · available</small>${uiIcon('check')}</div><div class="pop__r"><span class="ib__av">D</span><b>D-117</b><small>On a job</small></div><span class="pop__btn">Assign & notify</span></div>`;

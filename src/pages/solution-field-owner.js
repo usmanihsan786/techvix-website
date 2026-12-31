@@ -30,12 +30,12 @@ function problem() {
   return `
 <section class="ag-sec">
   <div class="ag-container ag-split">
-    <div class="ag-split__copy" data-reveal>
+    <div class="ag-split__copy">
       <p class="ag-eyebrow">The business problem</p>
       <h2 class="ag-h2 ag-h2--left">The owner is on the job. The office is on the owner’s phone.</h2>
       <p class="ag-p">In a small HVAC, plumbing, electrical or repair company, the owner is often the best technician and the only dispatcher. While they work, five jobs that belong to an office land on the same person.</p>
     </div>
-    <ol class="ag-tasks" data-reveal>
+    <ol class="ag-tasks">
       ${tasks.map(([t, d], i) => `<li><span>0${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
     </ol>
   </div>
@@ -93,13 +93,13 @@ function demo() {
   return `
 <section class="ag-sec ag-sec--neutral" id="how-it-works">
   <div class="ag-container">
-    <header class="ag-head" data-reveal>
+    <header class="ag-head">
       <p class="ag-eyebrow">How it works</p>
       <h2 class="ag-h2">One job, from the first call to the finished work</h2>
     </header>
     <div class="fo-how">
-      <ol class="fo-steps" data-reveal>${steps.map(([t, d], i) => `<li><span>${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol>
-      <div class="fo-how__vis" data-reveal>${demoVisual()}<p class="fo-how__note">Illustrative example data</p></div>
+      <ol class="fo-steps">${steps.map(([t, d], i) => `<li><span>${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ol>
+      <div class="fo-how__vis">${demoVisual()}<p class="fo-how__note">Illustrative example data</p></div>
     </div>
   </div>
 </section>`;
@@ -115,7 +115,7 @@ function services() {
   return `
 <section class="ag-sec">
   <div class="ag-container">
-    <header class="ag-head" data-reveal>
+    <header class="ag-head">
       <p class="ag-eyebrow">Engineered by Techvix</p>
       <h2 class="ag-h2">The Services Behind the Solution</h2>
       <p class="ag-lead"><a href="/services/custom-software">Custom Software Development</a> is the foundation: one system, designed around how your company works, connecting these four capabilities.</p>

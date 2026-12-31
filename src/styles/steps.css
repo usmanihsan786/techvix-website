@@ -1,0 +1,108 @@
+/* =====================================================================
+   Step-through sections. One rail of buttons, one stage: used by the POD demo, the TMS and AI workflows,
+   About and the service pages. Behaviour: src/mounts/steps.js.
+   All panels share one grid cell, so the height never jumps while stepping.
+   ===================================================================== */
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.rail button { width: 100%; min-height: 48px; padding: 12px 0 0; text-align: left; font-weight: 700; font-size: 15px; line-height: 1.25; color: var(--muted); border-top: 3px solid var(--line-2); transition: color .16s ease, border-color .16s ease; }
+.rail button.is-done { border-color: var(--blue); }
+.rail button[aria-current] { color: var(--ink); border-color: var(--blue); }
+[data-theme='dark'] .rail button { color: var(--text-d); border-color: var(--line-d2); }
+[data-theme='dark'] .rail button.is-done { border-color: #7ea5ff; }
+[data-theme='dark'] .rail button[aria-current] { color: #fff; border-color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+  .rail button:hover { color: var(--ink); }
+  [data-theme='dark'] .rail button:hover { color: #fff; }
+}
+@media (max-width: 767px) {
+  .rail { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; }
+  .rail button { font-size: 14px; padding-top: 9px; }
+}
+
+/* stacked panels; without JavaScript they are simply listed */
+.js [data-steps] .story__stage, .js [data-steps] .ptbs__stage, .js .tms__vis, .js .podd__stack, .js .ux__cap, .js .seq__chips { display: grid; }
+.js [data-steps] [data-panel], .js .podd__only { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .16s ease, visibility 0s .16s; }
+.js [data-steps] [data-panel].on, .js .podd__only.on { visibility: visible; opacity: 1; transition: opacity .22s var(--ease-out); }
+
+.concept { font-size: 13px; line-height: 1.4; font-weight: 600; color: var(--text-d); }
+.concept--ink, :where(.podsec) .concept { color: var(--muted); }
+
+/* ---------- product story: Techvix TMS and AI workflow ---------- */
+.story__stage { display: grid; gap: 48px; margin-top: clamp(24px, 3vw, 40px); }
+.story__step { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.story__txt { display: grid; gap: 12px; }
+.story__txt h3 { font-size: clamp(24px, 2.2vw, 34px); line-height: 1.15; letter-spacing: -0.02em; }
+.story__txt p { color: var(--text-d); font-size: var(--lead); max-width: 40ch; }
+.story__screen { position: relative; min-height: clamp(420px, 38vw, 520px); border-radius: var(--r-xl); display: grid; place-items: center; padding: clamp(16px, 3vw, 44px); background: var(--navy-2); overflow: hidden; }
+.story__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 20px; }
+.st2__map { width: 100%; border-radius: 1.2em; overflow: hidden; font-size: 1.5em; }
+@media (max-width: 1023px) {
+  .story__step { grid-template-columns: 1fr; gap: 18px; align-content: start; }
+  .story__screen { min-height: 0; padding: 20px 14px; }
+}
+
+/* ---------- About: how a project goes ---------- */
+.ptbs__stage { display: grid; gap: 48px; margin-top: clamp(24px, 3vw, 40px); }
+.ptbs__panel { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+.ptbs__img { aspect-ratio: 16 / 9; border-radius: var(--r-xl); overflow: hidden; }
+.ptbs__img img { width: 100%; height: 100%; object-fit: cover; }
+.ptbs__txt { display: grid; gap: 12px; }
+.ptbs__txt h3 { font-size: clamp(24px, 2.2vw, 34px); letter-spacing: -0.02em; }
+.ptbs__txt p { color: var(--text-d); font-size: var(--lead); max-width: 46ch; }
+@media (max-width: 767px) { .ptbs__panel { grid-template-columns: 1fr; align-content: start; } .ptbs .rail { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---------- clickable lists: web apps, custom software, Techvix TMS on the homepage ---------- */
+.seq__list, .cx__list, .tms__list { display: grid; width: 100%; }
+.seq__item, .cx__list li, .tms__list li { border-top: 1px solid var(--line-2); }
+.seq__item, .tms__list li { border-color: var(--line-d2); }
+.seq__item button, .cx__list button, .tms__list button { display: grid; gap: 4px; width: 100%; min-height: 52px; padding: 14px 0; align-content: center; text-align: left; font-weight: 700; font-size: 18px; line-height: 1.3; color: var(--muted); transition: color .16s ease; }
+.seq__item button, .tms__list button { color: var(--text-d); }
+.cx__list .on button { color: var(--ink); }
+.seq__item.on button, .tms__list .on button { color: #fff; }
+.cx__list button > span { display: none; font-weight: 500; font-size: 16px; color: var(--muted); }
+.cx__list .on button > span { display: block; }
+.seq__item p, .tms__list p { display: none; padding: 0 0 16px; margin-top: -6px; color: var(--text-d); font-size: 16px; max-width: 46ch; }
+.seq__item.on p, .tms__list .on p { display: block; }
+.seq__item.on, .cx__list li.on, .tms__list li.on { box-shadow: inset 0 2px 0 var(--blue); border-color: transparent; }
+.seq__item.on, .tms__list li.on { box-shadow: inset 0 2px 0 #fff; }
+
+/* ---------- service pages ---------- */
+.ux__tabs, .jr__steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.ux__tab, .jr__steps button, .env__st { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border-radius: var(--r-md); font-weight: 700; font-size: 15px; transition: background-color .16s ease, color .16s ease; }
+.ux__tab { background: var(--grey-2); color: var(--ink-2); }
+.ux__tab[aria-current] { background: var(--navy); color: #fff; }
+.jr__steps button, .env__st { background: var(--navy-3); color: #fff; }
+.jr__steps .on button, .env__st[aria-current] { background: #fff; color: var(--navy); }
+.jr { padding-block: var(--sec); }
+.jr__top { margin-bottom: 28px; }
+.jr__rail { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.4) transparent; scroll-padding-inline: var(--gutter); cursor: grab; }
+.jr__rail.is-drag { cursor: grabbing; scroll-snap-type: none; }
+.jr__f { scroll-snap-align: start; }
+.jr__rail:focus-visible { outline-offset: -4px; }
+.env__pipe { display: flex; flex-wrap: wrap; gap: 8px; }
+.env__st i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); color: transparent; }
+.env__st i .uic { width: 13px; height: 13px; }
+.env__st.done i { background: #137a50; color: #fff; }
+.env__st[aria-current] i { background: var(--blue-fill); }
+.hp__tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.hp__tab { width: 100%; min-height: 48px; padding: 10px 14px; border-radius: var(--r-md); background: var(--grey-2); color: var(--ink-2); font-weight: 700; text-align: left; transition: background-color .16s ease, color .16s ease; }
+.hp__tab[aria-current] { background: var(--navy); color: #fff; }
+@media (max-width: 767px) { .hp__tabs { grid-template-columns: repeat(3, 1fr); } .hp__tab { padding-inline: 10px; font-size: 15px; } }
+.seq__chips { position: absolute; left: 20px; bottom: 20px; }
+.seq__vis--photo { position: relative; }
+.ag__wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
+.ag__left { display: grid; gap: 28px; }
+.ag__list { display: grid; }
+.ag__list li { display: grid; grid-template-columns: 9ch 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line-d2); font-size: 17px; color: var(--text-d); }
+.ag__list b { color: #fff; }
+.ag__list .ag__human { background: #fff; color: var(--ink); border-radius: var(--r-md); padding: 18px 16px; margin-inline: -16px; border-color: transparent; }
+.ag__list .ag__human + li { border-color: transparent; }
+.ag__list .ag__human b { color: var(--blue-ink); }
+@media (max-width: 900px) { .ag__wrap { grid-template-columns: 1fr; } }
+.wat { background: #fff; padding: clamp(32px, 4vw, 56px) 0; border-top: 1px solid var(--line); }
+.wat__in { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.wat__in > p { font-weight: 700; }
+.wat__in ul { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.wat__tile { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 0; background: none; box-shadow: none; font-weight: 600; color: var(--ink-2); font-size: 15px; }
+.wat__tile .eco__logo, .wat__tile .eco__logo .tsym { width: 26px; height: 26px; border-radius: 6px; }
+.wat__tile .eco__logo img { width: 24px; height: 24px; object-fit: contain; }

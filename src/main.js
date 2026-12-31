@@ -1,5 +1,5 @@
-import '@fontsource-variable/manrope';
-import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/manrope/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
 import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import './styles/base.css';
@@ -11,55 +11,50 @@ import './styles/polish.css';
 import './styles/mega.css';
 import './styles/webapp.css';
 import './styles/services-v2.css';
-import './styles/real-problems.css';
-import './styles/home-campaigns.css';
 import './styles/solutions.css';
 import './styles/image-slots.css';
 import './styles/service-photos.css';
-import './styles/mobile.css';
 import './styles/update-2026.css';
+import './styles/steps.css';
+import './styles/pod.css';
+import './styles/mobile.css';
+import './styles/home-sections.css';
+import './styles/home-classic.css';
+import './styles/home-phone.css';
 
-import { gsap, ScrollTrigger } from './motion/gsap.js';
-import { resolve } from './routes.js';
-import { nav, footer } from './components/ui.js';
-import { mountCommon, heroIntro } from './motion/common.js';
-import { MOUNTS } from './mounts/index.js';
-import { SITE } from './config/site.js';
-import { initAnalytics, trackPage } from './analytics.js';
+import { mountCommon } from './motion/common.js';
+import { mountPageBehaviour } from './mounts/index.js';
+import { captureUtm, withUtm } from './lib/attribution.js';
+import { scrubBookingUrl } from './mounts/booked.js';
+import { initAnalytics, trackPage, track } from './analytics.js';
 
 document.documentElement.classList.add('js');
 const app = document.getElementById('app');
-const pt = document.querySelector('[data-pt]');
-let ctx = null;
-let navigating = false;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-function renderShell() {
-  if (!app.hasAttribute('data-prerendered')) {
-    app.innerHTML = `${nav()}<main id="main"></main>${footer()}`;
-  }
-  const y = app.querySelector('[data-year]');
-  if (y) y.textContent = new Date().getFullYear();
-  setupNav();
-}
+// Every page is prerendered, so the page content and templates are only downloaded when the visitor
+// moves to another page (or right away in development, where nothing is prerendered).
+let site;
+const loadSite = () => (site ??= Promise.all([import('./routes.js'), import('./components/ui.js')]).then(([r, u]) => ({ ...r, ...u })));
 
-function setMeta(page) {
+function setMeta(page, url) {
   document.title = page.title;
-  const set = (sel, v) => { const el = document.querySelector(sel); if (el) el.setAttribute('content', v); };
+  const set = (sel, v) => $(sel)?.setAttribute('content', v);
   set('meta[name="description"]', page.description);
   set('meta[property="og:title"]', page.title);
   set('meta[property="og:description"]', page.description);
-  set('meta[property="og:url"]', SITE.url + (page.path === '/' ? '/' : page.path));
-  let robots = document.querySelector('meta[name="robots"]');
+  set('meta[property="og:url"]', url);
+  let robots = $('meta[name="robots"]');
   if (page.noindex && !robots) {
     robots = document.createElement('meta');
     robots.name = 'robots';
     robots.content = 'noindex';
     document.head.appendChild(robots);
-  } else if (!page.noindex && robots) robots.remove();
-  const can = document.querySelector('link[rel="canonical"]');
-  if (can) can.setAttribute('href', SITE.url + (page.path === '/' ? '/' : page.path));
-  // page-level structured data (FAQPage, …); the Organization block in the shell stays
-  document.querySelectorAll('script[data-page-ld]').forEach((el) => el.remove());
+  } else if (!page.noindex) robots?.remove();
+  $('link[rel="canonical"]')?.setAttribute('href', url);
+  // page-level structured data (FAQPage and others); the Organization block in the shell stays
+  $$('script[data-page-ld]').forEach((el) => el.remove());
   (page.jsonLd || []).forEach((obj) => {
     const el = document.createElement('script');
     el.type = 'application/ld+json';
@@ -69,79 +64,83 @@ function setMeta(page) {
   });
 }
 
-function renderPage(pathname, { hydrate = false } = {}) {
+async function renderPage(pathname) {
+  const { resolve, SITE_URL } = await loadSite();
   const page = resolve(pathname);
-  // moved pages (e.g. /work/techvix-tms): show the new URL in the address bar
-  if (page.path !== (pathname.replace(/\/+$/, '') || '/')) history.replaceState({}, '', page.path + location.search + location.hash);
-  const main = document.getElementById('main');
-  if (!hydrate) main.innerHTML = page.html;
-  main.dataset.pageTheme = page.theme;
-  setMeta(page);
-  updateNavState(page);
-  return page;
+  // moved pages (e.g. /work/truxpilot): show the new URL in the address bar
+  if (page.path !== (pathname.replace(/\/+$/, '') || '/')) history.replaceState(history.state, '', page.path + location.search + location.hash);
+  return { page, apply: () => { $('#main').innerHTML = page.html; setMeta(page, SITE_URL + page.path); } };
 }
 
-function mountPage(page) {
-  if (ctx) ctx.revert();
-  const main = document.getElementById('main');
-  ctx = gsap.context(() => {
-    const cleanup = mountCommon(main);
-    const m = MOUNTS[page.mount];
-    if (m) m(main);
-    return cleanup;
-  }, main);
-  requestAnimationFrame(() => ScrollTrigger.refresh());
+function mountPage({ theme, chrome, mount, path }) {
+  const main = $('#main');
+  main.dataset.pageTheme = theme;
+  updateNavState({ theme, chrome, path });
+  mountCommon(main);
+  mountPageBehaviour(mount, main);
 }
 
 /* ---------------- navigation ---------------- */
-function updateNavState(page) {
-  const navEl = document.querySelector('[data-nav]');
-  navEl.dataset.over = page.theme;
-  document.documentElement.dataset.chrome = page.chrome || ''; // 'bar' = reference-style header/footer (solution pages only)
-  const seg = page.path.split('/')[1] || '';
-  navEl.querySelectorAll('[data-nav-link]').forEach((a) => a.classList.toggle('active', a.dataset.navLink === seg));
-  closeMenu();
+function updateNavState({ theme, chrome, path }) {
+  const navEl = $('[data-nav]');
+  navEl.dataset.over = theme;
+  document.documentElement.dataset.chrome = chrome || ''; // 'bar' = solution pages, 'lean' = ad landing pages
+  const seg = path.split('/')[1] || '';
+  $$('[data-nav-link]', navEl).forEach((a) => a.classList.toggle('active', a.dataset.navLink === seg));
+  setMenu(false);
   closeMega();
   closeInd();
-  const cur = page.path.startsWith('/services/') ? page.path.split('/')[2] : null;
-  if (cur) document.querySelectorAll('[data-mega-item]').forEach((i) => i.classList.toggle('is-current', i.dataset.megaItem === cur));
+  const cur = path.startsWith('/services/') ? path.split('/')[2] : null;
+  $$('[data-mega-item]').forEach((i) => i.classList.toggle('is-current', i.dataset.megaItem === cur));
 }
 
 let lastY = 0;
 function onScroll() {
-  const navEl = document.querySelector('[data-nav]');
+  const navEl = $('[data-nav]');
   const y = window.scrollY;
   navEl.classList.toggle('is-scrolled', y > 40);
-  navEl.classList.toggle('is-hidden', y > 400 && y > lastY + 4 && !document.body.classList.contains('menu-open'));
-  if (y < lastY - 4) navEl.classList.remove('is-hidden');
+  // never slide the bar away while someone is using it with the keyboard
+  if (y > 400 && y > lastY + 4 && !menuOpen() && !navEl.contains(document.activeElement)) navEl.classList.add('is-hidden');
+  if (y < lastY - 4 || y <= 400) navEl.classList.remove('is-hidden');
   lastY = y;
 }
 
-function closeMenu() {
-  document.body.classList.remove('menu-open');
-  const b = document.querySelector('[data-burger]');
-  if (b) b.setAttribute('aria-expanded', 'false');
-  const m = document.querySelector('[data-mmenu]');
-  if (m) m.setAttribute('aria-hidden', 'true');
+/* Mobile menu. Closed: inert and out of the tab order. Open: the page behind is inert, the burger becomes
+   "Close menu", Escape closes, and focus returns to the burger. */
+const menuOpen = () => document.body.classList.contains('menu-open');
+function setMenu(open, { focus = false } = {}) {
+  const burger = $('[data-burger]');
+  const menu = $('[data-mmenu]');
+  if (open === menuOpen()) return;
+  document.body.classList.toggle('menu-open', open);
+  burger.setAttribute('aria-expanded', String(open));
+  burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  menu.setAttribute('aria-hidden', String(!open));
+  menu.inert = !open;
+  [$('#main'), $('.footer'), $('.skip')].forEach((el) => { if (el) el.inert = open; });
+  if (open) menu.scrollTop = 0;
+  if (focus) burger.focus();
 }
 
 function setupNav() {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-  const burger = document.querySelector('[data-burger]');
-  burger.addEventListener('click', () => {
-    const open = !document.body.classList.contains('menu-open');
-    document.body.classList.toggle('menu-open', open);
-    burger.setAttribute('aria-expanded', String(open));
-    document.querySelector('[data-mmenu]').setAttribute('aria-hidden', String(!open));
-    if (open) gsap.fromTo('.mmenu__links > *, .mmenu .btn', { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.04, duration: 0.6, ease: 'power3.out' });
-  });
+  $('[data-nav]').addEventListener('focusin', (e) => e.currentTarget.classList.remove('is-hidden'));
+  $('[data-burger]').addEventListener('click', () => setMenu(!menuOpen()));
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuOpen()) setMenu(false, { focus: true }); });
+  // rotating a tablet or widening the window past the menu's breakpoint closes it
+  window.matchMedia('(min-width: 1081px)').addEventListener('change', (e) => e.matches && setMenu(false));
   setupMega();
   setupIndustries();
-  setupMobileServices();
-  // Escape closes the mobile menu and returns focus to the burger
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { closeMenu(); burger.focus(); }
+  $$('[data-macc]').forEach((root) => {
+    const btn = $('[data-macc-btn]', root);
+    const panel = $('[data-macc-panel]', root);
+    btn?.addEventListener('click', () => {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.parentElement.classList.toggle('is-open', open);
+    });
   });
 }
 
@@ -210,108 +209,93 @@ function setupIndustries() {
   });
 }
 
-/* ---------------- Industries / Services accordions (mobile drawer) ---------------- */
-function setupMobileServices() {
-  document.querySelectorAll('[data-macc]').forEach(setupAccordion);
-}
-function setupAccordion(root) {
-  const btn = root.querySelector('[data-macc-btn]');
-  const panel = root.querySelector('[data-macc-panel]');
-  if (!btn) return;
-  btn.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') !== 'true';
-    btn.setAttribute('aria-expanded', String(open));
-    btn.parentElement.classList.toggle('is-open', open);
-    if (open) {
-      panel.hidden = false;
-      gsap.fromTo(panel, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: 0.5, ease: 'power3.out', onComplete: () => gsap.set(panel, { clearProps: 'height' }) });
-    } else {
-      gsap.to(panel, { height: 0, opacity: 0, duration: 0.35, ease: 'power3.inOut', onComplete: () => { panel.hidden = true; gsap.set(panel, { clearProps: 'height,opacity' }); } });
-    }
-  });
-}
-
-/* ---------------- router + page transitions ---------------- */
+/* ---------------- router ---------------- */
 function isInternal(a) {
   if (!a || a.target === '_blank' || a.hasAttribute('download')) return false;
   const url = new URL(a.href, location.href);
-  return url.origin === location.origin && !/\.(jpg|png|pdf|svg|xml)$/i.test(url.pathname);
+  return url.origin === location.origin && !/\.(jpg|png|pdf|svg|xml|txt)$/i.test(url.pathname);
 }
+const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
+let visit = 0;
+let shown = location.pathname; // the page on screen, which can lag behind the address while a new one loads
+const scrolls = new Map(); // where the visitor was on each page, for the back button
 async function navigate(url, { push = true } = {}) {
   const u = new URL(url, location.href);
-  if (navigating) return;
   if (u.pathname === location.pathname && u.hash) {
     if (push) history.pushState({}, '', u);
     scrollToHash(u.hash);
     return;
   }
-  navigating = true;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce) {
-    await gsap
-      .timeline()
-      .set(pt, { visibility: 'visible' })
-      .fromTo('.pt__panel', { yPercent: 100 }, { yPercent: 0, duration: 0.55, ease: 'power4.inOut' })
-      .fromTo('.pt__mark', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' }, '-=0.2');
-  }
+  const mine = ++visit;
+  scrolls.set(shown, window.scrollY);
+  shown = u.pathname;
   if (push) history.pushState({}, '', u);
-  if (ctx) { ctx.revert(); ctx = null; }
-  ScrollTrigger.getAll().forEach((t) => t.kill());
-  const page = renderPage(u.pathname);
+  let next;
+  try { next = await renderPage(u.pathname); } catch { location.assign(u); return; } // offline or a new deploy: let the browser load it
+  if (mine !== visit) return; // a newer click won
+  // No View Transition here: WebKit crashes when one starts while the phone menu is open.
+  next.apply();
+  mountPage(next.page);
+  window.scrollTo({ top: push ? 0 : scrolls.get(u.pathname) || 0, behavior: 'instant' });
   trackPage();
-  window.scrollTo(0, 0);
-  mountPage(page);
-  if (!reduce) {
-    ctx.add(() => heroIntro(document.getElementById('main'), 0.15));
-    await gsap
-      .timeline()
-      .to('.pt__mark', { opacity: 0, duration: 0.2 })
-      .to('.pt__panel', { yPercent: -100, duration: 0.6, ease: 'power4.inOut' }, '-=0.05')
-      .set(pt, { visibility: 'hidden' });
-  } else {
-    ctx.add(() => heroIntro(document.getElementById('main'), 0));
-  }
+  // tell screen readers and keyboard users that a new page is here
+  const main = $('#main');
+  main.tabIndex = -1;
+  main.focus({ preventScroll: true });
   if (u.hash) scrollToHash(u.hash);
-  navigating = false;
 }
 
 function scrollToHash(hash) {
-  const el = document.querySelector(hash);
-  if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+  const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (!el) return;
+  el.scrollIntoView({ behavior: smooth() });
+  if (!el.matches('a, button, input, [tabindex]')) el.tabIndex = -1;
+  el.focus({ preventScroll: true });
 }
 
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[href]');
-  if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-  if (!isInternal(a)) return;
-  const href = a.getAttribute('href');
-  if (href.startsWith('#')) {
-    e.preventDefault();
-    history.pushState({}, '', href);
-    scrollToHash(href);
-    return;
+  const a = e.target.closest?.('a[href]');
+  if (!a || e.defaultPrevented) return;
+  if (a.dataset.book) {
+    a.href = withUtm(a.href);
+    track(a.dataset.book === 'demo' ? 'click_book_demo' : 'click_book_call', { page: location.pathname });
   }
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || !isInternal(a)) return;
   e.preventDefault();
+  const href = a.getAttribute('href');
+  if (href.startsWith('#')) { history.pushState({}, '', href); scrollToHash(href); return; }
   navigate(a.href);
 });
+// start fetching the templates as soon as a click looks likely
+document.addEventListener('pointerover', (e) => { if (isInternal(e.target.closest?.('a[href]'))) loadSite(); }, { passive: true });
+document.addEventListener('focusin', (e) => { if (isInternal(e.target.closest?.('a[href]'))) loadSite(); });
 
 // pages can ask for a client-side navigation (the contact form opens /thank-you)
 document.addEventListener('techvix:navigate', (e) => navigate(e.detail));
-window.addEventListener('popstate', () => navigate(location.href, { push: false }));
+window.addEventListener('popstate', () => { if (location.pathname !== shown) navigate(location.href, { push: false }); });
 
 /* ---------------- boot ---------------- */
-renderShell();
-// Only reuse prerendered markup when it was generated for this exact route (hosts differ in how they resolve nested index.html).
-const here = location.pathname.replace(/\/+$/, '') || '/';
-const hydrate = app.dataset.prerendered === here;
-const first = renderPage(location.pathname, { hydrate });
-mountPage(first);
-initAnalytics();
-trackPage();
-// Start the intro once fonts are ready (so SplitText measures real lines), but never wait long.
-Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]).then(() => {
-  ctx.add(() => heroIntro(document.getElementById('main'), 0.1, { animateCopy: false }));
-  ScrollTrigger.refresh();
-});
-if (location.hash) setTimeout(() => scrollToHash(location.hash), 400);
+captureUtm();
+scrubBookingUrl();
+(async () => {
+  const here = location.pathname.replace(/\/+$/, '') || '/';
+  const d = app.dataset;
+  // reuse the prerendered page when it was generated for this address (or is the prerendered 404)
+  if (d.prerendered === here || d.prerendered === '404') {
+    setupNav();
+    mountPage({ theme: d.pageTheme, chrome: d.pageChrome, mount: d.pageMount, path: here });
+  } else {
+    const { nav, footer } = await loadSite();
+    app.innerHTML = `${nav()}<main id="main"></main>${footer()}`;
+    setupNav();
+    const { page, apply } = await renderPage(location.pathname);
+    apply();
+    mountPage(page);
+  }
+  const y = $('[data-year]');
+  if (y) y.textContent = new Date().getFullYear();
+  initAnalytics();
+  trackPage();
+  if (location.hash) scrollToHash(location.hash);
+})();

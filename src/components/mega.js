@@ -1,8 +1,6 @@
 // Services mega menu (desktop) and services accordion (mobile drawer).
 import { SERVICES, serviceBySlug } from '../data/services.js';
-import {
-  browser, phone, bizSite, appShell, jobsTable, dispatchApp, driverScreen, autoCard, hub, designMorph, testConsole, tickets,
-} from './visuals.js';
+import { browser, phone, bizSite, appShell, jobsTable, dispatchApp, driverScreen, hub, designMorph, testConsole, tickets } from './visuals.js';
 
 export const MEGA_GROUPS = [
   ['Build', ['websites-ecommerce', 'web-app-development', 'mobile-app-development', 'custom-software']],

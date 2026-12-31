@@ -1,6 +1,5 @@
 // Product scenes for the Web App Development page. All sizes in em (scale with --ui).
 import { uiIcon, appShell, requestsTable } from './visuals.js';
-import { techLogo } from '../data/tech.js';
 
 /* SaaS dashboard: KPIs, an area chart and a breakdown, no real-world numbers claimed */
 export const analytics = () => appShell('Overview', `
@@ -20,45 +19,10 @@ export const analytics = () => appShell('Overview', `
 </div>`, 0, '');
 
 /* Admin system: users, roles and access */
-export const usersTable = () => appShell('Users & access', `
-<div class="ui ut">
-  <div class="ut__bar"><span class="app__search">${uiIcon('search')}Search users</span><span class="ut__btn">+ Invite user</span></div>
-  <div class="jt__table">
-    <div class="ut__h"><span>User</span><span>Role</span><span>Teams</span><span>Access</span></div>
-    ${[['OP', 'Operations lead', 'Admin', 'Operations, Billing', true], ['CO', 'Coordinator', 'Editor', 'Operations', true], ['BL', 'Billing specialist', 'Editor', 'Billing', true], ['CU', 'Customer (portal)', 'Viewer', 'Own orders', true], ['FT', 'Field technician', 'Mobile', 'Assigned jobs', false]]
-      .map(([i, n, r, t, on]) => `<div class="ut__r"><span class="ut__u"><i class="ut__av">${i}</i>${n}</span><span><i class="ut__role ut__role--${r.toLowerCase()}">${r}</i></span><span>${t}</span><span class="ut__tg ${on ? 'on' : ''}"><i></i></span></div>`)
-      .join('')}
-  </div>
-</div>`, 5, 'Admin');
 
 /* Front-end architecture: the same product, as components */
-export const componentArch = (fw) => {
-  const nodes = [
-    ['AppShell', 50, 10, 'root'],
-    ['Auth & roles', 18, 40, ''], ['Jobs module', 50, 40, 'hi'], ['Shared UI', 82, 40, ''],
-    ['JobList', 36, 72, ''], ['JobDetail', 64, 72, ''], ['StatusBadge', 82, 72, ''], ['Guards', 18, 72, ''],
-  ];
-  const links = [[0, 1], [0, 2], [0, 3], [2, 4], [2, 5], [3, 6], [1, 7]];
-  return `
-<div class="ui carch">
-  <div class="carch__hd"><span class="carch__logo">${techLogo(fw)}</span><b>${fw === 'angular' ? 'Angular' : 'React'} · Operations portal</b><span class="carch__tag">TypeScript</span></div>
-  <div class="carch__stage">
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="carch__svg" aria-hidden="true">${links.map(([a, b]) => `<path d="M${nodes[a][1]} ${nodes[a][2] + 5} C${nodes[a][1]} ${(nodes[a][2] + nodes[b][2]) / 2 + 4} ${nodes[b][1]} ${(nodes[a][2] + nodes[b][2]) / 2 + 2} ${nodes[b][1]} ${nodes[b][2] - 3}" />`).join('')}</svg>
-    ${nodes.map(([n, x, y, k]) => `<span class="carch__n carch__n--${k || 'leaf'}" style="left:${x}%;top:${y}%">${n}</span>`).join('')}
-  </div>
-  <div class="carch__code"><span class="k">${fw === 'angular' ? '@Component' : 'export function'}</span> ${fw === 'angular' ? "({ selector: 'job-list' })" : 'JobList({ jobs })'} <span class="c">· typed, tested, reusable</span></div>
-</div>`;
-};
 
 /* Customer portal: submitting a request */
-export const requestForm = () => appShell('New request', `
-<div class="ui rq">
-  <label>Request type<span class="rq__f">Service request ▾</span></label>
-  <div class="rq__2"><label>Location<span class="rq__f">Austin office</span></label><label>Preferred date<span class="rq__f">Thu 14 Aug</span></label></div>
-  <label>Preferred date<span class="rq__f">Thursday, 9:00 AM</span></label>
-  <label>Notes<span class="rq__f rq__f--ta">Two pallets, dock access at rear.</span></label>
-  <span class="rq__btn">Submit request</span>
-</div>`, 0, 'Customer');
 
 /* Iterative build: releases on staging */
 export const releases = () => `

@@ -37,17 +37,12 @@ ${withRing ? `<svg class="ag-art ag-art--ring" viewBox="0 0 300 120" aria-hidden
 
 /* Large outline illustrations for the three hero services */
 const stroke = (inner) => `<svg viewBox="0 0 180 180" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
-export const ILLUS = {
-  web: stroke('<rect x="10" y="22" width="160" height="108" rx="10"/><path d="M10 112h160"/><path d="M72 130l-6 26M108 130l6 26M50 158h80"/><path d="M68 58l-22 18 22 18M112 58l22 18-22 18M98 50l-16 52"/>'),
-  mobile: stroke('<rect x="30" y="10" width="78" height="160" rx="12"/><path d="M58 150h22"/><path d="M52 44l-12 10 12 10M84 44l12 10-12 10M74 38l-10 32"/><path d="M40 118l30-30M58 92a12 12 0 1 1 14 14"/><circle cx="130" cy="98" r="22"/><path d="M130 64v10M130 122v10M96 98h10M154 98h10M106 74l7 7M147 115l7 7M106 122l7-7M147 81l7-7"/>'),
-  custom: stroke('<path d="M90 10l12 4 4 16 14 6 14-9 14 12-8 15 6 14 16 4 2 16-14 8-2 15 11 12-10 13-16-4-12 10 1 16-15 6-10-13-15 2-8 14-15-5 2-16-12-9-15 5-8-14 12-11-2-15-14-8 3-16 16-3 6-14-8-14 13-12 14 8 13-7 4-16z"/><circle cx="90" cy="90" r="42"/><path d="M80 74l-16 16 16 16M100 74l16 16-16 16"/>'),
-};
 
 /* 2×2 cards (reference card anatomy, neutral styling) */
 export const cardGrid = (items) => `
 <div class="ag-grid">
   ${items.map(({ ic, title, text, detail, link, href }) => `
-  <article class="ag-card" data-reveal>
+  <article class="ag-card">
     <span class="ag-card__icon">${icon(ICONS[ic], 20)}</span>
     <h3>${title}</h3>
     <p>${text}</p>
@@ -63,9 +58,8 @@ export function techRows() {
     ['dotnet', 'aspnetcore', 'csharp', 'angular', 'typescript', 'flutter', 'dart', 'rest'],
     ['sqlserver', 'azure', 'aws', 'docker', 'git', 'aiagents', 'rag', 'automation'],
   ];
-  const half = (r) => [...r, ...r, ...r]; // each half (three copies) is wider than the screen, so the loop never shows a gap
-  const tile = (k, hidden) => `<li ${hidden ? 'aria-hidden="true"' : ''}><span class="ag-tech__logo">${techLogo(k)}</span><span class="ag-tech__name">${TECH[k].label}</span></li>`;
-  return rows.map((r, i) => `<div class="ag-tech__lane" data-dir="${i % 2 ? 'r' : 'l'}"><ul class="ag-tech__row">${half(r).map((k, j) => tile(k, j >= r.length)).join('')}${half(r).map((k) => tile(k, true)).join('')}</ul></div>`).join('');
+  const tile = (k) => `<li><span class="ag-tech__logo">${techLogo(k)}</span><span class="ag-tech__name">${TECH[k].label}</span></li>`;
+  return `<ul class="ag-tech__row">${rows.flat().map(tile).join('')}</ul>`;
 }
 
 /* Portfolio carousel: real Techvix product screens only */

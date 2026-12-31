@@ -1,16 +1,16 @@
-// Homepage hero carousel: slide 1 is the main "Less manual work. More time to grow." hero; slides 2–7 are six
-// capability campaigns (Techvix TMS, ecommerce, custom software, mobile apps, AI, connected systems),
-// each with its own composition, product UI and a replaceable photograph slot.
-// Workflow stories are GSAP timelines in src/mounts/home-campaigns.js; without JS every slide shows
-// its finished state. Retired campaign concepts live in ./campaign-concepts-archive.js.
-import { btn, check } from './ui.js';
+// Homepage hero carousel. Slide 1 is the main "Less manual work. More time to grow." hero, slide 2 the
+// interactive proof-of-delivery demo, slides 3-8 the six capability campaigns. Each campaign has its own
+// composition, product UI and photograph slot; its short story is a timeline in src/mounts/hero-stories.js.
+// Without JavaScript the first slide shows.
+import { btn, demoBtn, check } from './ui.js';
+import { podDemo } from './pod-demo.js';
 import { srcAttrs } from './image-slot.js';
 import { browser, phone, adminScreen, driverScreen } from './visuals.js';
 
 /* ---------- photographs ----------
    Each slide has one photo slot (public/images/home-carousel/). Until a file is listed here the slot
    shows a neutral placeholder; to add a photo, set its filename below. Crops come from the per-slide
-   --fp-desktop / --fp-mobile focal points in src/styles/home-campaigns.css. */
+   --fp-desktop / --fp-mobile focal points in src/styles/home-classic.css. */
 const PHOTOS = {
   trux: 'hero-truxpilot.webp', // 'hero-truxpilot.webp'
   ecom:  'hero-ecommerce.webp', // 'hero-ecommerce.webp'
@@ -22,26 +22,40 @@ const PHOTOS = {
 const SLOTS = { trux: 'hero-truxpilot', ecom: 'hero-ecommerce', custom: 'hero-custom-software', mobile: 'hero-mobile-app', ai: 'hero-ai-automation', connected: 'hero-connected-systems' };
 const photo = (key, cls, alt) => {
   const file = PHOTOS[key];
-  const img = file ? `<img ${srcAttrs(`/images/home-carousel/${file}`, '(max-width: 900px) 100vw, 62vw')} alt="${alt}" decoding="async" fetchpriority="low">` : '<span class="cmp-photo__ph"></span>';
+  const img = file ? `<img ${srcAttrs(`/images/home-carousel/${file}`, '(max-width: 900px) 100vw, 62vw').replace(/(^| )(src|srcset)=/g, '$1data-$2=')} alt="${alt}" decoding="async">` : '<span class="cmp-photo__ph"></span>';
   return `<figure class="cmp-photo ${cls}" data-image-slot="${SLOTS[key]}">${img}</figure>`;
 };
 
 // Masked headline line (the inner span enters on slide change).
 const L = (html, cls = '', attrs = '') => `<span class="rpl ${cls}" ${attrs}><span>${html}</span></span>`;
-const kick = (n, text) => `<p class="cmp-kick cmp-fade"><span>${String(n).padStart(2, '0')} / 07</span>${text}</p>`;
+const kick = (n, text) => `<p class="cmp-kick cmp-fade"><span>${String(n).padStart(2, '0')} / 08</span>${text}</p>`;
 const lead = (t) => `<p class="cmp-lead cmp-fade">${t}</p>`;
 const leadM = (t) => `<p class="cmp-lead-m cmp-fade">${t}</p>`;
 const forLine = (t) => `<p class="cmp-for cmp-fade"><span>For</span>${t}</p>`;
 const CHECK = check();
 
-/* ================= 02 Techvix TMS: logistics photograph + dispatch, driver app, proof of delivery ================= */
+/* ================= 02 POD verification: the visitor clicks through the check themselves ================= */
+function pod() {
+  return `
+  <div class="rpp__in hpod">
+    <div class="hpod__copy" data-cmp-copy>
+      ${kick(2, 'Proof of delivery · Techvix TMS')}
+      <h2 class="hpod__h">${L('Software that takes')}${L('paperwork off')}${L('your team’s plate.')}</h2>
+      <p class="hpod__p cmp-fade">AI checks each delivery photo for blur and missing details. Your office decides, and the driver fixes it at the dock.</p>
+      <div class="hpod__acts">${demoBtn('Book a demo', 'POD verification')}${btn('See how it works', '/pod-verification', 'ghost-light')}</div>
+    </div>
+    <div class="hpod__demo">${podDemo({ id: 'pod-demo', size: 'compact' })}</div>
+  </div>`;
+}
+
+/* ================= 03 Techvix TMS: logistics photograph + dispatch, driver app, proof of delivery ================= */
 function trux() {
   const stops = [['Dispatch', 'Load planned and assigned'], ['Driver app', 'Job on the driver’s phone'], ['Route', 'Stops and navigation'], ['Proof of delivery', 'Scanned at the stop'], ['Records', 'Documents and status saved']];
   return `
   <div class="rpp__in t2">
     ${photo('trux', 't2__photo', 'Loaded truck at a distribution dock at dusk')}
     <div class="t2__copy" data-cmp-copy>
-      ${kick(2, 'Trucking &amp; logistics · Techvix TMS')}
+      ${kick(3, 'Trucking &amp; logistics · Techvix TMS')}
       <h2 class="t2__h">${L('From dispatch')}${L('to delivery.', 't2__to', 'data-t2-to')}</h2>
       ${lead('Dispatch, the driver app, routes and proof of delivery, engineered as one connected system.')}
       ${leadM('Dispatchers, drivers and delivery records in one connected system for logistics teams.')}
@@ -62,12 +76,12 @@ function trux() {
   </div>`;
 }
 
-/* ================= 03 Ecommerce: editorial type + product photograph + Arden purchase panel ================= */
+/* ================= 04 Ecommerce: editorial type + product photograph + Arden purchase panel ================= */
 function ecom() {
   return `
   <div class="rpp__in e3">
     <div class="e3__copy" data-cmp-copy>
-      ${kick(3, 'Ecommerce &amp; digital experiences')}
+      ${kick(4, 'Ecommerce &amp; digital experiences')}
       <h2 class="e3__h">${L('Turn visitors')}${L('<em>into customers.</em>', 'e3__serif')}</h2>
       ${lead('Fast, carefully designed websites and online stores built to make purchasing easier and support business growth.')}
       ${leadM('Online stores that make it easier for customers to find products and buy.')}
@@ -94,7 +108,7 @@ function ecom() {
   </div>`;
 }
 
-/* ================= 04 Custom software: workplace photograph + before tools → purpose-built system ================= */
+/* ================= 05 Custom software: workplace photograph + before tools → purpose-built system ================= */
 function custom() {
   const loose = [
     ['XLSX', 'Client tracker_FINAL_v7.xlsx', 'Edited by four people'],
@@ -107,7 +121,7 @@ function custom() {
   return `
   <div class="rpp__in c4">
     <div class="c4__copy" data-cmp-copy>
-      ${kick(4, 'Custom business software')}
+      ${kick(5, 'Custom business software')}
       <h2 class="c4__h">${L('Your business')}${L('doesn’t fit')}${L('<span class="c4__tpl is-broken" data-c4-tpl>a template.</span>', 'c4__last')}</h2>
       ${lead('Purpose-built software designed around your processes, your team and the way your business actually operates.')}
       ${leadM('One system built around how your team actually works, instead of scattered tools.')}
@@ -142,7 +156,7 @@ function custom() {
   </div>`;
 }
 
-/* ================= 05 Mobile: lifestyle photograph + the fictional Evenly app ================= */
+/* ================= 06 Mobile: lifestyle photograph + the fictional Evenly app ================= */
 const screenToday = `<div class="ev">
   <div class="ev__hd"><small>Good morning, Ava</small><b>Today</b></div>
   <div class="ev__hero"><span class="ev__tag">12 min · Beginner</span><b>Morning mobility</b><span class="ev__play"><svg viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg></span></div>
@@ -167,7 +181,7 @@ function mobile() {
   return `
   <div class="rpp__in m5">
     <div class="m5__copy" data-cmp-copy>
-      ${kick(5, 'Mobile application development')}
+      ${kick(6, 'Mobile application development')}
       <h2 class="m5__h">${L('Your next')}${L('big idea.')}${L('In their hands.', 'm5__in')}</h2>
       ${lead('Customer-facing and business mobile apps designed for real users, reliable performance and connected digital experiences.')}
       ${leadM('iOS and Android apps for your customers and your team, on a reliable backend.')}
@@ -187,13 +201,13 @@ function mobile() {
   </div>`;
 }
 
-/* ================= 06 AI: workspace photograph + a human-reviewed four-step workflow ================= */
+/* ================= 07 AI: workspace photograph + a human-reviewed four-step workflow ================= */
 function ai() {
   return `
   <div class="rpp__in a6">
     <div class="a6__top">
       <div class="a6__copy" data-cmp-copy>
-        ${kick(6, 'AI agents &amp; automation')}
+        ${kick(7, 'AI agents &amp; automation')}
         <h2 class="a6__h">${L('Less repetitive work.')}${L('More time to grow<i>.</i>', 'a6__b')}</h2>
         ${lead('Practical AI agents that help teams handle inquiries, retrieve reliable information and automate repetitive workflows, with human review where needed.')}
         ${leadM('AI drafts replies from your approved knowledge. Your team reviews and sends.')}
@@ -243,7 +257,7 @@ function ai() {
   </div>`;
 }
 
-/* ================= 07 Connected systems: operations photograph + integration architecture ================= */
+/* ================= 08 Connected systems: operations photograph + integration architecture ================= */
 const logoImg = (n) => `<img src="/logos/${n}.svg" alt="" width="22" height="22">`;
 const sys = (key, icon, cat, name, done) => `<div class="s7__sys on" data-s7-sys="${key}"><span class="s7__ic">${icon}</span><span class="s7__t"><small>${cat}</small><b>${name}</b></span><em data-s7-done>${CHECK}<span>${done}</span></em></div>`;
 function connected() {
@@ -251,7 +265,7 @@ function connected() {
   <div class="rpp__in s7">
     ${photo('connected', 's7__photo', 'An operations team working across connected business systems')}
     <div class="s7__copy" data-cmp-copy>
-      ${kick(7, 'Connected business systems')}
+      ${kick(8, 'Connected business systems')}
       <h2 class="s7__h">${L('Everything')}${L('connected.')}${L('Nothing re-entered.', 's7__re')}</h2>
       ${lead('Connect your website, CRM, accounting, payments and internal software so information moves between the systems your business already uses.')}
       ${leadM('Your store, CRM, accounting and payments sharing the same data automatically.')}
@@ -288,6 +302,7 @@ const icon = (d, fill = false) => `<svg viewBox="0 0 20 20" aria-hidden="true"><
 
 // Slides 2–7. tone drives the navigation and slideshow-control treatment while the slide is showing.
 export const RP_PANELS = [
+  { key: 'pod', label: 'POD verification', tone: 'dark', build: pod },
   { key: 'trux', label: 'Techvix TMS', tone: 'dark', build: trux },
   { key: 'ecom', label: 'Ecommerce', tone: 'light', build: ecom },
   { key: 'custom', label: 'Custom software', tone: 'light', build: custom },

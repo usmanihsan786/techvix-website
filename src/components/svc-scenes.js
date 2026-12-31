@@ -1,5 +1,5 @@
 // Scenes for the nine visual-first service pages. Sizes in em (scale with --ui). Illustrative UI only, no claims.
-import { uiIcon, browser, phone, appShell, jobsTable, routeMap, spreadsheet, PRODUCTS, pimg, approval, inbox, sources, auditLog, codeWin, tickets } from './visuals.js';
+import { uiIcon, browser, phone, appShell, jobsTable, spreadsheet, PRODUCTS, pimg, approval, inbox, sources, auditLog, codeWin, tickets } from './visuals.js';
 import { techLogo } from '../data/tech.js';
 import { tinyNote } from './image-slot.js';
 
@@ -42,55 +42,7 @@ export const orderConfirmed = () => `
   <span class="oc__btn">Track order</span>
 </div>`;
 
-export const pageExperience = () => `
-<div class="ui px">
-  <b class="px__t">Page experience</b>
-  ${[['Mobile layout', 'Breaks on phones', 'Responsive'], ['Load speed', 'Slow', 'Fast'], ['Checkout steps', 'Long & confusing', 'Short & clear'], ['Editing', 'Needs a developer', 'Your team edits']]
-    .map(([k, a, b]) => `<div class="px__r"><span>${k}</span><i class="px__v px__v--bad">${a}</i><i class="px__v px__v--good">${b}</i></div>`)
-    .join('')}
-</div>`;
-
 /* ================= MOBILE APP ================= */
-export const phoneScreens = {
-  task: () => `
-<div class="ui da">
-  <div class="da__hd"><small>Job TX-2048</small><b>Before you leave</b></div>
-  ${[['Inspect the load', true], ['Confirm seal number', true], ['Photo of cargo', false], ['Collect signature', false]]
-    .map(([t, d]) => `<div class="da__chk ${d ? 'on' : ''}"><span>${d ? uiIcon('check') : ''}</span>${t}</div>`)
-    .join('')}
-  <div class="da__btn">Start job</div>
-</div>`,
-  route: () => `
-<div class="ui da">
-  <div class="da__hd"><small>Route · TX-2048</small><b>Dallas → Memphis</b></div>
-  <div class="da__mapbig">${routeMap('pr')}</div>
-  <div class="da__turn">${uiIcon('map')}<div><b>Continue on I-30 E</b><small>Next stop: pickup dock 4</small></div></div>
-  <div class="da__rows"><div><span>Remaining</span><b>452 mi</b></div><div><span>ETA</span><b>4:20 PM</b></div></div>
-</div>`,
-  status: () => `
-<div class="ui da">
-  <div class="da__hd"><small>Job TX-2048</small><b>Update status</b></div>
-  ${[['En route', 'done'], ['At pickup', 'done'], ['Loaded', 'done'], ['In transit', 'cur'], ['Delivered', '']]
-    .map(([t, k]) => `<div class="da__st da__st--${k || 'todo'}"><i></i>${t}</div>`)
-    .join('')}
-  <div class="da__btn">Confirm: In transit</div>
-</div>`,
-  sync: () => `
-<div class="ui da">
-  <div class="da__sync">${uiIcon('check')}</div>
-  <div class="da__hd da__hd--c"><b>All caught up</b><small>Synced with dispatch · just now</small></div>
-  ${[['Status: Delivered', 'check'], ['3 photos uploaded', 'doc'], ['Signature captured', 'user'], ['Mileage: 452 mi', 'map']]
-    .map(([t, i]) => `<div class="da__card da__card--sm">${uiIcon(i)}<b>${t}</b></div>`)
-    .join('')}
-</div>`,
-};
-
-export const fieldPain = () => `
-<div class="ui fp">
-  <div class="fp__calls"><b>Recent calls</b>${['Dispatch · missed', 'Dispatch · missed', 'Customer · 4 min', 'Dispatch · missed'].map((t) => `<span class="${t.includes('missed') ? 'bad' : ''}">${uiIcon('user')}${t}</span>`).join('')}</div>
-  <div class="fp__paper"><b>Delivery note</b><i></i><i></i><i class="s"></i><em>Signature: ________</em></div>
-  <div class="fp__sms"><span>where r u?</span><span>at pickup, no signal</span><span>send photo when u can</span></div>
-</div>`;
 
 /* ================= CUSTOM SOFTWARE ================= */
 export const sheetFan = () => `
@@ -110,12 +62,6 @@ export const connectedApp = () => `
 </div>`;
 
 /* ================= AI & AUTOMATION ================= */
-export const draftPanel = () => `
-<div class="ui dr">
-  <div class="ap__hd"><span class="tag tag--blue">Billing</span><b>Drafting reply</b><span class="ap__sp"></span><span class="dr__wait">Waiting for review</span></div>
-  <div class="dr__lines"><i style="--w:92%"></i><i style="--w:86%"></i><i style="--w:64%"></i></div>
-  <div class="ap__src"><small>Grounded in</small><span>${uiIcon('doc')}[1] Invoice INV-0312.pdf</span><span>${uiIcon('doc')}[2] Billing policy v4 · §2.1</span></div>
-</div>`;
 
 /* ================= API & INTEGRATION ================= */
 const SYSTEMS = [
@@ -145,36 +91,11 @@ export const syncLog = () => `
     .join('')}
 </div>`;
 
-export const apiDoc = () => `
-<div class="ui ad">
-  <div class="ad__hd"><b>Orders API</b><span class="tag tag--cyan">v2 · OpenAPI</span></div>
-  ${[['GET', '/orders', 'List orders, filter by status'], ['POST', '/orders', 'Create an order'], ['PATCH', '/orders/{id}', 'Update delivery details'], ['POST', '/webhooks', 'Subscribe to order events']]
-    .map(([m, p, d]) => `<div class="ad__r"><i class="ad__m ad__m--${m.toLowerCase()}">${m}</i><span class="mono">${p}</span><small>${d}</small></div>`)
-    .join('')}
-</div>`;
-
 /* ================= UI/UX ================= */
-export const journeyMap = () => `
-<div class="jm">
-  <svg class="jm__curve" viewBox="0 0 500 120" preserveAspectRatio="none" aria-hidden="true"><path d="M10 40 C80 30 110 100 180 96 S300 20 360 70 S450 30 490 24"/></svg>
-  <div class="jm__cols">${[['Discover', 'y'], ['Sign up', 'r'], ['First job', 'r'], ['Daily use', 'y'], ['Report', 'g']]
-    .map(([t, c]) => `<div class="jm__col"><b>${t}</b><i class="jm__n jm__n--${c}"></i><i class="jm__n jm__n--${c}"></i></div>`)
-    .join('')}</div>
-</div>`;
-
-export const confusingUI = () => `
-<div class="ui cf">
-  <div class="cf__bar">${['File', 'Edit', 'Records', 'Tools', 'Admin', 'Legacy', 'Help'].map((t) => `<span>${t}</span>`).join('')}</div>
-  <div class="cf__body">
-    <div class="cf__form">${['Ref no.', 'Ref no. (new)', 'Status code', 'Status (use this)', 'Notes 1', 'Notes 2'].map((t) => `<label>${t}<i></i></label>`).join('')}</div>
-    <div class="cf__btns"><span>OK</span><span>Apply</span><span>Save</span><span>Submit</span><span>Save & close?</span></div>
-  </div>
-  <span class="cf__err">Error 0x3F: invalid field</span>
-</div>`;
 
 export const designSystem = () => `
 <div class="ui ds">
-  <div class="ds__row"><b>Color</b>${['#0B1020', '#2F6BFF', '#38D8FF', '#F5F7FA', '#5F6673'].map((c) => `<i style="background:${c}"></i>`).join('')}</div>
+  <div class="ds__row"><b>Color</b>${['#07182f', '#2F6BFF', '#38D8FF', '#F5F7FA', '#5F6673'].map((c) => `<i style="background:${c}"></i>`).join('')}</div>
   <div class="ds__row"><b>Type</b><span class="ds__h">Aa</span><span class="ds__m">Heading</span><span class="ds__s">Body text</span></div>
   <div class="ds__row"><b>Buttons</b><span class="ds__btn">Primary</span><span class="ds__btn ds__btn--g">Secondary</span></div>
   <div class="ds__row"><b>Status</b><i class="st st--blue">In transit</i><i class="st st--green">Delivered</i><i class="st st--grey">Assigned</i></div>
@@ -206,23 +127,16 @@ export const incident = () => `
 
 /* ================= DEVOPS & CLOUD ================= */
 export const envBoard = () => `
-<div class="env" data-env data-step="0">
-  <div class="env__pipe">${['Commit', 'Build', 'Test', 'Staging', 'Production', 'Monitoring'].map((t, i) => `<span class="env__st" data-env-st="${i}"><i>${uiIcon('check')}</i>${t}</span>`).join('<b></b>')}</div>
+<div class="env">
+  <ol class="env__pipe" data-rail>${['Commit', 'Build', 'Test', 'Staging', 'Production', 'Monitoring'].map((t, i) => `<li><button type="button" class="env__st" data-go="${i}" data-env-st="${i}"${i ? '' : ' aria-current="step"'}><i>${uiIcon('check')}</i>${t}</button></li>`).join('')}</ol>
   <div class="env__lanes">
     ${[['Development', 'v1.8'], ['Staging', 'v1.7'], ['Production', 'v1.7']].map(([e, v], i) => `<div class="ui env__lane env__lane--${i}"><div class="env__lh"><b>${e}</b><span class="env__dot"></span></div><span class="env__v" data-env-v="${i}">${v}</span><small class="env__note" data-env-note="${i}">${i === 0 ? 'Latest commit' : 'Running'}</small></div>`).join('')}
-    <span class="env__chip" data-env-chip>v1.8</span>
   </div>
   <div class="ui env__mon">
     <div class="env__mh"><b>Production health</b><span class="app__live"><i></i>Live</span></div>
     <svg viewBox="0 0 300 80" preserveAspectRatio="none" class="env__svg" aria-hidden="true"><path d="M0 50 C30 48 50 52 80 46 S130 50 160 44 S210 47 240 42 S280 44 300 40" class="env__line" data-env-line/><path d="M160 0 V80" class="env__mark" data-env-mark/></svg>
     <div class="env__kpis"><span>Errors <b>Normal</b></span><span>Latency <b>Normal</b></span><span>Rollback <b>Ready</b></span></div>
   </div>
-</div>`;
-
-export const runbook = () => `
-<div class="ui rb">
-  <div class="rb__doc"><b>deploy_steps_v3.docx</b>${['1. SSH into prod-01', '2. Stop the service', '3. Copy build folder manually', '4. Run migration (careful!)', '5. Restart and hope'].map((t) => `<span>${t}</span>`).join('')}</div>
-  <div class="rb__term"><span class="mono">$ ./deploy.sh</span><span class="mono rb__err">Error: migration failed at step 4</span><span class="mono">$ ▌</span></div>
 </div>`;
 
 export const infraDiagram = () => `
@@ -235,8 +149,8 @@ export const infraDiagram = () => `
 
 /* ================= SUPPORT & MAINTENANCE ================= */
 export const healthPanel = () => `
-<div class="hp" data-hp data-step="0">
-  <div class="hp__tabs" role="tablist">${['Monitor', 'Detect', 'Investigate', 'Fix', 'Deploy', 'Improve'].map((t, i) => `<button class="hp__tab ${i === 0 ? 'on' : ''}" role="tab" aria-selected="${i === 0}" data-hp-tab="${i}"><span class="mono">0${i + 1}</span>${t}<i class="hp__bar"></i></button>`).join('')}</div>
+<div class="hp">
+  <ol class="hp__tabs" data-rail>${['Monitor', 'Detect', 'Investigate', 'Fix', 'Deploy', 'Improve'].map((t, i) => `<li><button type="button" class="hp__tab" data-go="${i}"${i ? '' : ' aria-current="step"'}>${t}</button></li>`).join('')}</ol>
   <div class="hp__main">
     <div class="ui hp__chart">
       <div class="hp__ch"><b>Response time · checkout</b><span class="hp__state" data-hp-state>Healthy</span></div>
@@ -257,14 +171,6 @@ export const healthPanel = () => `
       <div class="ui hp__p" data-hp-p="5"><b>Improved</b><small>Checkout faster than before the incident. Alert kept, and the index added to the performance checklist.</small><span><i class="ok"></i>Root cause written up</span></div>
     </div>
   </div>
-</div>`;
-
-export const backlog = () => `
-<div class="ui bl">
-  <div class="bl__hd"><b>Open issues</b><span class="tag tag--amber">Growing</span></div>
-  ${[['Date filter wrong', '46 days'], ['Export times out', '31 days'], ['Framework end-of-life', '120 days'], ['Login slow on Mondays', '18 days'], ['Nobody knows the deploy steps', '—']]
-    .map(([t, a]) => `<div class="bl__r"><span class="bl__dot"></span><b>${t}</b><small>${a}</small></div>`)
-    .join('')}
 </div>`;
 
 export { inbox, sources, auditLog, codeWin, tickets, approval, spreadsheet, appShell, jobsTable, browser, phone, pimg };

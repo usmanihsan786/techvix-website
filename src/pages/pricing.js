@@ -1,5 +1,5 @@
 // /pricing: every price Techvix publishes, in one place. Only add a figure here once it is real.
-import { btn, bookBtn, eyebrow, pageHero, ctaBand, faq, sectionHead } from '../components/ui.js';
+import { btn, bookBtn, pageHero, ctaBand, faq, sectionHead } from '../components/ui.js';
 import { startSmall, faqLd } from '../components/sections.js';
 
 const BIGGER = [
@@ -24,15 +24,15 @@ export default function pricing() {
     jsonLd: [faqLd(FAQ)],
     html: `
 ${pageHero({
-  eyebrow: 'Pricing',
+  label: 'Pricing',
   title: 'Start free. Know the price before you commit.',
   lead: 'A free call, then a small paid step on your real work. You decide after each one whether to go further.',
-  actions: `${bookBtn()}${btn('Request an audit', '/contact?start=audit', 'ghost-light')}`,
+  actions: `${bookBtn()}${btn('Request an Audit', '/contact?start=audit', 'ghost-light')}`,
 })}
 ${startSmall({ compact: true })}
 <section class="bld section">
   <div class="wrap">
-    ${sectionHead({ eyebrow: 'Bigger work', title: 'When you’re ready to build', lead: 'These depend on your systems and scope, so we quote them in writing first.', align: 'split' })}
+    ${sectionHead({ title: 'When you’re ready to build', lead: 'These depend on your systems and scope, so we quote them in writing first.', align: 'split' })}
     <ul class="bld__grid">
       ${BIGGER.map(([t, d, price, note, [label, href]]) => `<li><div class="bld__c price__c"><h3>${t}</h3><p>${d}</p><p class="price__v">${price}</p><p>${note}</p>${btn(label, href, 'dark', '').replace('btn--dark"', 'btn--dark btn--sm"')}</div></li>`).join('')}
     </ul>
@@ -40,7 +40,7 @@ ${startSmall({ compact: true })}
 </section>
 <section class="sfq section">
   <div class="wrap sfq__wrap">
-    <div>${eyebrow('FAQ')}<h2 class="sfq__t" data-split>Pricing questions.</h2></div>
+    <div><h2 class="sfq__t">Pricing questions.</h2></div>
     ${faq(FAQ)}
   </div>
 </section>

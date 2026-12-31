@@ -1,4 +1,4 @@
-import { btn, bookBtn, eyebrow, ctaBand, arrowRight, arrow, pageHero } from '../components/ui.js';
+import { btn, bookBtn, ctaBand, arrowRight, arrow, pageHero } from '../components/ui.js';
 import { SITE, EXT, mailto, bookAttrs, hasBooking, hasWhatsapp, founderPhotoSrc } from '../config/site.js';
 import { slotImg, slotFile, srcAttrs } from '../components/image-slot.js';
 import { INSIGHT_COVER_ALT } from '../data/image-alt.js';
@@ -17,16 +17,15 @@ export function insightsIndex() {
     html: `
 <section class="inh" data-theme="light">
   <div class="wrap">
-    <span data-hero-fade>${eyebrow('Insights')}</span>
-    <h1 class="inh__t" data-split="hero">Thinking before building.</h1>
-    <p class="inh__lead" data-hero-fade>Practical, vendor-neutral writing on the decisions behind software, automation and the web.</p>
-    <div class="inh__cats" data-hero-fade><button class="on" data-cat="all">All</button>${cats.map((c) => `<button data-cat="${c}">${c}</button>`).join('')}</div>
+    <h1 class="inh__t">Thinking before building.</h1>
+    <p class="inh__lead">Practical, vendor-neutral writing on the decisions behind software, automation and the web.</p>
+    <div class="inh__cats" role="group" aria-label="Filter by topic"><button type="button" class="on" aria-pressed="true" data-cat="all">All</button>${cats.map((c) => `<button type="button" aria-pressed="false" data-cat="${c}">${c}</button>`).join('')}</div>
   </div>
 </section>
 <section class="inf">
   <div class="wrap">
     <a class="inf__feat" href="/insights/${feat.slug}" data-cat-item="${feat.category}">
-      <figure class="inf__img" data-mask>${slotImg(`insight-${feat.slug}`, { attrs: 'data-parallax-img' })}</figure>
+      <figure class="inf__img">${slotImg(`insight-${feat.slug}`, { attrs: '' })}</figure>
       <div class="inf__txt">
         <div class="ins__meta"><span class="tag tag--blue">${feat.category}</span><span class="mono">${feat.read}</span></div>
         <h2 class="inf__t">${feat.title}</h2>
@@ -68,12 +67,12 @@ export function article({ slug }) {
     html: `
 <article class="art">
   <header class="art__head wrap">
-    <p class="mono art__crumb" data-hero-fade><a href="/insights">Insights</a> / ${a.category}</p>
-    <h1 class="art__t" data-split="hero">${a.title}</h1>
-    <p class="art__dek" data-hero-fade>${a.dek}</p>
-    <div class="art__meta" data-hero-fade><a class="art__by" href="${SITE.linkedinUrl}" ${EXT}><img ${srcAttrs(founderPhotoSrc(), '36px')} alt="" width="36" height="36">Muhammad Usman, founder</a><span>·</span><span>${a.read}</span></div>
+    <p class="mono art__crumb"><a href="/insights">Insights</a> / ${a.category}</p>
+    <h1 class="art__t">${a.title}</h1>
+    <p class="art__dek">${a.dek}</p>
+    <div class="art__meta"><a class="art__by" href="${SITE.linkedinUrl}" ${EXT}><img ${srcAttrs(founderPhotoSrc(), '36px')} alt="" width="36" height="36">Muhammad Usman, founder</a><span>·</span><span>${a.read}</span></div>
   </header>
-  <figure class="art__img wrap" data-mask>${slotImg(`insight-${a.slug}`, { alt: INSIGHT_COVER_ALT[a.slug] || '', attrs: 'data-parallax-img' })}</figure>
+  <figure class="art__img wrap">${slotImg(`insight-${a.slug}`, { alt: INSIGHT_COVER_ALT[a.slug] || '', attrs: '' })}</figure>
   <div class="art__wrap wrap">
     <aside class="art__aside">
       <div class="art__progress"><i data-read-progress></i></div>
@@ -86,7 +85,7 @@ export function article({ slug }) {
     <div class="art__endc">
       <p class="art__endt">Recognize this problem in your business?</p>
       <p class="art__endp">The Automation Audit maps where your team loses time and ends with a written plan for the 3 best automations. From $300.</p>
-      ${btn('Request an audit', '/contact?start=audit')}
+      ${btn('Request an Audit', '/contact?start=audit')}
     </div>
   </div>
 </article>
@@ -117,48 +116,53 @@ export function contact() {
     mount: 'contact',
     html: `
 <section class="ct" data-theme="dark">
-  <div class="ct__bg">${slotImg('contact-hero', { attrs: 'data-hero-img fetchpriority="high"' })}</div>
+  <div class="ct__bg">${slotImg('contact-hero', { attrs: ' fetchpriority="high"' })}</div>
   <div class="ct__inner wrap">
     <div class="ct__copy">
-      <span data-hero-fade>${eyebrow('Contact', 'on-dark')}</span>
-      <h1 class="ct__t" data-split="hero">What problem are we solving?</h1>
-      <p class="ct__lead" data-hero-fade>Describe it in your own words. We reply within one business day, personally.</p>
-      <ol class="ct__steps" data-hero-fade>
-        <li><span class="mono">01</span><div><b>You tell us the problem</b><small>A few sentences are enough to start.</small></div></li>
-        <li><span class="mono">02</span><div><b>We ask the right questions</b><small>A short conversation to understand the work.</small></div></li>
-        <li><span class="mono">03</span><div><b>You get an honest recommendation</b><small>What to build, what it takes, or whether you need us at all.</small></div></li>
+      <h1 class="ct__t">What would you like to fix?</h1>
+      <p class="ct__lead">Describe it in your own words. We reply within one business day, personally.</p>
+      <ol class="ct__steps">
+        <li><span>1</span><div><b>You tell us the problem</b><small>A few sentences are enough to start.</small></div></li>
+        <li><span>2</span><div><b>We ask the right questions</b><small>A short conversation to understand the work.</small></div></li>
+        <li><span>3</span><div><b>You get an honest recommendation</b><small>What to build, what it takes, or whether you need us at all.</small></div></li>
       </ol>
     </div>
-    <div class="ct__side" data-hero-fade>
+    <div class="ct__side">
       <ul class="ct__opts" aria-label="Other ways to reach us">
-        ${hasBooking() ? `<li><a ${bookAttrs()}>${ic('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4')}<b>Book a 15-min call</b><small>Pick a time that suits you</small></a></li>` : ''}
+        ${hasBooking() ? `<li><a ${bookAttrs()}>${ic('M4 6h16v14H4zM4 10h16M8 3v4M16 3v4')}<b>Book a Free 15-Minute Call</b><small>Faster than writing: pick a time that suits you</small></a></li>` : ''}
         <li><a href="${mailto}">${ic('M3 6h18v12H3zM3 7l9 6 9-6')}<b>Email</b><small>${SITE.email}</small></a></li>
         ${hasWhatsapp() ? `<li><a href="${SITE.whatsappUrl}" ${EXT}>${ic('M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.4zM9.5 9.5c.5 2 2 3.5 4 4')}<b>WhatsApp</b><small>Message us directly</small></a></li>` : ''}
       </ul>
       <form class="form" data-contact-form novalidate>
+        <h2 class="form__t">Send us a message</h2>
         <div class="form__grid">
-          <label class="fld"><span>Name <i aria-hidden="true">*</i></span><input name="name" autocomplete="name" required aria-describedby="err-name">${err('name')}</label>
-          <label class="fld"><span>Work email <i aria-hidden="true">*</i></span><input name="email" type="email" autocomplete="email" required aria-describedby="err-email">${err('email')}</label>
-          <label class="fld"><span>Company <small>(optional)</small></span><input name="company" autocomplete="organization"></label>
-          <label class="fld"><span>Industry <i aria-hidden="true">*</i></span><select name="industry" required aria-describedby="err-industry">${options(CONTACT_INDUSTRIES, 'Select your industry')}</select>${err('industry')}</label>
-          <label class="fld fld--full"><span>Phone <small>(optional)</small></span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+          <label class="fld"><span>Full name</span><input name="name" autocomplete="name" required aria-describedby="err-name">${err('name')}</label>
+          <label class="fld"><span>Work email</span><input name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email">${err('email')}</label>
+          <label class="fld fld--full"><span>Company name <small>(optional)</small></span><input name="company" autocomplete="organization"></label>
+          <label class="fld fld--full"><span>What would you like to improve?</span><textarea name="message" rows="4" required aria-describedby="err-message" placeholder="e.g. We retype 200 invoices a month into QuickBooks"></textarea>${err('message')}</label>
         </div>
-        <fieldset class="form__set">
-          <legend class="form__lg">What do you need help with? <small>(optional, pick any)</small></legend>
-          <div class="form__chips">${CONTACT_HELP.map((o) => `<label class="chip"><input type="checkbox" name="help" value="${o}"><span>${o}</span></label>`).join('')}</div>
-        </fieldset>
-        <div class="form__grid">
-          <label class="fld"><span>Starting point</span><select name="start">${options(CONTACT_START, 'Select one (optional)')}</select></label>
-          <label class="fld"><span>Budget</span><select name="budget">${options(BUDGETS, 'Select a range (optional)')}</select></label>
-          <label class="fld fld--full"><span>Timeline</span><select name="timeline">${options(TIMELINES, 'When do you need this? (optional)')}</select></label>
-          <label class="fld fld--full"><span>What’s slowing you down? <i aria-hidden="true">*</i></span><textarea name="message" rows="5" required aria-describedby="err-message" placeholder="e.g. We retype 200 invoices a month into QuickBooks"></textarea>${err('message')}</label>
-        </div>
+        <details class="form__more" data-more>
+          <summary>Add more details <small>(optional)</small></summary>
+          <div class="form__grid">
+            <label class="fld"><span>Industry</span><select name="industry">${options(CONTACT_INDUSTRIES, 'Select one')}</select></label>
+            <label class="fld"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+          </div>
+          <fieldset class="form__set">
+            <legend class="form__lg">What do you need help with?</legend>
+            <div class="form__chips">${CONTACT_HELP.map((o) => `<label class="chip"><input type="checkbox" name="help" value="${o}"><span>${o}</span></label>`).join('')}</div>
+          </fieldset>
+          <div class="form__grid">
+            <label class="fld"><span>Starting point</span><select name="start">${options(CONTACT_START, 'Select one')}</select></label>
+            <label class="fld"><span>Budget</span><select name="budget">${options(BUDGETS, 'Select a range')}</select></label>
+            <label class="fld fld--full"><span>Timeline</span><select name="timeline">${options(TIMELINES, 'When do you need this?')}</select></label>
+          </div>
+        </details>
         <input type="text" name="website" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form__foot">
-          <button class="btn btn--primary" type="submit" data-magnetic><span class="btn__label">Send my problem</span><span class="btn__ic">${arrow()}</span></button>
+          <button class="btn btn--primary" type="submit"><span class="btn__label">Send Message</span><span class="btn__ic">${arrow()}</span></button>
           <p class="form__status" data-form-status role="status" aria-live="polite"></p>
         </div>
-        <p class="form__req"><i aria-hidden="true">*</i> Required. We reply within one business day and only use your details to reply to you. <a href="/privacy">Privacy policy</a></p>
+        <p class="form__req">We reply within one business day and only use your details to reply to you. <a href="/privacy">Privacy policy</a></p>
       </form>
     </div>
   </div>
@@ -174,13 +178,33 @@ export function thankYou() {
     mount: 'basic',
     noindex: true,
     html: pageHero({
-      eyebrow: 'Message sent',
+      label: 'Message sent',
       title: 'Thanks. We’ll reply within one business day.',
       lead: hasBooking()
         ? 'Your message is with us. If you’d rather talk sooner, pick a time for a free 15-minute call.'
         : 'Your message is with us, and a person will read it. While you wait, you can see how we work and what we’ve built.',
       actions: `${hasBooking() ? bookBtn() : btn('See our work', '/work')}${btn('Back to home', '/', 'ghost-light')}`,
     }),
+  };
+}
+
+// Where the booking calendar can return visitors (see src/mounts/booked.js). The page only says a call is
+// booked when the calendar hands over a booking reference.
+export function booked() {
+  return {
+    title: 'Your booking | Techvix',
+    description: 'Return page for the Techvix booking calendar.',
+    theme: 'dark',
+    mount: 'booked',
+    noindex: true,
+    html: `
+<section class="phero phero--dark" data-theme="dark">
+  <div class="phero__inner wrap" aria-live="polite">
+    <h1 class="phero__title" data-booked-title>Check your email for the booking details.</h1>
+    <p class="phero__lead" data-booked-lead>The calendar emails a confirmation as soon as a time is booked. If you don’t have one yet, your time may not be reserved.</p>
+    <div class="phero__actions">${btn('See Techvix TMS', '/work/techvix-tms')}${btn('Back to home', '/', 'ghost-light')}</div>
+  </div>
+</section>`,
   };
 }
 
@@ -209,7 +233,7 @@ export function credits() {
     theme: 'light',
     mount: 'basic',
     html: `
-<section class="inh" data-theme="light"><div class="wrap"><h1 class="inh__t" data-split="hero">Image credits</h1><p class="inh__lead" data-hero-fade>Photography is used under the Unsplash License. Technology logos are trademarks of their respective owners, sourced from the open-source Devicon and Simple Icons projects.</p></div></section>
+<section class="inh" data-theme="light"><div class="wrap"><h1 class="inh__t">Image credits</h1><p class="inh__lead">Photography is used under the Unsplash License. Technology logos are trademarks of their respective owners, sourced from the open-source Devicon and Simple Icons projects.</p></div></section>
 <section class="section"><div class="wrap"><div class="cred">${rows
       .map(([f, n, h]) => `<a class="cred__r" href="https://unsplash.com/photos/${h}" target="_blank" rel="noopener"><img ${srcAttrs(f.startsWith('/') ? f : `/images/${f}.jpg`, '160px')} alt="" loading="lazy"><span><b>${n}</b><small>Unsplash</small></span></a>`)
       .join('')}</div></div></section>`,
@@ -223,11 +247,11 @@ export function notFound() {
     theme: 'dark',
     mount: 'basic',
     html: pageHero({
-      eyebrow: '404',
+      label: '404',
       title: 'This page does not exist. Your problem still does.',
       lead: 'The link may be broken or the page may have moved.',
       slot: 'not-found-hero',
-      actions: `${btn('Back to home', '/')}${btn('Tell Us Your Problem', '/contact', 'ghost-light')}`,
+      actions: `${btn('Back to home', '/')}${btn('Discuss a Project', '/contact', 'ghost-light')}`,
     }),
   };
 }

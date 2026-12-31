@@ -3,7 +3,6 @@
 // All copy is the existing service copy; secondary detail sits in tabs and accordions.
 import {
   btn,
-  eyebrow,
   faq,
   ctaBand,
   arrowRight,
@@ -13,73 +12,12 @@ import { startSmall, serviceLd, faqLd } from "../components/sections.js";
 import { SERVICE_SEO } from "../data/seo.js";
 import { INDUSTRIES } from "../data/industries.js";
 import { buildCards } from "./industry.js";
-import {
-  browser,
-  phone,
-  storefront,
-  checkout,
-  appShell,
-  jobsTable,
-  driverScreen,
-  inbox,
-  approval,
-  auditLog,
-  sources,
-  chat,
-  hub,
-  spreadsheet,
-  codeWin,
-  pipeline,
-  testConsole,
-  tickets,
-  designMorph,
-  uiIcon,
-  productScreen,
-  bizSite,
-  requestsTable,
-} from "../components/visuals.js";
-import {
-  beforeAfter,
-  oldSite,
-  broken,
-  repeatInbox,
-} from "../components/scenes.js";
-import {
-  classifyPanel,
-  retrievePanel,
-  verifyPanel,
-  sentPanel,
-} from "../components/visuals.js";
-import {
-  productPage,
-  cartScene,
-  orderConfirmed,
-  pageExperience,
-  phoneScreens,
-  fieldPain,
-  sheetFan,
-  approvalMails,
-  connectedApp,
-  draftPanel,
-  systemsMap,
-  syncLog,
-  apiDoc,
-  journeyMap,
-  confusingUI,
-  designSystem,
-  qaBoard,
-  incident,
-  envBoard,
-  runbook,
-  infraDiagram,
-  healthPanel,
-  backlog,
-} from "../components/svc-scenes.js";
-import { TECH, techLogo } from "../data/tech.js";
+import { browser, phone, storefront, checkout, appShell, approval, sources, hub, spreadsheet, codeWin, pipeline, uiIcon, productScreen, bizSite, requestsTable } from "../components/visuals.js";
+import { beforeAfter, oldSite } from "../components/scenes.js";
+import { productPage, cartScene, orderConfirmed, sheetFan, approvalMails, connectedApp, systemsMap, syncLog, designSystem, qaBoard, incident, envBoard, infraDiagram, healthPanel } from "../components/svc-scenes.js";
+import { techLogo } from "../data/tech.js";
 import { slotBox, slotTile, hasSlotFile, photoCard } from "../components/image-slot.js";
-import { related } from "./service.js";
-
-const pad = (i) => String(i + 1).padStart(2, "0");
+import { related, techStrip } from "./service.js";
 
 /* ======================== shared sections ======================== */
 function hero(s, c) {
@@ -88,19 +26,19 @@ function hero(s, c) {
   <div class="svh__bg" aria-hidden="true"></div>
   <div class="svh__inner wrap">
     <div class="svh__copy">
-      <p class="sh__crumb mono" data-hero-fade><a href="/services">Services</a> / ${s.num} · ${s.name}</p>
-      <h1 class="svh__t" data-split="hero">${s.headline}</h1>
-      <p class="svh__lead" data-hero-fade>${s.short}</p>
-      <div class="svh__cta" data-hero-fade>${btn("Tell Us Your Problem", `/contact?service=${s.slug}`)}<a class="svh__alt" href="/services">All services ${arrowRight()}</a></div>
+      <p class="sh__crumb"><a href="/services">Services</a> / ${s.name}</p>
+      <h1 class="svh__t">${s.headline}</h1>
+      <p class="svh__lead">${s.short}</p>
+      <div class="svh__cta">${btn("Discuss a Project", `/contact?service=${s.slug}`)}<a class="svh__alt" href="/services">All services ${arrowRight()}</a></div>
     </div>
-    <div class="svh__vis" data-hero-fade><div class="svh__comp hv hv--${c.heroKind}" data-svh>${c.hero()}</div></div>
+    <div class="svh__vis"><div class="svh__comp hv hv--${c.heroKind}">${c.hero()}</div></div>
   </div>
 </section>`;
 }
 
 function problem(s, c) {
   const vis = c.problemBA
-    ? `${beforeAfter(`<div class="spx__scene">${c.problemBA[0]()}</div>`, `<div class="spx__scene spx__scene--after">${c.problemBA[1]()}</div>`, { labelA: c.problemBA[2], labelB: c.problemBA[3], end: 40 })}<p class="wap__hint mono">Drag to compare</p>`
+    ? `${beforeAfter(`<div class="spx__scene">${c.problemBA[0]()}</div>`, `<div class="spx__scene spx__scene--after">${c.problemBA[1]()}</div>`, { labelA: c.problemBA[2], labelB: c.problemBA[3], end: 40 })}<p class="wap__hint">Drag to compare</p>`
     : c.problemPhoto
       ? photoCard(c.problemPhoto, "pcard--spx")
       : `<div class="spx__single">${c.problemScene()}</div>`;
@@ -108,16 +46,15 @@ function problem(s, c) {
 <section class="spx section ${c.problemBA || c.problemPhoto ? "" : "spx--flip"}">
   <div class="wrap spx__wrap">
     <div class="spx__txt">
-      ${eyebrow("Sound familiar?")}
-      <h2 class="spx__t" data-split>The problems we solve.</h2>
-      <p class="spx__lead" data-reveal>${s.intro}</p>
+      <h2 class="spx__t">The problems we solve.</h2>
+      <p class="spx__lead">${s.intro}</p>
       <div class="spx__tabs" data-tabs>
-        <div class="spx__tl" role="tablist"><button role="tab" aria-selected="true" class="on" data-tab="0">The problems</button><button role="tab" aria-selected="false" data-tab="1">When you need it</button></div>
+        <div class="spx__tl" role="tablist" aria-label="Problems and signs"><button type="button" role="tab" aria-selected="true" class="on" data-tab="0">The problems</button><button type="button" role="tab" aria-selected="false" data-tab="1">When you need it</button></div>
         <div class="spx__panel" role="tabpanel" data-tab-panel="0">${faq(s.problems)}</div>
         <div class="spx__panel" role="tabpanel" data-tab-panel="1" hidden><ul class="spx__when">${s.when.map((w) => `<li>${check()}<span>${w}</span></li>`).join("")}</ul></div>
       </div>
     </div>
-    <div class="spx__vis" data-reveal>${vis}</div>
+    <div class="spx__vis">${vis}</div>
   </div>
 </section>`;
 }
@@ -126,10 +63,9 @@ function builds(s, c) {
   return `
 <section class="sbx section sbx--${c.tone === "dark" ? "light" : "dark"}" ${c.tone === "dark" ? "" : 'data-theme="dark"'}>
   <div class="wrap sbx__wrap">
-    <div class="sbx__vis" data-reveal><div class="sbx__comp ${c.buildsPhoto ? "sbx__comp--photo" : `bv bv--${c.buildsKind || c.heroKind}`}">${c.builds()}</div></div>
+    <div class="sbx__vis"><div class="sbx__comp ${c.buildsPhoto ? "sbx__comp--photo" : `bv bv--${c.buildsKind || c.heroKind}`}">${c.builds()}</div></div>
     <div class="sbx__txt">
-      ${eyebrow("What we build", c.tone === "dark" ? "" : "on-dark")}
-      <h2 class="sbx__t" data-split>What we build.</h2>
+      <h2 class="sbx__t">What we build.</h2>
       <div class="sbx__acc">${faq(s.builds)}</div>
     </div>
   </div>
@@ -150,13 +86,12 @@ function process(s, c) {
 <section class="spl section">
   <div class="wrap spl__wrap">
     <div class="spl__txt">
-      ${eyebrow("How it works")}
-      <h2 class="spl__t" data-split>A loop, not a handover.</h2>
-      <ol class="spl__list" data-loop-list>${steps.map(([t, d], i) => `<li class="${i === 0 ? "on" : ""}" data-loop-item><span class="mono">${pad(i)}</span><div><b>${t}</b><p>${d}</p></div></li>`).join("")}</ol>
+      <h2 class="spl__t">A loop, not a handover.</h2>
+      <ol class="spl__list">${steps.map(([t, d], i) => `<li class="on"><div><b>${t}</b><p>${d}</p></div></li>`).join("")}</ol>
     </div>
-    <div class="spl__vis" data-reveal>
-      <svg viewBox="0 0 100 100" class="spl__svg" aria-hidden="true"><circle cx="50" cy="50" r="44" class="spl__ring"/><circle cx="50" cy="50" r="44" class="spl__prog" data-loop-ring/><circle r="2.2" class="spl__dot" data-loop-dot/></svg>
-      ${steps.map(([t], i) => `<span class="spl__node" data-loop-node style="left:${pts[i][0]}%;top:${pts[i][1]}%"><i>${uiIcon(PROC_ICONS[i])}</i>${t}</span>`).join("")}
+    <div class="spl__vis">
+      <svg viewBox="0 0 100 100" class="spl__svg" aria-hidden="true"><circle cx="50" cy="50" r="44" class="spl__ring"/></svg>
+      ${steps.map(([t], i) => `<span class="spl__node" style="left:${pts[i][0]}%;top:${pts[i][1]}%"><i>${uiIcon(PROC_ICONS[i])}</i>${t}</span>`).join("")}
       <div class="spl__core">${s.name}</div>
     </div>
   </div>
@@ -166,10 +101,9 @@ function process(s, c) {
     return `
 <section class="spv section">
   <div class="wrap spv__wrap">
-    <div class="spv__head">${eyebrow("How it works")}<h2 class="spv__t" data-split>How we get from problem to solved.</h2></div>
-    <ol class="spv__list" data-spv>
-      <svg class="spv__svg" viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 0 V100" class="spv__base"/><path d="M2 0 V100" class="spv__prog" data-draw-scrub/></svg>
-      ${steps.map(([t, d], i) => `<li data-reveal><span class="spv__n">${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join("")}
+    <div class="spv__head"><h2 class="spv__t">How we get from problem to solved.</h2></div>
+    <ol class="spv__list">
+      ${steps.map(([t, d], i) => `<li><span class="spv__n">${i + 1}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join("")}
     </ol>
   </div>
 </section>`;
@@ -177,48 +111,28 @@ function process(s, c) {
   return `
 <section class="sph section">
   <div class="wrap">
-    <div class="sph__head">${eyebrow("How it works")}<h2 class="sph__t" data-split>How we get from problem to solved.</h2></div>
+    <div class="sph__head"><h2 class="sph__t">How we get from problem to solved.</h2></div>
     <div class="sph__rail">
-      <svg class="sph__svg" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M60 20 H940" class="sph__base"/><path d="M60 20 H940" class="sph__prog" data-draw-scrub/></svg>
-      <ol class="sph__steps">${steps.map(([t, d], i) => `<li data-reveal><span class="sph__ic">${uiIcon(PROC_ICONS[i])}</span><span class="mono">${pad(i)}</span><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>
+      <ol class="sph__steps">${steps.map(([t, d], i) => `<li><span class="sph__ic">${uiIcon(PROC_ICONS[i])}</span><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>
     </div>
   </div>
 </section>`;
 }
 
-function tech(s) {
-  const set = Array.from(
-    { length: Math.ceil(14 / s.tech.length) },
-    () => s.tech
-  ).flat();
-  const tiles = (hid) =>
-    set
-      .map(
-        (k, j) =>
-          `<span class="eco__tile wat__tile" ${j >= s.tech.length ? "data-eco-dup" : ""} ${hid || j >= s.tech.length ? 'aria-hidden="true"' : ""}><span class="eco__logo">${techLogo(k)}</span><span class="eco__name">${TECH[k].label}</span></span>`
-      )
-      .join("");
-  return `
-<section class="wat" aria-label="Technologies">
-  <div class="wrap wat__head"><p class="mono">Built with</p><p class="wat__line">Chosen for your problem, your team and the systems you already run.</p></div>
-  <div class="eco__lane wat__lane" tabindex="0" aria-label="${s.tech.map((k) => TECH[k].label).join(", ")}">
-    <div class="eco__track" data-wat-track><div class="eco__half">${tiles(false)}</div><div class="eco__half" aria-hidden="true">${tiles(true)}</div></div>
-  </div>
-</section>`;
-}
+const tech = (s) => techStrip(s);
 
 function faqs(s) {
   return `
 <section class="sfq section">
   <div class="wrap sfq__wrap">
-    <div>${eyebrow("FAQ")}<h2 class="sfq__t" data-split>${s.name}: common questions.</h2></div>
+    <div><h2 class="sfq__t">${s.name}: common questions.</h2></div>
     ${faq(s.faqs)}
   </div>
 </section>`;
 }
 
 const caseHead = (title, tone = "on-dark") =>
-  `<div class="cp__head">${eyebrow("Real-world use case", tone)}<h2 class="cp__t" data-split>${title}</h2></div>`;
+  `<div class="cp__head"><h2 class="cp__t">${title}</h2></div>`;
 
 /* ======================== centrepieces ======================== */
 const CENTER = {
@@ -246,15 +160,14 @@ const CENTER = {
     ];
     return `
 <section class="jr" data-theme="dark" data-jr>
-  <div class="jr__pin" data-jr-pin>
+  <div class="jr__pin">
     <div class="wrap jr__top">
       ${caseHead("An outdated site, rebuilt into a full customer journey.")}
-      <ol class="jr__steps">${frames.map(([t], i) => `<li class="${i === 0 ? "on" : ""}" data-jr-step><span class="mono">${pad(i)}</span>${t}</li>`).join("")}</ol>
+      <ol class="jr__steps">${frames.map(([t], i) => `<li class="${i === 0 ? "on" : ""}"><button type="button" data-jr-step>${t}</button></li>`).join("")}</ol>
     </div>
-    <div class="jr__rail" data-jr-rail>
-      <div class="jr__track" data-jr-track>${frames.map(([t, v], i) => `<figure class="jr__f" data-jr-f><div class="jr__v">${v}</div><figcaption><span class="mono">${pad(i)}</span>${t}</figcaption></figure>`).join("")}</div>
+    <div class="jr__rail" data-jr-rail data-drag-rail tabindex="0" role="group" aria-label="The rebuilt site, screen by screen">
+      <div class="jr__track" data-jr-track>${frames.map(([t, v], i) => `<figure class="jr__f" data-jr-f><div class="jr__v">${v}</div><figcaption>${t}</figcaption></figure>`).join("")}</div>
     </div>
-    <div class="jr__px" data-jr-px data-state="old">${pageExperience()}</div>
   </div>
 </section>`;
   },
@@ -271,62 +184,7 @@ const CENTER = {
 <section class="maw section" data-theme="dark">
   <div class="wrap">
     <div class="maw__head">${caseHead("Apps for customers, members and teams.")}</div>
-    <div class="maw__grid">${kinds.map(([id, t, d]) => `<article class="maw__c" data-reveal>${photoCard(id, "pcard--maw")}<h3>${t}</h3><p>${d}</p></article>`).join("")}</div>
-  </div>
-</section>`;
-  },
-
-  // Mobile: a big phone, the job advancing screen by screen (retired from the Mobile page; kept for reuse)
-  phoneFlow: () => {
-    const steps = [
-      [
-        "Notification",
-        "A new job arrives as a push notification.",
-        driverScreen("jobs"),
-      ],
-      [
-        "Task",
-        "The driver checks what must happen before leaving.",
-        phoneScreens.task(),
-      ],
-      [
-        "Route",
-        "Pickup and destination open as a route.",
-        phoneScreens.route(),
-      ],
-      [
-        "Update status",
-        "One tap keeps dispatch informed, even from the road.",
-        phoneScreens.status(),
-      ],
-      [
-        "Capture proof",
-        "Photos and a signature, captured offline if needed.",
-        driverScreen("pod"),
-      ],
-      [
-        "Sync",
-        "Everything syncs with the office when signal returns.",
-        phoneScreens.sync(),
-      ],
-    ];
-    const cap = (i) =>
-      `<li class="pf__c ${i === 0 ? "on" : ""}" data-pf-cap><span class="mono">${pad(i)}</span><b>${steps[i][0]}</b><p>${steps[i][1]}</p></li>`;
-    return `
-<section class="pf" data-theme="dark" data-pf>
-  <div class="pf__pin" data-pf-pin>
-    <div class="wrap">
-      ${caseHead("A driver completing a job, away from a desk.")}
-      <div class="pf__stage">
-        <ol class="pf__col pf__col--l">${[0, 2, 4].map(cap).join("")}</ol>
-        <div class="pf__phone">
-          <svg class="pf__route" viewBox="0 0 200 600" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0 C20 120 180 220 100 320 S40 520 100 600" data-pf-route/></svg>
-          ${phone(`<div class="pf__screens">${steps.map(([, , sc], i) => `<div class="pf__s ${i === 0 ? "on" : ""}" data-pf-screen>${sc}</div>`).join("")}</div>`)}
-        </div>
-        <ol class="pf__col pf__col--r">${[1, 3, 5].map(cap).join("")}</ol>
-      </div>
-      <div class="pf__swipe" aria-hidden="true">${steps.map(([t, d, sc], i) => `<figure class="pf__sw"><div class="pf__swp">${phone(sc)}</div><figcaption><span class="mono">${pad(i)}</span><b>${t}</b><p>${d}</p></figcaption></figure>`).join("")}</div>
-    </div>
+    <div class="maw__grid">${kinds.map(([id, t, d]) => `<article class="maw__c">${photoCard(id, "pcard--maw")}<h3>${t}</h3><p>${d}</p></article>`).join("")}</div>
   </div>
 </section>`;
   },
@@ -347,15 +205,14 @@ const CENTER = {
       ],
     ];
     return `
-<section class="cxs section" data-cx>
-  <div class="cx__pin" data-cx-pin>
-    <div class="wrap cx__wrap">
+<section class="cxs section">
+  <div>
+    <div class="wrap cx__wrap" data-steps="custom_software" data-step="0">
       <div class="cx__txt">
         ${caseHead("An operations team replacing spreadsheets and manual steps.", "")}
-        <ol class="cx__list">${stages.map(([t, d], i) => `<li class="${i === 0 ? "on" : ""}" data-cx-item><span class="mono">${pad(i)}</span><div><b>${t}</b><p>${d}</p></div></li>`).join("")}</ol>
-        <div class="cx__dots" aria-hidden="true">${stages.map((_, i) => `<i class="${i === 0 ? "on" : ""}" data-cx-dot></i>`).join("")}</div>
+        <ol class="cx__list" data-rail>${stages.map(([t, d], i) => `<li class="${i === 0 ? "on" : ""}"><button type="button" data-go="${i}"${i ? "" : ' aria-current="step"'}><b>${t}</b><span>${d}</span></button></li>`).join("")}</ol>
       </div>
-      <div class="cx" data-cx-canvas data-stage="0">
+      <div class="cx" data-stage="0">
         ${sheetFan()}
         <svg class="cx__links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M22 58 L50 40 L78 58"/></svg>
         <span class="cx__badge">Same customer · 3 versions</span>
@@ -371,45 +228,23 @@ const CENTER = {
   // AI: a vertical workflow graph with a human checkpoint, and the screen for each node
   aiGraph: () => {
     const steps = [
-      ["Message", "A customer email arrives.", inbox()],
-      ["Classify", "Intent, priority and owner.", classifyPanel()],
-      [
-        "Retrieve",
-        "Relevant passages from approved documents.",
-        retrievePanel(),
-      ],
-      ["Verify", "Sources, versions and confidence checked.", verifyPanel()],
-      ["Draft", "A reply is drafted from the sources.", draftPanel()],
-      ["Approve", "A person approves, edits or rejects.", approval()],
-      ["Send", "Sent in the original thread.", sentPanel()],
-      ["Audit", "Every step is logged.", auditLog()],
+      ["Message", "A customer email arrives."],
+      ["Classify", "Intent, priority and owner."],
+      ["Retrieve", "Relevant passages from approved documents."],
+      ["Verify", "Sources, versions and confidence checked."],
+      ["Draft", "A reply is drafted from the sources."],
+      ["Approve", "A person approves, edits or rejects."],
+      ["Send", "Sent in the original thread."],
+      ["Audit", "Every step is logged."],
     ];
-    const ys = [6, 18.5, 31, 43.5, 56, 68.5, 81, 93.5];
-    const xs = [30, 70, 30, 70, 30, 70, 30, 70];
-    const d = ys
-      .map((y, i) =>
-        i === 0
-          ? `M${xs[i]} ${y}`
-          : `C${xs[i - 1]} ${y - 6} ${xs[i]} ${ys[i - 1] + 6} ${xs[i]} ${y}`
-      )
-      .join(" ");
     return `
-<section class="ag" data-theme="dark" data-ag>
-  <div class="ag__pin" data-ag-pin>
-    <div class="wrap ag__wrap">
-      <div class="ag__left">
-        ${caseHead("A support team handling repetitive requests, with a person in control.")}
-        <div class="ag__graph">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="ag__svg" aria-hidden="true"><path d="${d}" class="ag__base"/><path d="${d}" class="ag__prog" id="ag-path" data-ag-line/></svg>
-          ${steps.map(([t], i) => `<span class="ag__n ${t === "Approve" ? "ag__n--human" : ""} ${i === 0 ? "on" : ""}" data-ag-node style="left:${xs[i]}%;top:${ys[i]}%"><i>${pad(i)}</i>${t}${t === "Approve" ? "<em>Human in the loop</em>" : ""}</span>`).join("")}
-          <span class="ag__pk" data-ag-pk></span>
-        </div>
-      </div>
-      <div class="ag__right ag__right--photo">
-        ${photoCard("ai-human-in-the-loop", "pcard--ag", "A support specialist reviewing an AI-drafted reply")}
-        <div class="ag__chips">${steps.map(([t, dsc], i) => `<div class="ag__screen ag__chip ${i === 0 ? "on" : ""}" data-ag-screen><p class="ag__cap"><span class="mono">${pad(i)}</span><b>${t}</b>${dsc}</p></div>`).join("")}</div>
-      </div>
+<section class="ag section" data-theme="dark">
+  <div class="wrap ag__wrap">
+    <div class="ag__left">
+      ${caseHead("A support team handling repetitive requests, with a person in control.")}
+      ${photoCard("ai-human-in-the-loop", "pcard--ag", "A support specialist reviewing an AI-drafted reply")}
     </div>
+    <ol class="ag__list">${steps.map(([t, dsc]) => `<li class="${t === "Approve" ? "ag__human" : ""}"><b>${t}</b><span>${dsc}</span></li>`).join("")}</ol>
   </div>
 </section>`;
   },
@@ -423,7 +258,7 @@ const CENTER = {
       ${syncLog()}
       <button class="smx__replay" type="button" data-smx-replay>${uiIcon("bolt")} Replay the sync</button>
     </div>
-    <div class="smx__map" data-reveal>${systemsMap()}</div>
+    <div class="smx__map">${systemsMap()}</div>
   </div>
 </section>`,
 
@@ -437,15 +272,15 @@ const CENTER = {
       ["Responsive states", "The same product on every screen."],
     ];
     return `
-<section class="ux section" data-ux>
-  <div class="ux__pin" data-ux-pin>
+<section class="ux section">
+  <div data-steps="ui_ux" data-step="0">
     <div class="wrap">
       ${caseHead("Turning a confusing workflow into a usable product.", "")}
-      <div class="ux__tabs" role="tablist">${stages.map(([t], i) => `<button class="ux__tab ${i === 0 ? "on" : ""}" role="tab" aria-selected="${i === 0}" data-ux-tab="${i}"><span class="mono">${pad(i)}</span>${t}</button>`).join("")}</div>
-      <div class="ux__frame ux__frame--photo" data-ux-frame data-stage="0">
+      <ol class="ux__tabs" data-rail>${stages.map(([t], i) => `<li><button type="button" class="ux__tab" data-go="${i}"${i ? "" : ' aria-current="step"'}>${t}</button></li>`).join("")}</ol>
+      <div class="ux__frame ux__frame--photo" data-stage="0">
         ${["uiux-workflow-design", "uiux-wireframes", "uiux-prototype-review", "uiux-design-review", "uiux-responsive-states"].map((id, i) => `<div class="ux__l ux__l--${i}">${photoCard(id, "pcard--fill")}</div>`).join("")}
       </div>
-      <p class="ux__cap" data-ux-cap>${stages.map(([t, d], i) => `<span class="${i === 0 ? "on" : ""}">${d}</span>`).join("")}</p>
+      <p class="ux__cap" aria-live="polite">${stages.map(([t, d], i) => `<span class="${i === 0 ? "on" : ""}" data-panel="${i}">${d}</span>`).join("")}</p>
     </div>
   </div>
 </section>`;
@@ -467,18 +302,18 @@ const CENTER = {
   <div class="wrap rx__wrap">
     <div class="rx__txt">
       ${caseHead("Catching a critical issue before it reaches production.", "")}
-      <ol class="rx__list">${steps.map((t, i) => `<li data-rx-item><span class="rx__s"></span><span class="mono">${pad(i)}</span>${t}</li>`).join("")}</ol>
-      <button class="smx__replay smx__replay--light" type="button" data-rx-replay>${uiIcon("bolt")} Run it again</button>
+      <ol class="rx__list">${steps.map((t) => `<li data-rx-item><span class="rx__s"></span>${t}</li>`).join("")}</ol>
+      <button class="smx__replay smx__replay--light" type="button" data-rx-replay>${uiIcon("bolt")} Run the release</button>
     </div>
-    <div class="rx__board" data-reveal>${qaBoard()}</div>
+    <div class="rx__board">${qaBoard()}</div>
   </div>
 </section>`;
   },
 
   // DevOps: one release travelling through environments, then watched in production
   deploy: () => `
-<section class="dx" data-theme="dark" data-dx>
-  <div class="dx__pin" data-dx-pin>
+<section class="dx section" data-theme="dark">
+  <div data-steps="deploy" data-step="0">
     <div class="wrap">
       ${caseHead("Shipping updates safely, again and again.")}
       ${envBoard()}
@@ -488,8 +323,8 @@ const CENTER = {
 
   // Support: a live health panel walking through one incident
   health: () => `
-<section class="hx section" data-hx>
-  <div class="wrap">
+<section class="hx section">
+  <div class="wrap" data-steps="health" data-step="0">
     ${caseHead("Keeping a live platform stable, and better every month.", "")}
     ${healthPanel()}
   </div>
@@ -636,9 +471,8 @@ function legacyLink() {
   return `
 <section class="sbox section">
   <div class="wrap">
-    <div class="sbox__card" data-reveal>
+    <div class="sbox__card">
       <div>
-        ${eyebrow("Legacy modernization")}
         <h2 class="sbox__t">Still running on Microsoft Access or VB6?</h2>
         <p class="sbox__sub">We rebuild old Access, VB6 and early .NET applications as modern, secure .NET web apps, keeping the business rules your team depends on.</p>
       </div>
