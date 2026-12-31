@@ -45,3 +45,11 @@ Thumbs.db
 src/data/image-manifest.js
 # generated responsive image copies (scripts/image-variants.mjs, rebuilt on dev and build)
 public/_v/
+
+# automated tests
+test-results/
+playwright-report/
+dist-test/
+
+# before/after pictures for the reports (14 MB, kept on this computer only)
+docs/screenshots/

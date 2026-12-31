@@ -3,7 +3,7 @@ import { btn, bookBtn, sectionHead, arrowRight } from './ui.js';
 import { slotImg, srcAttrs, industrySlot } from './image-slot.js';
 import { browser, phone, adminScreen, driverScreen } from './visuals.js';
 import { INDUSTRIES, industryIcon } from '../data/industries.js';
-import { SITE, EXT, founderPhotoSrc } from '../config/site.js';
+import { SITE, EXT, mailto, founderPhotoSrc } from '../config/site.js';
 
 /* ---------------- Who we help: trucking first, the other industries as a plain list ---------------- */
 export function whoWeHelp() {
@@ -49,7 +49,7 @@ export function startSmall({ compact = false, id = 'start-small' } = {}) {
         <h3>${t}</h3>
         <p class="start__d">${d}</p>
         <p class="start__price"><small>Price</small>${price}</p>
-        ${href === 'book' ? bookBtn(label, 'primary', 'btn--sm') : btn(label, href, 'dark', '').replace('btn--dark"', 'btn--dark btn--sm"')}
+        ${href === 'book' ? bookBtn({ label, cls: 'btn--sm' }) : btn(label, href, 'dark', '').replace('btn--dark"', 'btn--dark btn--sm"')}
       </li>`
       ).join('')}
     </ol>
@@ -71,7 +71,7 @@ export function tmsBlock() {
 <section class="tms section" id="product" data-theme="dark">
   <div class="wrap tms__wrap" data-steps="tms_screens" data-step="0">
     <div class="tms__copy">
-      <h2 class="tms__t">Techvix TMS AI, our own trucking software</h2>
+      <h2 class="tms__t">Techvix TMS&nbsp;AI, our own trucking software</h2>
       <p class="tms__p">A Trucking Management System for the office and an app for the driver, working from the same load. These are its screens, with demo data.</p>
       <ol class="tms__list" data-rail>
         ${TMS_VIEWS.map(([t, d], i) => `<li class="${i ? '' : 'on'}"><button type="button" data-go="${i}"${i ? '' : ' aria-current="step"'}>${t}</button><p>${d}</p></li>`).join('')}
@@ -91,18 +91,19 @@ export function founder({ headingLevel = 2, id = 'founder' } = {}) {
   return `
 <section class="fdr section" id="${id}">
   <div class="wrap fdr__wrap">
-    <figure class="fdr__photo"><img ${srcAttrs(founderPhotoSrc(), '(max-width: 760px) 240px, 400px')} alt="Muhammad Usman, founder of Techvix" width="400" height="400" loading="lazy" decoding="async"></figure>
+    <figure class="fdr__photo"><img ${srcAttrs(founderPhotoSrc(), '(max-width: 760px) 240px, 400px')} alt="Usman Ihsan, founder of Techvix" width="400" height="400" loading="lazy" decoding="async"><figcaption><b>Usman Ihsan</b>Founder, Techvix</figcaption></figure>
     <div class="fdr__copy">
-      <${h} class="fdr__t">The person behind Techvix</${h}>
+      <${h} class="fdr__t">Work directly with the people building your software.</${h}>
       <div class="fdr__txt">
-        <p>Hi, I’m Muhammad Usman, founder of Techvix. I’m a full-stack .NET and AI developer, and I started Techvix after building software for logistics and ecommerce businesses and seeing the same thing everywhere: talented people losing hours to work a computer should do.</p>
-        <p>We start with your problem, not with technology. You’ll talk directly to me, get plain-English updates every week, and see working software early.</p>
+        <p>I’m a full-stack .NET and AI developer. I started Techvix after building software for logistics and ecommerce businesses and seeing the same thing everywhere: talented people losing hours to work a computer should do.</p>
+        <p>You talk to me from the first call, get a plain-English update every week, and see working software early.</p>
         <p>Our engineers are in Pakistan and plan their hours to overlap with your business day, so you get answers from the people doing the work, at offshore rates.</p>
       </div>
       <p class="fdr__facts">.NET · Angular · Flutter · AI integration · Azure &amp; AWS · Builder of Techvix TMS</p>
       <div class="fdr__actions">
-        ${bookBtn(undefined, 'dark')}
+        ${bookBtn({ variant: 'dark' })}
         <a class="link" href="${SITE.linkedinUrl}" ${EXT}>Connect on LinkedIn ${arrowRight()}</a>
+        <a class="link" href="${mailto}">${SITE.email}</a>
       </div>
     </div>
   </div>

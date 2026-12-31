@@ -40,7 +40,7 @@ export const oldSite = () => `
   <div class="old__nav"><u>Home</u> | <u>About Us</u> | <u>Services</u> | <u>Products</u> | <u>Contact</u></div>
   <div class="old__body">
     <div class="old__side"><b>Quick Links</b><u>Brochure (PDF)</u><u>Price list 2019</u><u>Guestbook</u></div>
-    <div class="old__main"><h4>About Our Company</h4><p>We are a leading provider of quality solutions. Please call us for more information about our products and services. Best viewed in 1024x768.</p><div class="old__img">image failed to load</div><span class="old__btn">CLICK HERE</span></div>
+    <div class="old__main"><b>About Our Company</b><p>We are a leading provider of quality solutions. Please call us for more information about our products and services. Best viewed in 1024x768.</p><div class="old__img">image failed to load</div><span class="old__btn">CLICK HERE</span></div>
   </div>
   <div class="old__foot">© 2014 · Last updated: unknown</div>
 </div>`;

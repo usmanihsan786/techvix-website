@@ -2,7 +2,8 @@ import { SERVICES } from '../data/services.js';
 import { slotImg, srcAttrs } from './image-slot.js';
 import { megaMenu, mobileServices } from './mega.js';
 import { socialIcons } from './social-icons.js';
-import { SITE, EXT, mailto, bookAttrs, hasWhatsapp } from '../config/site.js';
+import { SITE, EXT, mailto, hasWhatsapp } from '../config/site.js';
+import { BOOKINGS, bookAttrs, bookingType } from '../config/booking.js';
 import { INDUSTRIES } from '../data/industries.js';
 
 export const arrow = (cls = '') =>
@@ -38,13 +39,14 @@ export const frameSlot = (id, alt, cls = '') =>
 
 const chev = `<svg viewBox="0 0 12 12" class="nav__chev" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 
-// Booking button: opens the calendar in a new tab. about = what the visitor wants to see (makes it a demo request).
-export const BOOK_LABEL = 'Book a Free 15-Minute Call';
-export const bookBtn = (label = BOOK_LABEL, variant = 'primary', cls = '', about = '') =>
-  `<a class="btn btn--${variant} ${cls}" ${bookAttrs(about)}><span class="btn__label">${label}</span><span class="btn__ic">${arrow()}</span></a>`;
-export const demoBtn = (label, about, variant = 'primary', cls = '') => bookBtn(label, variant, cls, about);
+// Booking button: opens the calendar in a new tab. type = which conversation it is (src/config/booking.js);
+// without a label it uses that type's own.
+export const bookBtn = ({ type = 'call', label = BOOKINGS[bookingType(type)].label, variant = 'primary', cls = '', attrs = '' } = {}) =>
+  `<a class="btn btn--${variant} ${cls}" ${bookAttrs(type)} ${attrs}><span class="btn__label">${label}</span><span class="btn__ic">${arrow()}</span></a>`;
+// The header, menu and footer buttons follow the page: data-book-chrome lets the router update them.
+const chromeBtn = (type, size, cls = '') => bookBtn({ type, label: BOOKINGS[bookingType(type)][size], cls, attrs: `data-book-chrome="${size}"` });
 
-export function nav() {
+export function nav({ booking = 'call' } = {}) {
   return `
 <header class="nav" data-nav>
   <div class="nav__inner">
@@ -72,11 +74,11 @@ export function nav() {
       <a href="/insights" class="nav__link" data-nav-link="insights">Insights</a>
       <a href="/contact" class="nav__link" data-nav-link="contact">Contact</a>
     </nav>
-    ${bookBtn('Book a Free Call', 'primary', 'nav__cta btn--sm')}
+    ${chromeBtn(booking, 'short', 'nav__cta btn--sm')}
     <button type="button" class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-burger><span></span><span></span></button>
   </div>
 </header>
-<div class="mmenu" id="mobile-menu" data-mmenu aria-hidden="true" inert>
+<div class="mmenu" id="mobile-menu" data-mmenu role="region" aria-label="Menu" aria-hidden="true" inert>
   <div class="mmenu__inner">
     <nav class="mmenu__links" aria-label="Mobile">
       <div class="macc" data-macc>
@@ -93,12 +95,12 @@ export function nav() {
       <a href="/insights">Insights</a>
       <a href="/contact">Contact</a>
     </nav>
-    ${bookBtn()}
+    ${chromeBtn(booking, 'label')}
   </div>
 </div>`;
 }
 
-export function footer() {
+export function footer({ booking = 'call' } = {}) {
   return `
 <footer class="footer">
   <div class="footer__top wrap">
@@ -110,7 +112,7 @@ export function footer() {
         ${hasWhatsapp() ? `<li><a href="${SITE.whatsappUrl}" ${EXT}>WhatsApp</a></li>` : ''}
         <li><a href="${SITE.linkedinUrl}" ${EXT}>Founder on LinkedIn</a></li>
       </ul>
-      ${bookBtn()}
+      ${chromeBtn(booking, 'label')}
       ${socialIcons()}
     </div>
     <div class="footer__cols">
@@ -159,15 +161,15 @@ export function faq(items, tone = '') {
 }
 
 // Final call to action (closing band on every page). slot: the image slot for its background.
-export function ctaBand({ title = 'What’s slowing your business down?', lead = 'Tell us in plain words. You’ll get an honest answer, even if the answer is that you don’t need us.', slot, primary = '', secondary } = {}) {
+export function ctaBand({ type = 'call', title = 'What’s slowing your business down?', lead = 'Tell us in plain words. You’ll get an honest answer, even if the answer is that you don’t need us.', slot, primary = '', secondary } = {}) {
   return `
-<section class="cta" data-theme="dark">
+<section class="cta" data-theme="dark" data-final-cta>
   <div class="cta__bg">${slotImg(slot, { attrs: 'loading="lazy"' })}</div>
   <div class="cta__inner wrap">
     <h2 class="cta__title">${title}</h2>
     <p class="cta__lead">${lead}</p>
     <div class="cta__actions">
-      ${primary || bookBtn()}
+      ${primary || bookBtn({ type })}
       ${secondary ?? btn('Discuss a Project', '/contact', 'ghost-light')}
     </div>
   </div>

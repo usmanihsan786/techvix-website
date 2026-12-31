@@ -23,7 +23,7 @@
 
 /* ---------- POD demo ---------- */
 .podd { color: var(--ink); display: grid; gap: 14px; }
-.podd__panes { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: 12px; }
+.podd__panes { position: relative; display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: 12px; }
 .podd__pane { background: #fff; border-radius: var(--r-lg); overflow: hidden; display: grid; grid-template-rows: auto auto 1fr; align-content: start; }
 .podsec .podd__pane { box-shadow: 0 0 0 1px var(--line-2); }
 .podd__pane--office { grid-template-rows: auto 1fr; }
@@ -43,7 +43,6 @@
 .podd__only { display: grid; gap: 6px; align-content: start; }
 .podd__only > p:not(.podd__say) { color: var(--ink-2); }
 .podd__only > b { display: flex; align-items: center; gap: 8px; }
-.podd__only--ok > b { color: #0d6b45; }
 .podd__only ul { display: grid; gap: 12px; }
 .podd__chk { display: grid; grid-template-columns: 26px 1fr; gap: 12px; }
 .podd__chk > i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--grey-3); color: #fff; }
@@ -67,6 +66,28 @@
 .podd__play { flex: none; min-width: 132px; min-height: 44px; padding: 8px 16px; border-radius: var(--r-md); font-weight: 700; font-size: 15px; box-shadow: inset 0 0 0 1.5px rgba(7,24,47,.5); transition: background-color .16s ease, transform .16s var(--ease-out); }
 [data-theme='dark'] .podd__play { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.55); }
 
+/* the last state: one confirmation across both screens, in the space they already take, so nothing jumps */
+.podd__done.podd__only { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: 0; border-radius: var(--r-lg); overflow: hidden; background: #fff; align-content: stretch; }
+.podsec .podd__done { box-shadow: 0 0 0 1px var(--line-2); }
+html:not(.js) .podd__done { display: none; }
+.podd__thumb { position: relative; display: grid; place-items: center; padding: 24px; background: #dfe5ee; overflow: hidden; }
+.podd__thumb .podd__paper { width: min(100%, 300px); font-size: 14px; padding: 20px; gap: 9px; }
+.podd__thumb .podd__paper p { padding-top: 9px; }
+.podd__thumb > i { position: absolute; right: 18px; bottom: 18px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #137a50; color: #fff; box-shadow: 0 0 0 5px #dfe5ee; transform: scale(.8); opacity: 0; transition: transform .24s var(--ease-out) .08s, opacity .16s ease .08s; }
+.podd__done.on .podd__thumb > i { transform: none; opacity: 1; }
+.podd__thumb > i .ic { width: 32px; height: 32px; }
+.podd__result { display: grid; align-content: center; gap: 8px; padding: clamp(16px, 2.2vw, 28px); line-height: 1.45; }
+.podd__ref { color: var(--muted); font-size: 14px; font-weight: 600; }
+.podd__ok { font-size: clamp(22px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+.podd__asnew, .podd__asis { color: var(--ink-2); font-size: 15px; }
+.podd__asis, .podd[data-as-is] .podd__asnew { display: none; }
+.podd[data-as-is] .podd__asis { display: block; }
+.podd__result .podd__acts { margin-top: 10px; }
+.podd__result .btn { min-height: 44px; padding: 8px 16px; font-size: 15px; }
+/* the panes keep their size but leave the screen: the confirmation has replaced them */
+.js .podd[data-step='5'] .podd__pane { visibility: hidden; }
+.podd[data-step='5'] .podd__play { visibility: hidden; }
+
 /* compact: the rail is six bars, and the caption names the current one */
 .podd--compact .rail { margin-bottom: -14px; gap: 6px; grid-auto-flow: column; grid-template-columns: none; }
 .podd--compact .rail button { min-height: 28px; padding: 0; border-top-width: 4px; }
@@ -78,11 +99,22 @@
   .podd__panes { grid-template-columns: 1fr; gap: 0; }
   .podd__pane { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .18s ease; }
   .podd:is([data-step='0'], [data-step='3']) .podd__pane--driver,
-  .podd:is([data-step='1'], [data-step='2'], [data-step='4'], [data-step='5']) .podd__pane--office { visibility: visible; opacity: 1; }
+  .podd:is([data-step='1'], [data-step='2'], [data-step='4']) .podd__pane--office { visibility: visible; opacity: 1; }
   .podd:is([data-step='0'], [data-step='3']) .podd__pane--office .podd__only,
-  .podd:is([data-step='1'], [data-step='2'], [data-step='4'], [data-step='5']) .podd__pane--driver .podd__only { visibility: hidden; }
+  .podd:is([data-step='1'], [data-step='2'], [data-step='4']) .podd__pane--driver .podd__only { visibility: hidden; }
   .podd__foot { flex-direction: column; align-items: stretch; }
   .podd__acts .podd__btn { flex: 1 1 auto; }
+  .podd__done.podd__only { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .podd__thumb { padding: 14px; }
+  .podd__thumb .podd__paper { font-size: 11px; padding: 10px 14px; gap: 3px; width: 220px; }
+  .podd__thumb .podd__paper > b { font-size: 13px; }
+  .podd__thumb .podd__paper p { padding-top: 3px; }
+  .podd__thumb > i { width: 44px; height: 44px; right: 14px; bottom: 12px; }
+  .podd__thumb > i .ic { width: 26px; height: 26px; }
+  .podd__result { padding: 14px 16px 16px; gap: 4px; }
+  .podd__ok { font-size: 22px; }
+  .podd__result .podd__acts { margin-top: 8px; }
+  .podd__result .podd__acts > * { flex: 1 1 100%; justify-content: center; }
 }
 .podsec { background: #fff; }
 .podsec__more { margin-top: 24px; }
@@ -104,15 +136,19 @@
 .podp__app p:not(.concept) { color: var(--text-d); font-size: var(--lead); }
 .podp__shots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 210px); gap: 20px; align-items: center; --ui: 7px; }
 .podp__shots > * { width: 100%; }
-.podp__note { grid-column: 2; }
 .podp__human { display: grid; gap: 16px; font-size: var(--lead); color: var(--ink-2); max-width: 60ch; }
 .podp--faq { border-top: 1px solid var(--line); }
 .podp--end .wrap { display: grid; gap: 20px; justify-items: start; }
 .podp--end p { color: var(--text-d); font-size: var(--lead); }
 @media (max-width: 900px) {
   .podp__two, .podp__app, .podp__steps { grid-template-columns: 1fr; }
-  .podp__note { grid-column: auto; }
-  .podp__shots { grid-template-columns: minmax(0, 1fr) minmax(0, 34%); gap: 12px; }
+}
+/* phones: one readable screen at a time instead of two shrunken ones */
+@media (max-width: 640px) {
+  .podp__shots { grid-template-columns: 1fr; gap: 20px; }
+  .podp__web { overflow: hidden; border-radius: var(--r-md); }
+  .podp__web > * { width: 190%; }
+  .podp__shots > .podp__phone { width: min(100%, 250px); margin-inline: auto; }
 }
 /* ad landing pages: logo and one booking button on top, legal links only below */
 [data-chrome='lean'] :is(.nav__links, .nav__burger, .footer__cols, .footer__giant, .footer__brand .btn, .footer__txt) { display: none; }

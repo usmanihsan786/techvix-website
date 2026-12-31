@@ -2,7 +2,8 @@
 // Routes: /apps, /apps/:app/privacy, /apps/:app/delete-account
 
 import { APPS, findApp } from '../data/apps.js';
-import { SITE, ANALYTICS, mailto, hasBooking } from '../config/site.js';
+import { SITE, ANALYTICS, mailto } from '../config/site.js';
+import { hasBooking } from '../config/booking.js';
 
 const UPDATED = 'December 31, 2026'; // change when the privacy policy or terms change
 
@@ -135,7 +136,7 @@ export function privacy() {
   // described only while the tool is really switched on (src/config/site.js)
   const tools = [
     ANALYTICS.ga4Id && '<b>Google Analytics</b>, to see which pages are visited and how people find us',
-    ANALYTICS.metaPixelId && '<b>Meta Pixel</b>, to measure our Facebook and Instagram ads',
+    ANALYTICS.metaPixelId && '<b>Meta Pixel</b>, to measure our Facebook and Instagram ads. If you accept, Meta may also be told that a form was sent or a call was booked; any email or phone number is scrambled (hashed) first',
     ANALYTICS.clarityId && '<b>Microsoft Clarity</b>, to see how pages are used (clicks and scrolling)',
   ].filter(Boolean);
   return page({
@@ -148,9 +149,9 @@ export function privacy() {
 
   <h2>1. What we collect</h2>
   ${list([
-    '<b>What you send us.</b> The contact form asks for your name, email and message. Company, phone, industry, budget, timeline and the other choices are optional. If you email us, we receive what you write.',
+    '<b>What you send us.</b> The contact form asks for your name, email and message; company, phone, industry, budget, timeline and the other choices are optional. The demo video request asks for your name, email and fleet size; phone is optional. If you email us, we receive what you write.',
     '<b>Technical data.</b> Our hosting provider processes standard request data, such as IP address, browser type and the page requested, to deliver the site and keep it secure.',
-    '<b>How you found us.</b> If you arrive from an ad or a tagged link, your browser remembers the campaign name until you close the tab. We receive it only if you send the form or open our booking calendar.',
+    '<b>How you found us.</b> If you arrive from an ad or a tagged link, your browser remembers the campaign name, the page you landed on and the ad’s click ID until you close the tab. We receive them only if you send a form. The booking calendar gets the campaign name, and the click ID only if you accepted cookies.',
   ])}
   <p>Please don’t send passwords, card numbers or confidential records through the form.</p>
 
@@ -162,7 +163,7 @@ export function privacy() {
 
   <h2>4. Who processes it</h2>
   ${list([
-    '<b>Web3Forms</b> delivers contact form messages to our inbox.',
+    '<b>Web3Forms</b> delivers form messages to our inbox.',
     '<b>Vercel</b> hosts the website.',
     'Our email provider stores the messages we receive.',
     ...(hasBooking() ? ['<b>Cal.com</b> runs our booking calendar and handles the details you enter when you schedule a call.'] : []),

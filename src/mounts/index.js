@@ -1,4 +1,5 @@
 // Page behaviour, loaded per page so a visitor only downloads what the page they are on needs.
+import { fitHeroStage } from '../components/home-hero.js';
 import { stepper } from './steps.js';
 import { signal } from '../motion/common.js';
 import { POD_STATES } from '../data/pod-states.js';
@@ -40,15 +41,7 @@ function problems(root) {
 function fitStage(root) {
   const stage = $(root, '[data-stage="640x600"]');
   if (!stage) return;
-  const fit = () => {
-    const box = stage.parentElement;
-    // phones and tablets: also fit the height left over under the text, so the whole picture is visible
-    const tall = matchMedia('(max-width: 1023px)').matches ? Math.max(box.clientHeight, 210) / 600 : Infinity;
-    const s = Math.min(1.25, box.clientWidth / 640, tall);
-    stage.firstElementChild.style.transform = `scale(${s})`;
-    stage.style.height = `${600 * s}px`;
-    stage.style.width = `${640 * s}px`;
-  };
+  const fit = () => fitHeroStage(stage);
   fit();
   const ro = new ResizeObserver(() => requestAnimationFrame(fit));
   ro.observe(stage.parentElement);
@@ -78,17 +71,28 @@ function article(root) {
   sync();
 }
 
+// Product landing pages: the demo, plus whichever of the lead form, film and sticky button the page has.
+function product(root) {
+  steps(root);
+  return Promise.all([
+    $(root, '[data-demo-form]') && import('./demo-request.js').then((m) => m.mountDemoRequest(root)),
+    $(root, '[data-app-video]') && import('./app-video.js').then((m) => m.mountAppVideo(root)),
+    $(root, '[data-sticky-cta]') && import('./sticky-cta.js').then((m) => m.mountStickyCta(root)),
+  ]);
+}
+
 export const MOUNTS = {
   home: (root) => {
-    fitStage(root);
     problems(root);
     steps(root);
+    fitStage(root);
     return import('./hero-carousel.js').then((m) => root.querySelector('[data-rp]') && m.mountHeroCarousel(root));
   },
   insights,
   article,
   agency: (root) => import('./solutions.js').then((m) => m.mountAgency(root)),
   service: (root) => import('./services.js').then((m) => m.mountService(root)),
+  product,
   contact: (root) => import('./contact.js').then((m) => m.mountContact(root)),
   booked: (root) => import('./booked.js').then((m) => m.mountBooked(root)),
 };

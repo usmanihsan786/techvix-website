@@ -17,18 +17,20 @@ import './styles/service-photos.css';
 import './styles/update-2026.css';
 import './styles/steps.css';
 import './styles/pod.css';
+import './styles/product.css';
 import './styles/mobile.css';
 import './styles/home-sections.css';
 import './styles/home-classic.css';
 import './styles/home-phone.css';
+import './styles/selected-work.css';
 
 import { mountCommon } from './motion/common.js';
 import { mountPageBehaviour } from './mounts/index.js';
-import { captureUtm, withUtm } from './lib/attribution.js';
+import { captureUtm, withAttribution } from './lib/attribution.js';
+import { BOOKINGS, bookAttrs, bookingType } from './config/booking.js';
 import { scrubBookingUrl } from './mounts/booked.js';
-import { initAnalytics, trackPage, track } from './analytics.js';
+import { initAnalytics, trackPage, track, adsConsent } from './analytics.js';
 
-document.documentElement.classList.add('js');
 const app = document.getElementById('app');
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -72,12 +74,26 @@ async function renderPage(pathname) {
   return { page, apply: () => { $('#main').innerHTML = page.html; setMeta(page, SITE_URL + page.path); } };
 }
 
-function mountPage({ theme, chrome, mount, path }) {
+function mountPage({ theme, chrome, mount, path, booking }) {
   const main = $('#main');
   main.dataset.pageTheme = theme;
   updateNavState({ theme, chrome, path });
+  updateChromeBooking(booking);
   mountCommon(main);
   mountPageBehaviour(mount, main);
+}
+
+// The booking buttons around the page ask for the conversation this page is about (src/config/booking.js).
+function updateChromeBooking(booking) {
+  const type = bookingType(booking);
+  const tmp = document.createElement('template');
+  tmp.innerHTML = `<a ${bookAttrs(type)}></a>`;
+  const { href } = tmp.content.firstElementChild;
+  $$('[data-book-chrome]').forEach((a) => {
+    a.href = href;
+    a.dataset.book = type;
+    $('.btn__label', a).textContent = BOOKINGS[type][a.dataset.bookChrome];
+  });
 }
 
 /* ---------------- navigation ---------------- */
@@ -258,8 +274,8 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest?.('a[href]');
   if (!a || e.defaultPrevented) return;
   if (a.dataset.book) {
-    a.href = withUtm(a.href);
-    track(a.dataset.book === 'demo' ? 'click_book_demo' : 'click_book_call', { page: location.pathname });
+    a.href = withAttribution(a.href, { page: location.pathname, consent: adsConsent() });
+    track('booking_click', { item: a.dataset.book, page: location.pathname });
   }
   if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0 || !isInternal(a)) return;
   e.preventDefault();
@@ -284,7 +300,7 @@ scrubBookingUrl();
   // reuse the prerendered page when it was generated for this address (or is the prerendered 404)
   if (d.prerendered === here || d.prerendered === '404') {
     setupNav();
-    mountPage({ theme: d.pageTheme, chrome: d.pageChrome, mount: d.pageMount, path: here });
+    mountPage({ theme: d.pageTheme, chrome: d.pageChrome, mount: d.pageMount, path: here, booking: d.pageBooking });
   } else {
     const { nav, footer } = await loadSite();
     app.innerHTML = `${nav()}<main id="main"></main>${footer()}`;

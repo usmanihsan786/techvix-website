@@ -1,0 +1,122 @@
+/* =====================================================================
+   Product landing pages: Techvix TMS AI, the driver app film, "Want to see it first?", fleet pricing and the
+   phone booking button
+   ===================================================================== */
+
+/* ---------- /work/techvix-tms ---------- */
+.tmsp__hero { padding: clamp(104px, 10vw, 148px) 0 clamp(40px, 5vw, 72px); overflow: clip; }
+.tmsp__heroin { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 16px clamp(28px, 4vw, 64px); align-items: center; }
+.tmsp__heroin > .concept { grid-column: 2; }
+.tmsp__hero .hero__title { font-size: clamp(34px, 3.6vw, 54px); }
+.tmsp__stage { position: relative; padding: 0 9% 5% 0; --ui: clamp(6px, .72vw, 9.5px); }
+.tmsp__phone { position: absolute; right: 0; bottom: 0; width: 23%; }
+.tmsp__shot > * { width: 100%; }
+.tmsp__part { background: #fff; }
+.tmsp__part + .tmsp__part { padding-top: 0; }
+.tmsp__two { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 88px); align-items: center; --ui: clamp(6px, .7vw, 9px); }
+.tmsp__part--flip .tmsp__copy { order: 2; }
+.tmsp__part--flip .tmsp__two { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+.tmsp__copy { display: grid; gap: 18px; }
+.tmsp__copy > p { font-size: var(--lead); color: var(--ink-2); max-width: 52ch; }
+.tmsp__copy li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line-2); font-weight: 600; }
+.tmsp__copy li .ic { flex: none; width: 20px; height: 20px; margin-top: 3px; color: var(--blue-ink); }
+.tmsp__phones { display: grid; grid-template-columns: repeat(2, minmax(0, 250px)); justify-content: center; gap: clamp(16px, 3vw, 40px); padding: clamp(20px, 3vw, 44px); border-radius: var(--r-xl); background: var(--grey-2); }
+.tmsp__phones > :last-child { margin-top: 36px; }
+.tmsp__stack { margin-top: 28px; color: var(--muted); max-width: 70ch; }
+@media (max-width: 900px) {
+  .tmsp__heroin, .tmsp__two, .tmsp__part--flip .tmsp__two { grid-template-columns: 1fr; }
+  .tmsp__heroin > .concept { grid-column: auto; }
+  .tmsp__part--flip .tmsp__copy { order: 0; }
+}
+@media (max-width: 640px) {
+  .tmsp__hero { padding-top: 92px; }
+  /* one readable screen: the driver app first, the office screens follow as their own sections */
+  .tmsp__stage { padding: 0; display: grid; justify-items: center; }
+  .tmsp__stage .tmsp__web { display: none; }
+  .tmsp__phone { position: static; width: min(78%, 270px); }
+  .tmsp__part .tmsp__two > .tmsp__shot { overflow: hidden; border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--line-2); }
+  .tmsp__part .tmsp__two > .tmsp__shot > * { width: 190%; }
+  .tmsp__phones { gap: 12px; padding: 16px 12px; }
+  .tmsp__phones > :last-child { margin-top: 20px; }
+}
+
+/* ---------- driver app film ---------- */
+.avid { background: var(--grey); }
+.avid__in { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: clamp(24px, 4vw, 72px); align-items: center; }
+.avid__copy { display: grid; gap: 16px; }
+.avid__copy > p { font-size: var(--lead); color: var(--ink-2); }
+.avid__text { border-block: 1px solid var(--line-2); }
+.avid__text summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 700; color: var(--blue-ink); }
+.avid__text ol { display: grid; gap: 10px; padding-bottom: 18px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.avid__frame { aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: #e9eefc; box-shadow: 0 0 0 1px var(--line-2); }
+.avid__frame > * { width: 100%; height: 100%; }
+.avid__frame video { background: #07182f; object-fit: contain; }
+.avid__play { position: relative; display: block; }
+.avid__play img { width: 100%; height: 100%; object-fit: cover; }
+.avid__tall { display: none; }
+.avid__btn { position: absolute; left: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 20px 8px 14px; border-radius: var(--r-md); background: var(--blue-fill); color: #fff; font-weight: 700; transition: background-color .16s ease, transform .16s var(--ease-out); }
+.avid__btn svg { width: 24px; height: 24px; }
+.avid__btn small { font-size: 14px; font-weight: 500; }
+.avid__play:active .avid__btn { transform: scale(var(--press)); }
+.avid__play:focus-visible { outline-offset: -5px; }
+@media (hover: hover) and (pointer: fine) { .avid__play:hover .avid__btn { background: var(--blue-d); } }
+.avid__err { display: grid; place-items: center; padding: 24px; text-align: center; font-weight: 600; }
+@media (max-width: 900px) { .avid__in { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .avid__frame { aspect-ratio: 9 / 16; width: min(100%, 330px); margin-inline: auto; }
+  .avid__wide { display: none; }
+  .avid__tall { display: block; }
+  .avid__btn { left: 50%; bottom: 24px; translate: -50% 0; white-space: nowrap; }
+}
+
+/* ---------- "Want to see it first?" ---------- */
+.dreq { background: var(--grey); border-top: 1px solid var(--line); }
+.dreq__in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 88px); align-items: start; }
+.dreq__copy { display: grid; gap: 14px; }
+.dreq__copy > p { font-size: var(--lead); color: var(--ink-2); max-width: 44ch; }
+.dreq__copy > .dreq__next { font-size: 16px; color: var(--muted); }
+.dreq__form { padding: clamp(20px, 2.6vw, 36px); gap: 20px; box-shadow: 0 0 0 1px var(--line-2); }
+@media (max-width: 900px) { .dreq__in { grid-template-columns: 1fr; } }
+
+/* ---------- forms: shared details ---------- */
+.form__grid { align-items: start; gap: 18px 16px; }
+.fld input, .fld select, .fld textarea { min-height: 52px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px rgba(7,24,47,.5); background: #fff; transition: box-shadow .16s ease; }
+.fld :is(input, select, textarea):focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+.fld.is-error :is(input, select, textarea) { box-shadow: inset 0 0 0 2px #b3261e; }
+.fld ::placeholder { color: var(--muted); opacity: 1; }
+.fld span small { font-weight: 500; color: var(--muted); }
+.form__foot .btn[aria-disabled='true'] { opacity: .65; cursor: progress; }
+.form__status:empty { display: none; }
+.form__status.is-ok, .form__status.is-error { flex: 1 1 240px; padding: 12px 14px; border-radius: var(--r-sm); line-height: 1.45; }
+.form__status.is-ok { background: #e6f4ed; }
+.form__status.is-error { background: #fdeceb; }
+.form__req a { color: var(--blue-ink); text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 560px) { .form__foot .btn { width: 100%; justify-content: center; } }
+
+/* ---------- /pricing: our own product ---------- */
+.ptms__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 88px); align-items: center; }
+.ptms__copy { display: grid; gap: 18px; justify-items: start; }
+.ptms__copy > p { color: var(--text-d); font-size: var(--lead); max-width: 48ch; }
+.ptms__copy > .ptms__note { font-size: 15px; }
+.ptms__which { margin: 0; }
+.ptms__which div { display: grid; grid-template-columns: 10.5em 1fr; gap: 6px 20px; padding: 16px 0; border-top: 1px solid var(--line-d2); }
+.ptms__which div:last-child { border-bottom: 1px solid var(--line-d2); }
+.ptms__which div dt { font-weight: 700; font-size: 18px; line-height: 1.35; }
+.ptms__which dd { margin: 0; color: var(--text-d); }
+.ptms__which b { display: block; color: #fff; }
+@media (max-width: 900px) { .ptms__in { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .ptms__which div { grid-template-columns: 1fr; padding: 12px 0; } .ptms__which div dt { font-size: 17px !important; } }
+
+/* ---------- founder ---------- */
+.fdr__photo figcaption { display: grid; margin-top: 14px; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.fdr__photo figcaption b { color: var(--ink); font-size: 18px; }
+
+/* ---------- phone booking button ---------- */
+.stick { display: none; }
+@media (max-width: 767px) {
+  .stick { display: block; position: fixed; inset: auto 0 0; z-index: 400; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px)); background: #fff; box-shadow: 0 -1px 0 var(--line-2); visibility: hidden; opacity: 0; transition: opacity .16s ease, visibility 0s .16s; }
+  .stick.is-on { visibility: visible; opacity: 1; transition: opacity .2s var(--ease-out); }
+  .stick .btn { width: 100%; min-height: 52px; justify-content: center; }
+  /* keyboard users: a focused link is never left underneath the bar */
+  html:has(.stick) { scroll-padding-bottom: 84px; }
+}

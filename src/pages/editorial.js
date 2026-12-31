@@ -1,5 +1,7 @@
 import { btn, bookBtn, ctaBand, arrowRight, arrow, pageHero } from '../components/ui.js';
-import { SITE, EXT, mailto, bookAttrs, hasBooking, hasWhatsapp, founderPhotoSrc } from '../config/site.js';
+import { SITE, EXT, mailto, hasWhatsapp, founderPhotoSrc } from '../config/site.js';
+import { bookAttrs, hasBooking } from '../config/booking.js';
+import { fieldErr as err, honeypot } from '../components/lead-form.js';
 import { slotImg, slotFile, srcAttrs } from '../components/image-slot.js';
 import { INSIGHT_COVER_ALT } from '../data/image-alt.js';
 import { INSIGHTS, insightBySlug } from '../data/insights.js';
@@ -47,7 +49,7 @@ const articleLd = (a) => ({
   headline: a.title,
   description: a.seoDesc || a.dek,
   ...(slotFile(`insight-${a.slug}`) ? { image: SITE.url + slotFile(`insight-${a.slug}`).split('?')[0] } : {}),
-  author: { '@type': 'Person', name: 'Muhammad Usman', url: SITE.linkedinUrl },
+  author: { '@type': 'Person', name: 'Usman Ihsan', url: SITE.linkedinUrl },
   publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
   mainEntityOfPage: `${SITE.url}/insights/${a.slug}`,
 });
@@ -70,7 +72,7 @@ export function article({ slug }) {
     <p class="mono art__crumb"><a href="/insights">Insights</a> / ${a.category}</p>
     <h1 class="art__t">${a.title}</h1>
     <p class="art__dek">${a.dek}</p>
-    <div class="art__meta"><a class="art__by" href="${SITE.linkedinUrl}" ${EXT}><img ${srcAttrs(founderPhotoSrc(), '36px')} alt="" width="36" height="36">Muhammad Usman, founder</a><span>·</span><span>${a.read}</span></div>
+    <div class="art__meta"><a class="art__by" href="${SITE.linkedinUrl}" ${EXT}><img ${srcAttrs(founderPhotoSrc(), '36px')} alt="" width="36" height="36">Usman Ihsan, founder</a><span>·</span><span>${a.read}</span></div>
   </header>
   <figure class="art__img wrap">${slotImg(`insight-${a.slug}`, { alt: INSIGHT_COVER_ALT[a.slug] || '', attrs: '' })}</figure>
   <div class="art__wrap wrap">
@@ -106,7 +108,6 @@ const TIMELINES = ['As soon as possible', 'Within 1–3 months', '3–6 months',
 
 const ic = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const options = (list, placeholder) => `<option value="">${placeholder}</option>${list.map((o) => `<option>${o}</option>`).join('')}`;
-const err = (name) => `<small class="fld__err" id="err-${name}" data-err="${name}"></small>`;
 
 export function contact() {
   return {
@@ -133,19 +134,19 @@ export function contact() {
         <li><a href="${mailto}">${ic('M3 6h18v12H3zM3 7l9 6 9-6')}<b>Email</b><small>${SITE.email}</small></a></li>
         ${hasWhatsapp() ? `<li><a href="${SITE.whatsappUrl}" ${EXT}>${ic('M5 19l1.2-3.6A7.5 7.5 0 1 1 9 18.4zM9.5 9.5c.5 2 2 3.5 4 4')}<b>WhatsApp</b><small>Message us directly</small></a></li>` : ''}
       </ul>
-      <form class="form" data-contact-form novalidate>
-        <h2 class="form__t">Send us a message</h2>
+      <form class="form" data-contact-form novalidate aria-labelledby="contact-form-t">
+        <h2 class="form__t" id="contact-form-t">Send us a message</h2>
         <div class="form__grid">
-          <label class="fld"><span>Full name</span><input name="name" autocomplete="name" required aria-describedby="err-name">${err('name')}</label>
-          <label class="fld"><span>Work email</span><input name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email">${err('email')}</label>
-          <label class="fld fld--full"><span>Company name <small>(optional)</small></span><input name="company" autocomplete="organization"></label>
-          <label class="fld fld--full"><span>What would you like to improve?</span><textarea name="message" rows="4" required aria-describedby="err-message" placeholder="e.g. We retype 200 invoices a month into QuickBooks"></textarea>${err('message')}</label>
+          <label class="fld"><span>Full name</span><input name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="100" required aria-describedby="err-name">${err('name')}</label>
+          <label class="fld"><span>Work email</span><input name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" maxlength="160" required aria-describedby="err-email">${err('email')}</label>
+          <label class="fld fld--full"><span>Company name <small>(optional)</small></span><input name="company" autocomplete="organization" enterkeyhint="next" maxlength="160"></label>
+          <label class="fld fld--full"><span>What would you like to improve?</span><textarea name="message" rows="4" maxlength="5000" required aria-describedby="err-message" placeholder="e.g. We retype 200 invoices a month into QuickBooks"></textarea>${err('message')}</label>
         </div>
         <details class="form__more" data-more>
           <summary>Add more details <small>(optional)</small></summary>
           <div class="form__grid">
             <label class="fld"><span>Industry</span><select name="industry">${options(CONTACT_INDUSTRIES, 'Select one')}</select></label>
-            <label class="fld"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+            <label class="fld"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" aria-describedby="err-phone">${err('phone')}</label>
           </div>
           <fieldset class="form__set">
             <legend class="form__lg">What do you need help with?</legend>
@@ -157,10 +158,10 @@ export function contact() {
             <label class="fld fld--full"><span>Timeline</span><select name="timeline">${options(TIMELINES, 'When do you need this?')}</select></label>
           </div>
         </details>
-        <input type="text" name="website" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        ${honeypot}
         <div class="form__foot">
           <button class="btn btn--primary" type="submit"><span class="btn__label">Send Message</span><span class="btn__ic">${arrow()}</span></button>
-          <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+          <p class="form__status" data-form-status role="status"></p>
         </div>
         <p class="form__req">We reply within one business day and only use your details to reply to you. <a href="/privacy">Privacy policy</a></p>
       </form>

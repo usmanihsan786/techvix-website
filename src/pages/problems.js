@@ -64,7 +64,7 @@ ${pageHero({
         <h2 class="sbox__t">Don’t see your problem here?</h2>
         <p class="sbox__sub">If your team does it by hand more than once a week, we can probably automate it.</p>
       </div>
-      <div class="sbox__actions">${btn('Tell us about it', '/contact')}${bookBtn('Book a Free 15-Minute Call', 'ghost')}</div>
+      <div class="sbox__actions">${btn('Tell us about it', '/contact')}${bookBtn({ variant: 'ghost' })}</div>
     </div>
   </div>
 </section>

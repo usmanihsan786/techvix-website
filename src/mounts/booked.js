@@ -10,7 +10,7 @@ export function mountBooked(root) {
   root.querySelector('[data-booked-lead]').textContent = 'The calendar has confirmed your time and emailed you the details, including the link to join.';
   const key = `techvix_booked_${ref}`;
   try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch { /* storage blocked */ }
-  track('booking_confirmed', { method: 'calendar' });
+  track('schedule', { item: 'demo call' }, { id: `schedule_${ref}` }); // same ID as api/cal-webhook.js
 }
 
 // Runs before any analytics can load: keeps the reference and drops the visitor's name, email and times

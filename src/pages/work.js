@@ -1,9 +1,9 @@
-import { btn, bookBtn, demoBtn, sectionHead, pageHero, ctaBand, arrowRight, check } from '../components/ui.js';
+import { btn, bookBtn, pageHero, ctaBand, arrowRight, check } from '../components/ui.js';
 import { slotImg } from '../components/image-slot.js';
 import { browser, phone, adminScreen, driverScreen, inbox, approval, auditLog, sources, chat, flowLine } from '../components/visuals.js';
 import { WORK, workBySlug, workImg } from '../data/work.js';
 import { productStory } from '../components/story.js';
-import { podDemo } from '../components/pod-demo.js';
+import { tmsPage } from './techvix-tms.js';
 import { techChip, techTile } from '../data/tech.js';
 
 function bigVisual(w) {
@@ -82,48 +82,25 @@ ${ctaBand({ slot: 'work-cta' })}`,
   };
 }
 
-// Proof of delivery, the part of Techvix TMS that carriers ask about first
-const podSection = () => `
-<section class="podsec section" id="pod">
-  <div class="wrap">
-    ${sectionHead({ title: 'Catch document problems while the driver is still at the dock.', lead: 'AI checks every POD for a blurry image and missing information. If something looks wrong, the office is alerted, decides, and can ask for a new photo.' })}
-    ${podDemo({ id: 'pod-demo' })}
-    <p class="podsec__more"><a class="link" href="/pod-verification">More about POD verification ${arrowRight()}</a></p>
-  </div>
-</section>`;
-
 export function caseStudy({ slug }) {
   const w = workBySlug(slug);
   if (!w) return null;
+  if (w.slug === 'techvix-tms') return tmsPage(w);
   const other = WORK.find((x) => x.slug !== w.slug);
-  const isTms = w.slug === 'techvix-tms';
-  const demo = () => demoBtn('Book a Free 15-Minute Demo', 'Techvix TMS AI', 'primary');
-  const screens =
-    w.slug === 'techvix-tms'
-      ? [
-          ['Office app · Dashboard', browser('Techvix TMS · Dashboard', adminScreen()), 'wide'],
-          ['Office app · Shipments', browser('Techvix TMS · Shipments', adminScreen('shipments')), 'wide'],
-          ['Office app · Drivers', browser('Techvix TMS · Drivers', adminScreen('drivers')), 'wide'],
-          ['Driver app · My jobs', phone(driverScreen('jobs')), 'phone'],
-          ['Driver app · Route stops', phone(driverScreen('stops')), 'phone'],
-          ['Driver app · Arrive and depart', phone(driverScreen('arrive')), 'phone'],
-          ['Driver app · Proof of delivery', phone(driverScreen('pod')), 'phone'],
-          ['Driver app · Load documents', phone(driverScreen('docs')), 'phone'],
-          ['Driver app · Sign in', phone(driverScreen('login')), 'phone'],
-        ]
-      : [
-          ['Email UI · Classified inbox', `<div class="ui gl__pad">${inbox()}</div>`, ''],
-          ['Approval UI · Draft with sources', `<div class="ui gl__pad">${approval()}</div>`, ''],
-          ['Chat UI · Grounded answers', `<div class="ui gl__pad">${chat()}</div>`, ''],
-          ['Document sources', `<div class="ui gl__pad">${sources()}</div>`, ''],
-          ['Audit log', `<div class="ui gl__pad">${auditLog()}</div>`, ''],
-        ];
+  const screens = [
+    ['Email UI · Classified inbox', `<div class="ui gl__pad">${inbox()}</div>`, ''],
+    ['Approval UI · Draft with sources', `<div class="ui gl__pad">${approval()}</div>`, ''],
+    ['Chat UI · Grounded answers', `<div class="ui gl__pad">${chat()}</div>`, ''],
+    ['Document sources', `<div class="ui gl__pad">${sources()}</div>`, ''],
+    ['Audit log', `<div class="ui gl__pad">${auditLog()}</div>`, ''],
+  ];
   return {
-    title: isTms ? 'Techvix TMS AI: Trucking Management System & Driver App' : `${w.name} case study | Techvix`,
+    title: `${w.name} case study | Techvix`,
     crumb: w.name,
     description: w.seoDesc,
     theme: 'dark',
     mount: 'case',
+    booking: 'custom',
     html: `
 <section class="csh" data-theme="dark">
   <div class="csh__bg">${slotImg(`work-${workImg(w)}-hero`, { attrs: ' fetchpriority="high"' })}</div>
@@ -131,12 +108,11 @@ export function caseStudy({ slug }) {
     <p class="csh__crumb"><a href="/work">Work</a> / ${w.name}</p>
     <h1 class="csh__t">${w.heading || w.name}</h1>
     <p class="csh__lead">${w.title}</p>
-    <div class="csh__actions">${isTms ? `${demo()}${btn('See the Workflow', '#workflow', 'ghost-light')}` : `${bookBtn()}${btn('See the Workflow', '#workflow', 'ghost-light')}`}</div>
+    <div class="csh__actions">${bookBtn({ type: 'custom' })}${btn('See the Workflow', '#workflow', 'ghost-light')}</div>
     <p class="csh__type">${w.label} for ${w.industry.toLowerCase()}</p>
   </div>
 </section>
 
-${isTms ? productStory(w, { lead: 'Follow a load through six steps. Pick any step, or play them in order.' }) + podSection() : ''}
 <section class="csx section">
   <div class="wrap csx__wrap">
     <div class="csx__main">
@@ -147,19 +123,19 @@ ${isTms ? productStory(w, { lead: 'Follow a load through six steps. Pick any ste
   </div>
 </section>
 
-${isTms ? '' : productStory(w)}
+${productStory(w)}
 
 <section class="csx section">
   <div class="wrap csx__wrap">
     <div class="csx__main">
-      <h2 class="csx__t">${isTms ? 'What’s in the system' : 'What we designed'}</h2>
+      <h2 class="csx__t">What we designed</h2>
       <div class="csx__mods">${w.modules.map(([t, d]) => `<div class="csx__mod"><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
     </div>
   </div>
 </section>
 
 <section class="gal gal--cs section">
-  <div class="wrap"><h2 class="csx__t">${isTms ? 'Screens from the office and driver apps' : 'Concept screens'}</h2><p class="concept concept--ink">${isTms ? 'Product screens with demo data' : 'Concept preview · sample data'}</p></div>
+  <div class="wrap"><h2 class="csx__t">Concept screens</h2><p class="concept concept--ink">Concept preview · sample data</p></div>
   <div class="gal__rail" data-drag-rail tabindex="0" role="group" aria-label="Product screens, scroll sideways to see more">
     ${screens.map(([t, v, k]) => `<figure class="gal__item gal__item--${k || 'std'}"><div class="gal__vis">${v}</div><figcaption>${t}</figcaption></figure>`).join('')}
   </div>
@@ -169,7 +145,7 @@ ${isTms ? '' : productStory(w)}
   <div class="wrap csx__wrap">
     <div class="csx__main">
       <h2 class="csx__t">What the system is built to change.</h2>
-      <p class="csx__note">${isTms ? 'Techvix TMS is our own product. These are its design goals, not measured client results.' : 'This is a Techvix concept. These are its design goals, not measured client results.'}</p>
+      <p class="csx__note">This is a Techvix concept. These are its design goals, not measured client results.</p>
       <ul class="csx__out">${w.outcomes.map((o) => `<li>${check()}${o}</li>`).join('')}</ul>
     </div>
   </div>
@@ -187,6 +163,6 @@ ${isTms ? '' : productStory(w)}
     <span class="csnext__t">${other.name} ${arrowRight()}</span>
   </a>
 </section>
-${ctaBand({ title: isTms ? 'See it with your own loads in mind.' : 'Have a problem like this?', lead: 'Tell us how it works today. We will show you what could change.', slot: `work-${workImg(w)}-cta`, primary: isTms ? demo() : '' })}`,
+${ctaBand({ title: 'Have a problem like this?', lead: 'Tell us how it works today. We will show you what could change.', slot: `work-${workImg(w)}-cta`, type: 'custom' })}`,
   };
 }

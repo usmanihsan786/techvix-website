@@ -1,6 +1,6 @@
 # Techvix website
 
-Built to Solve. Marketing site for Techvix: Vite and vanilla ES modules, no animation library.
+Built to Solve. Marketing site for Techvix: Vite and vanilla ES modules. GSAP is used by the homepage carousel only.
 
 ## Run
 
@@ -9,6 +9,7 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # vite build + prerender every route to static HTML in dist/
 npm run preview    # serve dist/ on http://localhost:4173
+npm test           # build + Playwright in Chromium, Firefox and WebKit (first time: npx playwright install)
 ```
 
 ## Configuration (build-time env vars)
@@ -16,12 +17,14 @@ npm run preview    # serve dist/ on http://localhost:4173
 | Variable | Purpose |
 | --- | --- |
 | `VITE_WEB3FORMS_KEY` | Overrides the contact form key in `src/config/site.js`. Use a throwaway value when testing. |
-| `VITE_GA4_ID`, `VITE_META_PIXEL_ID`, `VITE_CLARITY_ID` | Analytics. Each stays off until it is set, and loads only after the visitor accepts. See `docs/meta-ads-readiness.md`. |
+| `VITE_GA4_ID`, `VITE_META_PIXEL_ID`, `VITE_CLARITY_ID` | Analytics. Each stays off until it is set, and loads only after the visitor accepts. See `docs/META_TRACKING_SETUP.md`. |
+| `VITE_CAL_TMS_URL`, `VITE_CAL_POD_URL`, `VITE_CAL_CUSTOM_URL` | Optional calendars per kind of conversation. |
+| Server only: `META_CAPI_TOKEN`, `CAL_WEBHOOK_SECRET`, `RESEND_API_KEY`, … | Used by the functions in `/api`. All optional; see `.env.example`. |
 | `SITE_URL` | Production origin, e.g. `https://techvix.com`. Used for `dist/sitemap.xml` and `dist/robots.txt` (defaults to `https://techvix.us`). |
 
 ## Contact values and placeholders
 
-Booking link, WhatsApp, email, LinkedIn and founder photo live in `src/config/site.js`. `{{WHATSAPP_URL}}` still needs a real value; WhatsApp links stay hidden until then. The founder photo is `public/brand/founder.webp`.
+Booking buttons live in `src/config/booking.js`. The booking link, WhatsApp, email, LinkedIn and founder photo live in `src/config/site.js`. `{{WHATSAPP_URL}}` still needs a real value; WhatsApp links stay hidden until then. The founder photo is `public/brand/founder.webp`.
 
 ## Structure
 
@@ -34,6 +37,8 @@ src/
   motion/      shared: before/after slider, drag-to-scroll rails, reduced-motion check
   lib/         campaign attribution (utm_* kept for the visit)
   styles/      base, components, visuals, home, pages
+api/           server functions on Vercel: lead (form check), cal-webhook (confirmed bookings)
+tests/         Playwright suite; outside addresses are blocked, so tests send nothing
 scripts/prerender.mjs  writes dist/<route>/index.html for every route
 public/brand   official Techvix logo files (web-sized; originals in brand-source/)
 public/images  photography (Unsplash License, credited at /credits)
@@ -44,7 +49,7 @@ Routes: `/`, `/services`, `/services/<10 slugs>`, `/industries/<4 slugs>`, `/pro
 
 ## Deploying
 
-Any static host works. Serve `dist/`, and fall back to `/404.html` for unknown paths (the client router also renders the correct page if a host falls back to `index.html`).
+Built for Vercel: the functions in `/api` need it. On a plain static host the forms still work through Web3Forms. Serve `dist/`, and fall back to `/404.html` for unknown paths (the client router also renders the correct page if a host falls back to `index.html`).
 
 ## Content rules
 

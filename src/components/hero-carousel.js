@@ -2,7 +2,7 @@
 // interactive proof-of-delivery demo, slides 3-8 the six capability campaigns. Each campaign has its own
 // composition, product UI and photograph slot; its short story is a timeline in src/mounts/hero-stories.js.
 // Without JavaScript the first slide shows.
-import { btn, demoBtn, check } from './ui.js';
+import { btn, bookBtn, check } from './ui.js';
 import { podDemo } from './pod-demo.js';
 import { srcAttrs } from './image-slot.js';
 import { browser, phone, adminScreen, driverScreen } from './visuals.js';
@@ -42,7 +42,7 @@ function pod() {
       ${kick(2, 'Proof of delivery · Techvix TMS')}
       <h2 class="hpod__h">${L('Software that takes')}${L('paperwork off')}${L('your team’s plate.')}</h2>
       <p class="hpod__p cmp-fade">AI checks each delivery photo for blur and missing details. Your office decides, and the driver fixes it at the dock.</p>
-      <div class="hpod__acts">${demoBtn('Book a demo', 'POD verification')}${btn('See how it works', '/pod-verification', 'ghost-light')}</div>
+      <div class="hpod__acts">${bookBtn({ type: 'pod', label: 'Book a demo' })}${btn('See how it works', '/pod-verification', 'ghost-light')}</div>
     </div>
     <div class="hpod__demo">${podDemo({ id: 'pod-demo', size: 'compact' })}</div>
   </div>`;
@@ -329,7 +329,7 @@ export function heroCarousel(heroHtml) {
       <div class="hxs hxs--hero is-active" data-slide="0" role="group" aria-roledescription="slide" aria-label="1 of ${n}: ${HERO_SLIDES[0].label}">${heroHtml}</div>
       ${RP_PANELS.map(
         (p, i) => `
-      <article class="rpp cmp cmp--${p.key} rpp--${p.tone}" data-slide="${i + 1}" data-rpp="${i}" data-cmp="${p.key}" role="group" aria-roledescription="slide" aria-label="${i + 2} of ${n}: ${p.label}" ${inert(i + 1)}>${p.build()}</article>`
+      <div class="rpp cmp cmp--${p.key} rpp--${p.tone}" data-slide="${i + 1}" data-rpp="${i}" data-cmp="${p.key}" role="group" aria-roledescription="slide" aria-label="${i + 2} of ${n}: ${p.label}" ${inert(i + 1)}>${p.build()}</div>`
       ).join('')}
     </div>
     <div class="hx__ctl" role="group" aria-label="Hero slideshow controls" data-hx-ctl>

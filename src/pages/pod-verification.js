@@ -1,12 +1,14 @@
 // /pod-verification: landing page for trucking ads. One subject, one action (book a demo), short header and
 // footer. Every claim describes the workflow itself; add numbers or quotes only once they are real.
-import { btn, demoBtn, faq, check } from '../components/ui.js';
+import { btn, bookBtn, faq, check } from '../components/ui.js';
 import { faqLd } from '../components/sections.js';
 import { podDemo } from '../components/pod-demo.js';
+import { demoRequest } from '../components/lead-form.js';
+import { stickyCta } from '../components/sticky-cta.js';
 import { browser, phone, adminScreen, driverScreen } from '../components/visuals.js';
+import { SITE } from '../config/site.js';
 
-const ABOUT = 'POD verification for my fleet';
-const book = (variant = 'primary') => demoBtn('Book a Free 15-Minute Demo', ABOUT, variant);
+const book = () => bookBtn({ type: 'pod' });
 
 const PROBLEMS = [
   'A driver uploads a photo of the POD that nobody can read.',
@@ -35,15 +37,25 @@ export default function podVerification() {
     crumb: 'POD Verification',
     theme: 'dark',
     chrome: 'lean',
-    mount: 'steps',
-    jsonLd: [faqLd(FAQS)],
+    mount: 'product',
+    booking: 'pod',
+    ogImage: '/brand/og-pod.jpg',
+    jsonLd: [faqLd(FAQS), {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'Proof of delivery verification for trucking companies',
+      description: 'Techvix checks proof-of-delivery documents for blurry images and missing information. A person in the office makes every decision.',
+      url: `${SITE.url}/pod-verification`,
+      provider: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+      areaServed: { '@type': 'Country', name: 'United States' },
+    }],
     html: `
 <section class="hero hero--pod" data-theme="dark">
   <div class="hero__inner wrap">
     <div class="hero__copy">
       <h1 class="hero__title">Catch Blurry PODs Before Your Driver Leaves the Dock.</h1>
-      <p class="hero__body">Techvix checks delivery documents for blurry images and missing information, so your office can request a correction while the driver is still at the delivery location.</p>
-      <div class="hero__actions">${book()}${btn('See How It Works', '#how-it-works', 'ghost-light')}</div>
+      <p class="hero__body">Techvix checks proof-of-delivery documents for blurry images and missing information. Your office reviews flagged documents and can request a new photo while the driver is still on site.</p>
+      <div class="hero__actions" data-hero-cta>${book()}${btn('See How It Works', '#how-it-works', 'ghost-light')}</div>
     </div>
     <div class="hero__demo">${podDemo({ id: 'pod-demo', size: 'compact' })}</div>
     <ul class="hero__trust">
@@ -71,12 +83,14 @@ export default function podVerification() {
 <section class="podp podp--app section" data-theme="dark">
   <div class="wrap podp__app">
     <div>
-      <h2 class="shead__title">Part of Techvix TMS AI</h2>
-      <p>POD checks run inside our Trucking Management System. Drivers use the Techvix TMS Driver app, the office works in the browser, and both see the same load.</p>
-      ${btn('See Techvix TMS', '/work/techvix-tms', 'light')}
+      <h2 class="shead__title">One load, seen by the driver and the office</h2>
+      <p>POD checks run inside Techvix TMS AI. Drivers scan or upload in the Techvix TMS Driver app, and the office works in the browser.</p>
+      <p class="concept">Product screens with demo data</p>
     </div>
-    <div class="podp__shots" aria-hidden="true">${browser('Techvix TMS', adminScreen('shipments'))}${phone(driverScreen('pod'))}</div>
-    <p class="concept podp__note">Product screens with demo data</p>
+    <div class="podp__shots">
+      <div class="podp__web" role="img" aria-label="The office’s shipment list, with each load’s driver, stops and status">${browser('Techvix TMS', adminScreen('shipments'))}</div>
+      <div class="podp__phone" role="img" aria-label="The driver app’s Submit screen, with Scan and Upload buttons for a proof of delivery">${phone(driverScreen('pod'))}</div>
+    </div>
   </div>
 </section>
 
@@ -97,12 +111,15 @@ export default function podVerification() {
   </div>
 </section>
 
-<section class="podp podp--end section" data-theme="dark">
+${demoRequest()}
+
+<section class="podp podp--end section" data-theme="dark" data-final-cta>
   <div class="wrap">
     <h2 class="shead__title">See How POD Verification Could Work for Your Fleet.</h2>
-    <p>Bring a question or a messy POD story. Fifteen minutes is enough to see if it fits.</p>
-    ${book()}
+    <p>Bring a question or a messy POD story. Fifteen minutes with the founder is enough to see if it fits.</p>
+    <div class="hero__actions">${book()}${btn('See Techvix TMS AI', '/work/techvix-tms', 'ghost-light')}</div>
   </div>
-</section>`,
+</section>
+${stickyCta('pod')}`,
   };
 }

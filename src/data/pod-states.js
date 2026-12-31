@@ -5,5 +5,5 @@ export const POD_STATES = [
   ['Needs review', 'A possible problem is flagged. A person in the office decides what happens.'],
   ['Correction requested', 'The driver gets the comment while still at the delivery location.'],
   ['Re-uploaded', 'The new photo is checked again, and the office gets the final say.'],
-  ['Approved', 'The office approved it. The POD is saved with the load.'],
+  ['Approved', 'A person in the office made the decision, and the load has its POD.'],
 ];

@@ -1,6 +1,6 @@
 # Techvix
 
-> Techvix is a founder-led software and AI studio for US businesses, run by Muhammad Usman, with an engineering team in Pakistan. It automates paperwork, follow-ups and dispatch, and builds custom software, web and mobile apps, integrations and websites.
+> Techvix is a founder-led software and AI studio for US businesses, run by Usman Ihsan, with an engineering team in Pakistan. It automates paperwork, follow-ups and dispatch, and builds custom software, web and mobile apps, integrations and websites.
 
 ## Who it is for
 - [Trucking & Freight](https://techvix.us/industries/trucking-freight)

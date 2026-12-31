@@ -1,13 +1,14 @@
 // Interactive proof-of-delivery demo: the driver app beside the office screen, moved through six states.
 // It is a simulation of the workflow, so it always carries the "Concept preview · sample data" label.
 // Behaviour: src/mounts/steps.js. Without JavaScript it shows one finished state ("Needs review").
-import { check } from './ui.js';
+import { bookBtn, check } from './ui.js';
 import { POD_STATES } from '../data/pod-states.js';
 
 const POD_START = 2;
 const COMMENT = 'Blurry, and no receiver name. Please retake it before you leave.';
 
-const only = (states, html, cls = '') => `<div class="podd__only ${cls}" data-in="${states}">${html}</div>`;
+// the state that shows before (or without) JavaScript is marked in the markup, so nothing moves when the script starts
+const only = (states, html, cls = '') => `<div class="podd__only ${cls}${states.split(' ').includes(String(POD_START)) ? ' on' : ''}" data-in="${states}">${html}</div>`;
 const cross = `<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.5v5.2M10 14.2v.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 
 const paper = `<div class="podd__paper">
@@ -19,7 +20,7 @@ const paper = `<div class="podd__paper">
 
 const row = (state, title, note) => `<li class="podd__chk podd__chk--${state}"><i>${state === 'ok' ? check() : state === 'bad' ? cross : ''}</i><span><b>${title}</b>${note}</span></li>`;
 
-export function podDemo({ id = 'pod', size = 'full' } = {}) {
+export function podDemo({ id = 'pod', size = 'full', booking = 'pod' } = {}) {
   const [name, text] = POD_STATES[POD_START];
   return `
 <div class="podd podd--${size}" id="${id}" data-steps="pod" data-step="${POD_START}" role="group" aria-label="Interactive demo: checking a proof of delivery">
@@ -33,7 +34,6 @@ export function podDemo({ id = 'pod', size = 'full' } = {}) {
         ${only('1 2', '<b>Waiting for the office</b><p>Your photo is being reviewed.</p>')}
         ${only('3', `<b>New photo needed</b><p>“${COMMENT}”</p><button type="button" class="podd__btn" data-go="4">Retake the photo</button>`, 'podd__only--alert')}
         ${only('4', '<b>New photo sent</b><p>Clear, with the receiver name showing.</p>')}
-        ${only('5', `<b>${check()}POD approved</b><p>Nothing else is needed for this stop.</p>`, 'podd__only--ok')}
       </div>
     </div>
     <div class="podd__pane podd__pane--office">
@@ -48,7 +48,16 @@ export function podDemo({ id = 'pod', size = 'full' } = {}) {
         ${only('4', `<ul>${row('ok', 'Image is clear', 'Every line can be read')}${row('ok', 'Receiver name found', 'R. Alvarez')}</ul>
           <p class="podd__say">Nothing is approved until a person says so.</p>
           <div class="podd__acts"><button type="button" class="podd__btn" data-go="5">Approve</button><button type="button" class="podd__btn podd__btn--alt" data-go="3">Request another</button></div>`)}
-        ${only('5', `<ul>${row('ok', 'Approved by the office', 'Saved with load TX-3101')}</ul>`)}
+      </div>
+    </div>
+    <div class="podd__done podd__only" data-in="5">
+      <div class="podd__thumb" aria-hidden="true">${paper}<i>${check()}</i></div>
+      <div class="podd__result">
+        <p class="podd__ref">Load TX-3101 · Portland Warehouse</p>
+        <p class="podd__ok">Document approved.</p>
+        <p class="podd__asnew">Your office reviewed the POD and saved it against the load.</p>
+        <p class="podd__asis">Your office reviewed the photo, accepted it as it is and saved it against the load.</p>
+        <div class="podd__acts">${bookBtn({ type: booking, label: 'Book a Live Demo' })}<button type="button" class="podd__btn podd__btn--alt" data-replay>Replay Workflow</button></div>
       </div>
     </div>
   </div>

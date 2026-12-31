@@ -69,6 +69,8 @@ export function mountHeroCarousel(root) {
     im.removeAttribute('data-srcset');
   });
 
+  // One main heading whichever slide shows; slides that are not showing are inert, so theirs is not announced.
+  slides.slice(1).forEach((s) => $(s, 'h2')?.setAttribute('aria-level', '1'));
   let cur = 0;
   let seq = null; // current slide's autoplay timeline (indicator fill + workflow steps)
   let wipe = null;

@@ -8,7 +8,8 @@
     "preview": "vite preview",
     "images:scan": "node scripts/image-manifest.mjs",
     "images:variants": "node scripts/image-variants.mjs",
-    "images:measure": "node scripts/image-measure.mjs"
+    "images:measure": "node scripts/image-measure.mjs",
+    "test": "npm run build && playwright test"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
@@ -17,6 +18,8 @@
     "gsap": "^3.15.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "devicon": "^2.17.0",
     "sharp": "^0.35.4",
     "simple-icons": "^16.32.0",

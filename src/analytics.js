@@ -5,12 +5,13 @@
 //   or from SITE.analytics in src/config/site.js.
 // - Nothing loads until the visitor accepts, and never with Global Privacy Control or Do Not Track.
 // - Only event names, page paths and utm_* values are sent. Form contents never pass through here.
-// - A click is not a conversion: Lead fires after the form service confirms delivery, and Schedule only
-//   on /booked when the calendar hands back a booking reference.
+// - A click is not a conversion: Lead fires after a form is accepted, and Schedule only on /booked when the
+//   calendar hands back a booking reference. The server sends the same two events with the same event ID
+//   (api/lead.js, api/cal-webhook.js), so Meta counts each one once.
 // GA4: page views are sent from here, so switch off "Page changes based on browser history events" in the
-// data stream or they are counted twice. Setup steps: docs/meta-ads-readiness.md
+// data stream or they are counted twice. Setup steps: docs/META_TRACKING_SETUP.md
 import { ANALYTICS, analyticsConfigured } from './config/site.js';
-import { utm, UTM_KEYS } from './lib/attribution.js';
+import { attribution, UTM_KEYS } from './lib/attribution.js';
 
 const CONSENT = 'techvix_consent';
 const store = {
@@ -19,6 +20,8 @@ const store = {
 };
 const optedOut = () => navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
 let active = false;
+// May this visitor's actions be shared with our ad tools? (also sent along with forms and bookings)
+export const adsConsent = () => !!ANALYTICS.metaPixelId && !optedOut() && store.get() === 'granted';
 
 const load = (src) => {
   const s = document.createElement('script');
@@ -30,7 +33,7 @@ const load = (src) => {
 // Page address without anything a visitor or another service may have put in the query string.
 function cleanUrl() {
   const q = new URLSearchParams();
-  const u = utm();
+  const u = attribution();
   UTM_KEYS.forEach((k) => u[k] && q.set(k, u[k]));
   const qs = q.toString();
   return location.origin + location.pathname + (qs ? `?${qs}` : '');
@@ -64,29 +67,44 @@ function start() {
   }
 }
 
-// Events with a Meta standard name are sent as that event; the rest are custom events.
-const META = { view_product: 'ViewContent', view_pod_page: 'ViewContent', view_industry: 'ViewContent', inquiry_sent: 'Lead', booking_confirmed: 'Schedule' };
-const GA = { inquiry_sent: 'generate_lead' };
+// Our event names and what each tool calls them. Meta standard events go out with `track`, the rest with
+// `trackCustom`. Form starts and video plays stay in GA4 only.
+const EVENTS = {
+  view_content: { meta: 'ViewContent', standard: true, ga: 'view_content' },
+  demo_started: { meta: 'DemoStarted' },
+  demo_completed: { meta: 'DemoCompleted' },
+  booking_click: { meta: 'BookingClick' },
+  lead: { meta: 'Lead', standard: true, ga: 'generate_lead' },
+  schedule: { meta: 'Schedule', standard: true },
+};
+const ONCE_PER_PAGE = new Set(['view_content', 'demo_started', 'demo_completed', 'form_start', 'video_play']);
+let seen = new Set(); // emptied on every page view
 
-export function track(name, params = {}) {
+export function track(name, params = {}, { id } = {}) {
+  if (ONCE_PER_PAGE.has(name)) {
+    const key = `${name}|${params.item || ''}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+  }
+  const e = EVENTS[name];
   // local, network-free signal (used by the automated tests)
-  document.dispatchEvent(new CustomEvent('techvix:track', { detail: { name, params } }));
+  document.dispatchEvent(new CustomEvent('techvix:track', { detail: { name, params, id, meta: e?.meta } }));
   if (!active) return;
-  window.gtag?.('event', GA[name] || name, { ...params, page_location: cleanUrl() });
-  if (window.fbq) META[name] ? window.fbq('track', META[name], { content_name: params.item || name }) : window.fbq('trackCustom', name, params);
+  window.gtag?.('event', e?.ga || name, { ...params, page_location: cleanUrl() });
+  if (window.fbq && e) window.fbq(e.standard ? 'track' : 'trackCustom', e.meta, params.item ? { content_name: params.item } : {}, id ? { eventID: id } : undefined);
 }
 
 // One page view per route, plus the view event for the pages we advertise.
 export function trackPage() {
+  seen = new Set();
   const p = location.pathname.replace(/\/+$/, '') || '/';
-  document.dispatchEvent(new CustomEvent('techvix:track', { detail: { name: 'page_view', params: { path: p } } }));
+  document.dispatchEvent(new CustomEvent('techvix:track', { detail: { name: 'page_view', params: { path: p }, meta: 'PageView' } }));
   if (active) {
     window.gtag?.('event', 'page_view', { page_location: cleanUrl(), page_title: document.title });
     window.fbq?.('track', 'PageView');
   }
-  if (p === '/pod-verification') track('view_pod_page', { item: 'POD verification' });
-  else if (p === '/work/techvix-tms') track('view_product', { item: 'Techvix TMS' });
-  else if (p.startsWith('/industries/')) track('view_industry', { item: p.split('/')[2] });
+  const item = { '/pod-verification': 'POD verification', '/work/techvix-tms': 'Techvix TMS AI' }[p] || (p.startsWith('/industries/') && p.split('/')[2]);
+  if (item) track('view_content', { item });
 }
 
 function askConsent() {
@@ -100,6 +118,7 @@ function askConsent() {
     if (!b) return;
     store.set(b.dataset.consent);
     bar.remove();
+    document.dispatchEvent(new CustomEvent('techvix:consent'));
     if (b.dataset.consent === 'granted') { start(); trackPage(); }
   });
   document.body.appendChild(bar);

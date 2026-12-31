@@ -2,10 +2,14 @@
 // and paints instantly; the client app then mounts motion on top of it.
 import fs from 'node:fs';
 import path from 'node:path';
-import { resolve, ALL_PATHS, NOINDEX_PATHS, REDIRECTS } from '../src/routes.js';
-import { nav, footer } from '../src/components/ui.js';
-import { SITE } from '../src/config/site.js';
-import { preloadTag } from '../src/components/image-slot.js';
+import { loadEnv } from 'vite';
+
+// the pages read the same VITE_ settings here as in the browser build, including .env files
+for (const [k, v] of Object.entries(loadEnv('production', process.cwd(), 'VITE_'))) process.env[k] ??= v;
+const { resolve, ALL_PATHS, NOINDEX_PATHS, REDIRECTS } = await import('../src/routes.js');
+const { nav, footer } = await import('../src/components/ui.js');
+const { SITE } = await import('../src/config/site.js');
+const { preloadTag } = await import('../src/components/image-slot.js');
 
 const dist = path.resolve('dist');
 const shell = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
@@ -16,7 +20,7 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 
 function render(p) {
   const page = resolve(p);
-  const body = `${nav()}<main id="main" data-page-theme="${page.theme}">${page.html}</main>${footer()}`;
+  const body = `${nav(page)}<main id="main" data-page-theme="${page.theme}">${page.html}</main>${footer(page)}`;
   return (page.chrome ? shell.replace('<html', `<html data-chrome="${page.chrome}"`) : shell)
     .replace(/<title>.*?<\/title>/, `<title>${esc(page.title)}</title>`)
     .replace(/<meta name="description" content=".*?">/, `<meta name="description" content="${esc(page.description)}">`)
@@ -24,8 +28,12 @@ function render(p) {
     .replace(/<meta property="og:description" content=".*?">/, `<meta property="og:description" content="${esc(page.description)}">`)
     .replace(/<meta property="og:url" content=".*?">/, `<meta property="og:url" content="${SITE.url}${p === '/' ? '/' : p}">`)
     .replace(/<link rel="canonical" href=".*?">/, page.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE.url}${p === '/' ? '/' : p}">`)
+    .replace(/content="[^"]*\/brand\/og-image\.jpg"/g, (m) => (page.ogImage ? `content="${SITE.url}${page.ogImage}"` : m))
+    .replace(/<meta property="og:image:alt" content=".*?">/, `<meta property="og:image:alt" content="${esc(page.title)}">`)
+    .replace(/<meta name="twitter:title" content=".*?">/, `<meta name="twitter:title" content="${esc(page.title)}">`)
+    .replace(/<meta name="twitter:description" content=".*?">/, `<meta name="twitter:description" content="${esc(page.description)}">`)
     .replace('</head>', `${fontTag}${page.preload ? preloadTag(page.preload) : ''}${(page.jsonLd || []).map((o) => `<script type="application/ld+json" data-page-ld>${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('')}</head>`)
-    .replace('<div id="app"></div>', `<div id="app" data-prerendered="${page.status === 404 ? '404' : p}" data-page-theme="${page.theme}" data-page-mount="${page.mount || ''}" data-page-chrome="${page.chrome || ''}">${body}</div>`);
+    .replace('<div id="app"></div>', `<div id="app" data-prerendered="${page.status === 404 ? '404' : p}" data-page-theme="${page.theme}" data-page-mount="${page.mount || ''}" data-page-chrome="${page.chrome || ''}" data-page-booking="${page.booking || ''}">${body}</div>`);
 }
 
 for (const p of [...ALL_PATHS, ...NOINDEX_PATHS]) {

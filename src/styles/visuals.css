@@ -335,7 +335,7 @@ html:not(.js) .dm__ui { clip-path: none; }
 .old__side { background: #e0e0e0; padding: 1em; display: grid; gap: .4em; align-content: start; border-right: 2px inset #ccc; color: #0000ee; }
 .old__side b { color: #000; }
 .old__main { padding: 1em 1.4em; display: grid; gap: .6em; align-content: start; }
-.old__main h4 { font-size: 1.4em; color: #990000; margin: 0; }
+.old__main > b { font-weight: 700; font-size: 1.4em; color: #990000; margin: 0; }
 .old__img { height: 6em; border: 2px dashed #999; display: grid; place-items: center; color: #555; font-size: .9em; }
 .old__btn { justify-self: start; background: linear-gradient(#ffcc00, #ff8800); border: 2px outset #ffcc66; padding: .3em 1em; font-weight: 700; }
 .old__foot { text-align: center; font-size: .85em; padding: .6em; color: #555; }
