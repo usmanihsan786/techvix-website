@@ -2,6 +2,7 @@ import { btn, sectionHead, ctaBand, check, frameSlot, mark } from '../components
 import { slotImg, srcAttrs } from '../components/image-slot.js';
 import { CORE_STACK, techTile } from '../data/tech.js';
 import { founder } from '../components/sections.js';
+import { SITE } from '../config/site.js';
 
 const PTBS = [
   ['Problem', 'Every engagement starts with what is slowing the business down: the process, the people, the cost of the status quo.'],
@@ -23,16 +24,25 @@ export default function about() {
   return {
     title: 'About Techvix: Founder-Led Software & AI Studio',
     crumb: 'About',
-    description: 'Techvix is a founder-led software and AI studio run by Muhammad Usman. We start with the business problem, then build the simplest thing that fixes it.',
+    description: 'Techvix is a founder-led software and AI studio run by Usman Ihsan. We start with the business problem, then build the simplest thing that fixes it.',
     theme: 'dark',
     mount: 'about',
+    jsonLd: [{
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Usman Ihsan',
+      jobTitle: 'Founder',
+      worksFor: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+      image: SITE.url + SITE.founderPhoto,
+      sameAs: [SITE.linkedinUrl],
+    }],
     html: `
 <section class="abh" data-theme="dark">
   <div class="abh__glow" aria-hidden="true"><img ${srcAttrs('/brand/techvix-mark-glow.jpg', '(max-width: 760px) 80vw, 40vw')} alt=""></div>
   <div class="abh__inner wrap">
     <h1 class="abh__t">Technology is valuable only when it solves something.</h1>
     <p class="abh__lead">Techvix is a technology company that builds websites, ecommerce, custom software, AI automation, mobile apps and connected systems, always starting from the business problem, never from the technology.</p>
-    <p class="abh__team">Led by Muhammad Usman. Engineering team in Pakistan, with hours planned around your business day.</p>
+    <p class="abh__team">Led by Usman Ihsan. Engineering team in Pakistan, with hours planned around your business day.</p>
   </div>
 </section>
 ${founder({ id: 'founder' })}

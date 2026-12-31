@@ -139,7 +139,7 @@
    FINAL POLISH (phones): section rhythm sized for phones, not desktop leftovers
    ========================================================================= */
 @media (max-width: 767px) {
-  :root { --sec: 68px; }
+  :root { --sec: 56px; }
   .srel__head { align-items: center; flex-wrap: wrap; }
   .srel__head .link { white-space: nowrap; }
 }

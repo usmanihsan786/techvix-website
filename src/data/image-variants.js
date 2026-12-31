@@ -72,6 +72,17 @@ export const IMAGE_VARIANTS = {
     1440,
     1976
   ],
+  "/images/app/video-poster-phone.jpg": [
+    480,
+    960,
+    1080
+  ],
+  "/images/app/video-poster.jpg": [
+    480,
+    960,
+    1440,
+    1920
+  ],
   "/images/architecture-glass.jpg": [
     480,
     960,
@@ -875,6 +886,16 @@ export const IMAGE_VARIANTS = {
     800
   ],
   "/brand/og-image.jpg": [
+    480,
+    960,
+    1200
+  ],
+  "/brand/og-pod.jpg": [
+    480,
+    960,
+    1200
+  ],
+  "/brand/og-tms.jpg": [
     480,
     960,
     1200

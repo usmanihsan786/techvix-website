@@ -1,7 +1,8 @@
 import { btn, bookBtn, arrowRight, faq, check, sectionHead, ctaBand } from '../components/ui.js';
 import { faqLd, whoWeHelp, startSmall, tmsBlock, founder } from '../components/sections.js';
-import { eyebrow, heroComposition } from '../components/home-hero.js';
-import { slotImg, srcAttrs } from '../components/image-slot.js';
+import { eyebrow, heroComposition, fitNow } from '../components/home-hero.js';
+import { slotImg, srcAttrs, industrySlot } from '../components/image-slot.js';
+import { INDUSTRIES } from '../data/industries.js';
 import { PROBLEMS, beforeAfter } from '../components/scenes.js';
 import { heroCarousel } from '../components/hero-carousel.js';
 import { SITE, EXT, hasWhatsapp } from '../config/site.js';
@@ -13,7 +14,6 @@ const HOME_FAQ = [
   ['Can you work with our existing systems?', 'Yes. We connect to what you already have: a database, a CRM, accounting software, Microsoft 365, an ecommerce platform or a legacy application.'],
   ['Will AI make mistakes with our data?', 'It can, so AI suggests and your team approves. Every automation shows where its data came from, logs each step, and sends anything unclear to a person.'],
   ['Where is your team, and how do we communicate?', `Our engineering team is in Pakistan and plans its hours to overlap with your business day. You talk directly to the founder by ${hasWhatsapp() ? `email, video call or <a class="link" href="${SITE.whatsappUrl}" ${EXT}>WhatsApp</a>` : 'email or video call'}, and get a written update every week.`],
-  ['What happens after launch?', 'We offer ongoing support and maintenance: bug fixes, upgrades, monitoring, performance work and new features, so the platform keeps improving.'],
   ['Who owns the code and the data?', 'You do. You own the code and the data from day one, and you get full access to the repository and every account.'],
 ];
 
@@ -27,7 +27,7 @@ function hero() {
       <h1 class="hero__title">Less manual work. <em>More time to grow.</em></h1>
       <p class="hero__body" data-hero-fade>For US trucking, home service and accounting businesses: we automate paperwork, follow-ups and dispatch so you can grow without hiring more office staff. You approve everything.</p>
       <div class="hero__actions" data-hero-fade>
-        ${bookBtn('Book a 15-min call')}
+        ${bookBtn({ label: 'Book a 15-min call' })}
         ${btn('See what we’ve built', '/work', 'ghost-light')}
       </div>
       <ul class="hero__trust" data-hero-fade>
@@ -36,7 +36,7 @@ function hero() {
         <li>${check()}Talk directly to the founder</li>
       </ul>
     </div>
-    <div class="hero__visual"><div class="hero__stage" data-stage="640x600">${heroComposition()}</div></div>
+    <div class="hero__visual"><div class="hero__stage" data-stage="640x600">${heroComposition()}</div>${fitNow()}</div>
   </div>
 </section>`;
 }
@@ -97,7 +97,24 @@ function builds() {
         <span class="wwb__go">${arrowRight()}</span>
       </a></li>`).join('')}
     </ul>
-    <div class="wwb__foot">${btn('See Our Work', '/work', 'dark')}</div>
+  </div>
+</section>`;
+}
+
+/* ---------- Selected work: the two projects besides Techvix TMS, which has its own section above ---------- */
+const WORKS = [
+  ['work-ai-operations-platform-overview', 'AI Operations Platform', 'Techvix concept', 'Reads incoming email and documents, finds the answer in your own files and drafts a reply for a person to approve.', '/work/ai-operations-platform'],
+  [industrySlot(INDUSTRIES.find((i) => i.slug === 'home-services')), 'Field Owner OS', 'Techvix concept', 'One system for service-business owners: inquiries, scheduling, technicians and job completion.', '/solutions/field-owner-os'],
+];
+function selectedWork() {
+  return `
+<section class="wsel section" id="work">
+  <div class="wrap">
+    ${sectionHead({ title: 'Selected work', lead: 'Besides Techvix TMS AI, two concepts that show how we approach a problem.' })}
+    <ul class="wsel__l">
+      ${WORKS.map(([slot, t, k, d, href]) => `<li><a href="${href}"><figure>${slotImg(slot, { attrs: 'loading="lazy"', sizes: '(max-width: 767px) 92vw, 50vw' })}</figure><p class="wsel__k">${k}</p><h3>${t}</h3><p>${d}</p></a></li>`).join('')}
+    </ul>
+    <p class="wsel__more"><a class="link" href="/work">See all our work ${arrowRight()}</a></p>
   </div>
 </section>`;
 }
@@ -146,15 +163,13 @@ function faqSection() {
 
 export default function home() {
   return {
-    title: 'Techvix | Custom Software & AI Automation for US Businesses',
-    description: 'We automate paperwork, follow-ups and dispatch for US trucking, home service and accounting businesses. Start with a free 15-minute call.',
+    title: 'Custom Software & AI Automation for US Companies | Techvix',
+    description: 'We build custom business software, AI document automation and mobile apps for US companies, from trucking dispatch to back-office work. Book a free 15-minute call.',
     theme: 'dark',
     mount: 'home',
-    jsonLd: [faqLd(HOME_FAQ)],
-    preload: '/images/architecture-glass.jpg',
-    // the carousel keeps its own look (home-classic.css, home-phone.css); everything under it uses the shared one
+    jsonLd: [faqLd(HOME_FAQ), { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: `${SITE.url}/`, inLanguage: 'en-US' }],
     html: [
-      `<div class="hm">${heroCarousel(hero())}</div>`, trust(), problems(), tmsBlock(), whoWeHelp(), builds(),
+      `<div class="hm">${heroCarousel(hero())}</div>`, trust(), tmsBlock(), problems(), selectedWork(), builds(), whoWeHelp(),
       startSmall(), founder(), faqSection(), ctaBand({ slot: 'home-cta' }),
     ].join(''),
   };

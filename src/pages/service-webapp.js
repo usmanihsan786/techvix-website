@@ -150,6 +150,7 @@ export default function webAppPage(s) {
     jsonLd: [serviceLd(s), faqLd(s.faqs)],
     theme: 'dark',
     mount: 'service',
-    html: [hero(s), problem(s), builds(s), how(s), useCase(), when(s), techStrip(s), faqs(s), related(s), startSmall({ compact: true }), ctaBand({ slot: 'svc-web-app-development-cta' })].join(''),
+    booking: 'custom',
+    html: [hero(s), problem(s), builds(s), how(s), useCase(), when(s), techStrip(s), faqs(s), related(s), startSmall({ compact: true }), ctaBand({ type: 'custom', slot: 'svc-web-app-development-cta' })].join(''),
   };
 }

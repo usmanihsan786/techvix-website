@@ -198,8 +198,10 @@ const DRIVER_SCREENS = {
   docs: 'Techvix Driver app: proof of delivery documents on a completed load, pending review.',
   login: 'Techvix Driver app: the driver sign-in screen.',
 };
-export const driverScreen = (name = 'jobs') =>
-  `<img class="ph__shot" ${srcAttrs(`/images/app/driver-${name}.png`, '320px')} alt="${DRIVER_SCREENS[name]}" width="827" height="1840" loading="lazy" decoding="async">`;
+// eager: for the one screen that is visible as soon as the page opens
+const LAZY = 'loading="lazy" decoding="async"';
+export const driverScreen = (name = 'jobs', { eager } = {}) =>
+  `<img class="ph__shot" ${srcAttrs(`/images/app/driver-${name}.png`, '(max-width: 640px) 250px, 270px')} alt="${DRIVER_SCREENS[name]}" width="827" height="1840" ${eager ? 'decoding="async"' : LAZY}>`;
 
 // Real screens of the Techvix TMS office app, same rule: demo names, contacts and load numbers only.
 const ADMIN_SCREENS = {
@@ -207,9 +209,9 @@ const ADMIN_SCREENS = {
   shipments: ['Techvix TMS shipment list: three loads with status, route, pick-up, delivery, driver and distance.', 1009, 1976],
   drivers: ['Techvix TMS drivers list with search, filters and each driver’s status and contact details.', 970, 2000],
 };
-export const adminScreen = (name = 'dashboard') => {
+export const adminScreen = (name = 'dashboard', { eager } = {}) => {
   const [alt, h, w] = ADMIN_SCREENS[name];
-  return `<img class="bw__shot" ${srcAttrs(`/images/app/tms-${name}.png`, '(max-width: 760px) 90vw, 900px')} alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+  return `<img class="bw__shot" ${srcAttrs(`/images/app/tms-${name}.png`, '(max-width: 640px) 170vw, (max-width: 900px) 90vw, 52vw')} alt="${alt}" width="${w}" height="${h}" ${eager ? 'decoding="async"' : LAZY}>`;
 };
 
 /* ---------- AI operations ---------- */

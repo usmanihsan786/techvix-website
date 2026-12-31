@@ -1,7 +1,7 @@
 // IndustryPage template (/industries/:slug) and its sections. Content lives in src/data/industries.js;
 // the legacy-modernization page reuses the same building blocks.
 import { faqLd } from '../components/sections.js';
-import { faq, btn, bookBtn, demoBtn, sectionHead, pageHero, ctaBand, arrowRight } from '../components/ui.js';
+import { faq, btn, bookBtn, sectionHead, pageHero, ctaBand, arrowRight } from '../components/ui.js';
 import { INDUSTRIES, industryBySlug, industryIcon } from '../data/industries.js';
 import { slotImg, industrySlot } from '../components/image-slot.js';
 import { podDemo } from '../components/pod-demo.js';
@@ -50,7 +50,7 @@ export function workflow({ title, steps }) {
 </section>`;
 }
 
-export function startBox(text, { label = 'Discuss a Pilot', href = '/contact?start=pilot', title = 'Start small' } = {}) {
+export function startBox(text, { type = 'call', label = 'Discuss a Pilot', href = '/contact?start=pilot', title = 'Start small' } = {}) {
   return `
 <section class="sbox section">
   <div class="wrap">
@@ -58,7 +58,7 @@ export function startBox(text, { label = 'Discuss a Pilot', href = '/contact?sta
       <div>
         <p class="sbox__t">${text}</p>
       </div>
-      <div class="sbox__actions">${btn(label, href)}${bookBtn('Book a Free 15-Minute Call', 'ghost')}</div>
+      <div class="sbox__actions">${btn(label, href)}${bookBtn({ type, variant: 'ghost' })}</div>
     </div>
   </div>
 </section>`;
@@ -85,12 +85,14 @@ const industryFaq = (ind) => `
 export default function industryPage({ slug }) {
   const ind = industryBySlug(slug);
   if (!ind) return null;
+  const type = slug === 'trucking-freight' ? 'tms' : 'call';
   const [secLabel, secHref] = ind.secondary || ['Discuss a Pilot', '/contact?start=pilot'];
   return {
     title: ind.seoTitle,
     description: ind.seoDesc,
     theme: 'dark',
     mount: 'basic',
+    booking: type,
     jsonLd: [faqLd(ind.faqs)],
     html: [
       pageHero({
@@ -98,15 +100,15 @@ export default function industryPage({ slug }) {
         title: ind.title,
         lead: ind.lead,
         slot: industrySlot(ind),
-        actions: `${slug === 'trucking-freight' ? demoBtn('Book a Free 15-Minute Demo', 'Trucking software (Techvix TMS)') : bookBtn()}${btn(secLabel, secHref, 'ghost-light')}`,
+        actions: `${bookBtn({ type })}${btn(secLabel, secHref, 'ghost-light')}`,
       }),
       painList(ind.pains),
       buildCards(ind.builds),
       ind.workflow ? workflow(ind.workflow) : '',
       slug === 'trucking-freight' ? podTeaser() : '',
       industryFaq(ind),
-      startBox(ind.startSmall),
-      ctaBand({ slot: `industry-${slug}-cta` }),
+      startBox(ind.startSmall, { type }),
+      ctaBand({ type, slot: `industry-${slug}-cta` }),
     ].join(''),
   };
 }

@@ -4,12 +4,10 @@
 export const WORK = [
   {
     slug: 'techvix-tms',
-    seoDesc: 'Techvix TMS AI connects dispatch, drivers and delivery documents in one Trucking Management System, with AI checks on every proof of delivery.',
+    seoDesc: 'Trucking management software for dispatch, drivers and delivery documents, with a driver app and AI checks on every proof of delivery. Book a free fleet demo.',
     imgKey: 'truxpilot', // image slot ids keep the original key so existing photos still load
     name: 'Techvix TMS',
-    heading: 'From dispatch to proof of delivery, in one connected workflow.',
     label: 'Techvix product',
-    status: true, // shows a Book a demo button
     industry: 'Trucking & Logistics',
     title: 'Techvix TMS AI is a Trucking Management System for your office, with the Techvix TMS Driver app for the road.',
     summary:
@@ -28,7 +26,7 @@ export const WORK = [
     flow: ['Dispatch', 'Driver', 'Route', 'Status', 'Documents', 'Sync'],
     storyTitle: 'One load, start to finish',
     flowDetail: [
-      ['Dispatch', 'The dispatcher creates the job with pickup, destination and load details, and assigns the nearest available driver.', 'dispatch'],
+      ['Dispatch', 'The dispatcher creates the job with pickup, destination and load details, and assigns an available driver.', 'dispatch'],
       ['Driver', 'The driver gets a push notification and accepts the job in the mobile app.', 'driver'],
       ['Route', 'Pickup and destination are attached to the job; the route opens in navigation.', 'route'],
       ['Status', 'The driver taps Arrived and Departing at each stop, so the office sees progress without calling.', 'status'],
@@ -36,13 +34,9 @@ export const WORK = [
       ['Sync', 'Every update syncs through REST APIs, so the admin board shows the same job, live.', 'sync'],
     ],
     modules: [
-      ['Dispatch board', 'Create, assign and track jobs across drivers, with live status and filters.'],
       ['Driver management', 'Driver profiles, availability, documents and job history.'],
-      ['Jobs & routes', 'Pickup, destination, stops and routing attached to every job.'],
       ['Job status tracking', 'A clear status timeline for every load, updated from the road.'],
-      ['Load documents', 'PODs scanned or uploaded at each stop, checked by AI, and accepted or rejected by the office.'],
       ['Notifications', 'Push notifications for new jobs, changes and reminders.'],
-      ['Driver mobile app', 'Flutter app for jobs, stops, navigation, status and documents.'],
       ['API sync layer', '.NET REST APIs keeping the admin system and app consistent.'],
     ],
     tech: ['angular', 'dotnet', 'flutter', 'rest', 'sql'],

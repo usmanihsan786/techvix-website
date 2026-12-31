@@ -491,6 +491,7 @@ export default function serviceV2Page(s) {
     jsonLd: [serviceLd(s), faqLd(s.faqs)],
     theme: c.tone,
     mount: "service",
+    booking: 'custom',
     html: [
       hero(s, c),
       problem(s, c),
@@ -503,7 +504,7 @@ export default function serviceV2Page(s) {
       s.slug === "custom-software" ? legacyLink() : "",
       related(s),
       startSmall({ compact: true }),
-      ctaBand({ slot: `svc-${s.slug}-cta` }),
+      ctaBand({ type: 'custom', slot: `svc-${s.slug}-cta` }),
     ].join(""),
   };
 }

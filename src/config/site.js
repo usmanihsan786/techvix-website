@@ -7,7 +7,7 @@ export const SITE = {
   tagline: 'Less manual work. More time to grow.',
   message: 'Software and AI that remove the manual work slowing your business down.',
   email: 'hello@techvix.us',
-  // 15-minute call calendar (Cal.com). Every booking button on the site uses this address.
+  // 15-minute call calendar (Cal.com). Booking buttons use it unless src/config/booking.js has a dedicated event.
   bookingUrl: 'https://cal.com/usman-ihsan-gqssdb/15-min-intro-call',
   // e.g. https://wa.me/923001234567 (country code + number, digits only)
   whatsappUrl: '{{WHATSAPP_URL}}',
@@ -40,8 +40,9 @@ export const founderPhotoSrc = () => (isPlaceholder(SITE.founderPhoto) ? SITE.fo
 // Attributes for links that leave the site (booking, WhatsApp, LinkedIn).
 export const EXT = 'target="_blank" rel="noopener noreferrer"';
 
-// Analytics IDs that are really configured (build-time variables win over the values above).
-const env = import.meta.env || {};
+// Analytics IDs that are really configured (build-time variables win over the values above). The prerender runs
+// in Node, so it reads the same variables from process.env; otherwise the privacy policy would not match.
+const env = import.meta.env || (typeof process !== 'undefined' && process.env) || {};
 const id = (v, fallback) => v || (isPlaceholder(fallback) ? '' : fallback);
 export const ANALYTICS = {
   ga4Id: id(env.VITE_GA4_ID, SITE.analytics.ga4Id),
@@ -50,16 +51,5 @@ export const ANALYTICS = {
 };
 export const analyticsConfigured = () => Object.values(ANALYTICS).some(Boolean);
 
-// Booking link as a ready-made attribute string. If the calendar address is ever removed, booking buttons
-// fall back to the contact form with "Book a call" preselected.
-// about: what the visitor was looking at ("Techvix TMS demo"). It pre-fills the calendar's notes field, so
-// the call starts with context, and marks the button as a demo request for analytics.
-export const BOOK_FALLBACK = '/contact?start=call';
-export const hasBooking = () => !isPlaceholder(SITE.bookingUrl);
-export const bookAttrs = (about = '') => {
-  const kind = `data-book="${about ? 'demo' : 'call'}"`;
-  if (!hasBooking()) return `href="${BOOK_FALLBACK}" ${kind}`;
-  return `href="${SITE.bookingUrl}${about ? `?notes=${encodeURIComponent(`I'd like to see: ${about}`)}` : ''}" ${EXT} ${kind}`;
-};
 // WhatsApp links are left out entirely until {{WHATSAPP_URL}} is replaced.
 export const hasWhatsapp = () => !isPlaceholder(SITE.whatsappUrl);

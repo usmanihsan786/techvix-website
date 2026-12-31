@@ -8,7 +8,6 @@
 .wwb__l p { color: var(--ink-2); max-width: 60ch; font-size: 17px; }
 .wwb__l .wwb__for { color: var(--muted); margin-top: 8px; font-size: 16px; }
 .wwb__go { color: var(--blue-ink); transition: transform .2s var(--ease-out); }
-.wwb__foot { margin-top: 32px; }
 @media (hover:hover) and (pointer:fine) {
   .wwb__l a:hover h3 { color: var(--blue-ink); }
   .wwb__l a:hover .wwb__go { transform: translateX(var(--shift)); }
@@ -47,4 +46,36 @@
 @media (max-width:1023px) {
   .tms__v { --ui: clamp(4px, 1.2vw, 8px); }
   .tms__v>.ph { width: min(190px,60%); }
+}
+
+/* ---------- phones: tighter rhythm, and screens cropped to a readable size instead of shrunk ---------- */
+@media (max-width: 767px) {
+  .trst__l { grid-template-columns: 1fr 1fr; gap: 16px; padding-block: 22px; }
+  .trst__l li { gap: 8px; }
+  .trst__l b { font-size: 15px; }
+  .trst__l span { display: none; }
+  .tms__vis { padding: 0; background: none; overflow: hidden; border-radius: var(--r-md); }
+  .tms__v { justify-items: start; }
+  .tms__v>.bw { width: 175%; --ui: 7px; }
+  .tms__v>.ph { width: 230px; justify-self: center; max-height: 330px; overflow: hidden; }
+  .faqs__card { display: none; } /* the same offer closes the page a little further down */
+  .wwb__l a { padding: 14px 0; }
+  .wwb__l p { font-size: 15px; line-height: 1.45; }
+  .who__lead figure { min-height: 160px; }
+  .who__lead>div { padding: 18px 20px 20px; }
+  .who__list a { padding: 12px 0; }
+  .start__c, .start__c:first-child { gap: 6px; padding: 16px 0; }
+  .start__price { padding-top: 2px; font-size: 18px; }
+  .start__price small { display: none; }
+  .start__after { margin-top: 16px; font-size: 15px; }
+  .fdr__photo { display: flex; align-items: center; gap: 16px; }
+  .fdr__photo img { width: 104px; border-radius: var(--r-lg); }
+  .fdr__photo figcaption { margin: 0; }
+  .fdr__wrap { gap: 20px; }
+  .fdr__copy { gap: 16px; }
+  .fdr__txt { font-size: 16px; }
+  /* footer: services on the left, industries then company on the right */
+  .footer { padding-top: 48px; }
+  .footer__cols { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }
+  .footer__cols > :first-child { grid-row: 1 / 3; }
 }
