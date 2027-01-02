@@ -1,26 +1,26 @@
-// 09 Integrations: one order's path. Three sources (one of them an old desktop system) feed the integration layer,
-// which updates three systems. Every line is one hand-over of that order; positions are in board units.
+// 09 Integrations: one order's path. Three sources (one of them an old system) feed the integration layer, which
+// updates three systems. Desktop: three columns joined by arrows. Phones: two short lists with the layer between them.
 import { mark } from '../../ui.js';
 import { board, at, CHECK } from './parts.js';
 
 const logo = (n) => `<img src="/logos/${n}.svg" alt="" width="22" height="22">`;
 const line = (d) => `<svg viewBox="0 0 20 20"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-const sys = ([icon, kind, what, done, cls = ''], d) => `<li class="ui ${cls}"><span class="v9__ic">${icon}</span><p><small>${kind}</small><b>${what}</b><em class="mo mo--fade" ${at(d)}>${CHECK}${done}</em></p></li>`;
+const sys = ([icon, name, done, cls = ''], d) => `<li class="${cls}"><span class="v9__ic">${icon}</span><p><b>${name}</b><em><i class="mo mo--fade" ${at(d)}>${CHECK}</i>${done}</em></p></li>`;
 const from = [
-  [logo('shopify'), 'Online store', 'New order #1048', 'Order received'],
-  [logo('stripe'), 'Payments', 'Card payment', 'Payment confirmed'],
-  [line('M3 3h14v10H3zM7 17h6M10 13v4'), 'Older desktop system', 'Stock records', 'Stock read', 'is-old'],
+  [logo('shopify'), 'Online store', 'Order received'],
+  [logo('stripe'), 'Payments', 'Payment confirmed'],
+  [line('M3 3h14v10H3zM7 17h6M10 13v4'), 'Legacy system', 'Stock checked', 'is-old'],
 ];
 const to = [
-  [logo('hubspot'), 'CRM', 'Customer record', 'Updated'],
-  [logo('quickbooks'), 'Accounting', 'Sales receipt', 'Created'],
-  [line('M3 4h14v12H3zM3 8h14M7 8v8'), 'New operations portal', 'Order to pack', 'Added to the list', 'is-new'],
+  [logo('hubspot'), 'CRM', 'Customer updated'],
+  [logo('quickbooks'), 'Accounting', 'Receipt created'],
+  [line('M3 4h14v12H3zM3 8h14M7 8v8'), 'Operations portal', 'Order ready', 'is-new'],
 ];
-// desktop: columns; phone: rows. One path per hand-over.
-const wide = ['M22 8H27', 'M22 25H27', 'M22 42H27', 'M43 8H48', 'M43 25H48', 'M43 42H48'];
-const T = [0.2, 0.45, 0.7, 1.4, 1.65, 1.9];
+const T = [0.1, 0.35, 0.6, 1.3, 1.5, 1.7];
+const arrows = (t) => `<div class="v9__go">${t.map((d) => `<i class="mo mo--fade" ${at(d)}></i>`).join('')}</div>`;
 export default () => board('integrations', `
-  <svg class="v9__wires" viewBox="0 0 70 50" preserveAspectRatio="none">${wide.map((d, i) => `<path d="${d}" class="mo mo--fade" style="--d:${T[i]}s"/>`).join('')}</svg>
-  <ul class="v9__col v9__col--from">${from.map((s, i) => sys(s, T[i])).join('')}</ul>
-  <div class="ui v9__hub"><span>${mark('light')}</span><b>Integration layer</b><small>Checks each record, passes it on and keeps a log</small></div>
-  <ul class="v9__col v9__col--to">${to.map((s, i) => sys(s, T[i + 3])).join('')}</ul>`);
+  <div class="ui v9__col"><p class="v9__t">Systems you have</p><ul>${from.map((s, i) => sys(s, T[i])).join('')}</ul></div>
+  ${arrows(T.slice(0, 3))}
+  <div class="ui v9__hub"><span>${mark('light')}</span><b>Integration layer</b><small><i class="mo mo--fade" ${at(1)}>${CHECK}</i>Data synchronized</small></div>
+  ${arrows(T.slice(3))}
+  <div class="ui v9__col v9__col--to"><p class="v9__t">Systems it updates</p><ul>${to.map((s, i) => sys(s, T[i + 3])).join('')}</ul></div>`);

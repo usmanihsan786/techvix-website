@@ -54,7 +54,7 @@ export const HERO_SLIDES = [
     heading: ['Websites That Turn Visitors', 'Into Customers.'],
     text: 'From service business websites to online stores, we build fast, responsive experiences that make it easier to inquire, book and buy.',
     primary: { label: 'Explore Websites &amp; Ecommerce', href: '/services/websites-ecommerce' },
-    note: CONCEPT,
+    note: `${CONCEPT} · designed by Techvix`,
   },
   {
     id: 'webapps', nav: 'Web Apps', tone: 'dark', story: 2.8, visual: webapps,
@@ -76,9 +76,9 @@ export const HERO_SLIDES = [
     id: 'mobile', nav: 'Mobile Apps', tone: 'dark', story: 2.4, visual: mobile,
     category: 'iOS &amp; Android applications',
     heading: ['Put Your Business', 'in Their Hands.'],
-    text: 'Build mobile apps that help customers book services, employees complete fieldwork and teams stay connected wherever they work.',
+    text: 'Build mobile apps that help customers book services, technicians complete jobs and drivers stay connected with the office.',
     primary: { label: 'Explore Mobile App Development', href: '/services/mobile-app-development' },
-    note: 'Concept app and Techvix driver app · sample data',
+    note: 'Concept preview · sample data · beside our driver app',
   },
   {
     id: 'automation', nav: 'AI Automation', tone: 'light', story: 2.8, visual: automation,

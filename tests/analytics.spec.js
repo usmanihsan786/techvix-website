@@ -55,6 +55,7 @@ test('carousel: a button press reaches Meta and GA4 once, slide views reach GA4 
   await expect(page.locator('.consent')).toBeVisible();
   await page.locator('.consent').getByRole('button', { name: 'Accept' }).click();
   const ga = (n) => page.evaluate((k) => window.dataLayer.map((a) => [...a]).filter((a) => a[0] === 'event' && a[1] === k).map(([, , p]) => { const { page_location, ...rest } = p; return rest; }), n);
+  if (await page.locator('[data-hx-pick]').isVisible()) await page.locator('[data-hx-pick]').click(); // phones: the categories are in a list
   await page.getByRole('tab', { name: 'Websites' }).click();
   await expect.poll(() => ga('carousel_slide_view'), { timeout: 6000 }).toEqual([{ item: 'websites', position: 4 }]);
   await page.locator('.hs.is-active .hs__acts a').click();

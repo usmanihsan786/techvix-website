@@ -53,3 +53,6 @@ dist-test/
 
 # before/after pictures for the reports (14 MB, kept on this computer only)
 docs/screenshots/
+
+# before/after pictures and recordings of the carousel (kept on this computer only)
+artifacts/

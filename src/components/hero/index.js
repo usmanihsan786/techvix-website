@@ -54,9 +54,10 @@ export function heroCarousel() {
   <div class="hx__bar" data-theme="dark" data-hx-ctl>
     <div class="hx__row">
       <button type="button" class="hx__btn" data-hx-prev aria-label="Previous slide">${chevron('M16 10H4M9 5l-5 5 5 5')}</button>
-      <div class="hx__tabs" role="tablist" aria-label="What we build" tabindex="-1" data-hx-tabs>${HERO_SLIDES.map((s, i) =>
-        `<button type="button" role="tab" class="hx__tab" id="hero-tab-${s.id}" data-hx-go="${i}" aria-controls="hero-${s.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}><i aria-hidden="true">${two(i + 1)}</i>${s.nav}</button>`).join('')}</div>
-      <p class="hx__count" aria-hidden="true"><b data-hx-cur>1</b> / ${N}</p>
+      <div class="hx__tabs" role="tablist" aria-label="What we build" id="hero-tabs" tabindex="-1" data-hx-tabs>${HERO_SLIDES.map((s, i) =>
+        `<button type="button" role="tab" class="hx__tab" id="hero-tab-${s.id}" data-hx-go="${i}" data-name="${s.nav}" aria-controls="hero-${s.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}><i aria-hidden="true">${two(i + 1)}</i>${s.nav}</button>`).join('')}</div>
+      <button type="button" class="hx__pick" data-hx-pick aria-expanded="false" aria-controls="hero-tabs"><span class="sr-only">All categories. Now: </span><span class="hx__now"><b data-hx-name>${HERO_SLIDES[0].nav}</b><small><span data-hx-cur>01</span> / ${two(N)}</small></span>${chevron('M5 12.5l5-5 5 5')}</button>
+      <p class="hx__count" aria-hidden="true"><b data-hx-cur>01</b> / ${two(N)}</p>
       <button type="button" class="hx__btn" data-hx-next aria-label="Next slide">${chevron('M4 10h12M11 5l5 5-5 5')}</button>
     </div>
     <p class="sr-only" role="status" data-hx-status></p>

@@ -10,7 +10,7 @@ const SLIDES = [
   ['websites', 'Websites', 'light', 'Websites & ecommerce', 'Websites That Turn Visitors Into Customers.', 'From service business websites to online stores, we build fast, responsive experiences that make it easier to inquire, book and buy.', ['Explore Websites & Ecommerce', '/services/websites-ecommerce']],
   ['webapps', 'Web Apps', 'dark', 'Web applications · Dashboards · Portals', 'Your Entire Operation. One Dashboard.', 'Give your team a central place to manage customers, requests, records and daily operations with a web application built around your workflow.', ['Explore Web Applications', '/services/web-app-development']],
   ['custom', 'Custom Software', 'light', 'Custom business software', 'Your Business Deserves More Than a Spreadsheet.', 'Replace scattered spreadsheets, email chains and manual processes with software designed around how your team actually works.', ['Explore Custom Software', '/services/custom-software']],
-  ['mobile', 'Mobile Apps', 'dark', 'iOS & Android applications', 'Put Your Business in Their Hands.', 'Build mobile apps that help customers book services, employees complete fieldwork and teams stay connected wherever they work.', ['Explore Mobile App Development', '/services/mobile-app-development']],
+  ['mobile', 'Mobile Apps', 'dark', 'iOS & Android applications', 'Put Your Business in Their Hands.', 'Build mobile apps that help customers book services, technicians complete jobs and drivers stay connected with the office.', ['Explore Mobile App Development', '/services/mobile-app-development']],
   ['automation', 'AI Automation', 'light', 'AI agents & automation', 'Give Repetitive Work to AI. Keep People in Control.', 'Automate document checks, inquiry routing, follow-ups and routine tasks while keeping important decisions with your team.', ['Explore AI & Automation', '/services/ai-automation']],
   ['integrations', 'Integrations', 'dark', 'API integrations · Software modernization', 'Connect Your Systems. Modernize Your Software.', 'Connect your existing tools, reduce duplicate data entry and modernize outdated software without disrupting the work your business depends on.', ['Explore Integrations', '/services/api-integration'], ['Discuss Your Existing Software', '/contact']],
 ];
@@ -18,6 +18,15 @@ const N = SLIDES.length;
 const next = (p) => p.locator('[data-hx-next]');
 const prev = (p) => p.locator('[data-hx-prev]');
 const tab = (p, i) => p.locator('.hx').getByRole('tab').nth(i);
+// Opens a category the way a visitor does: directly on a desktop, through the list on phones and tablets.
+const choose = async (p, i) => {
+  if (await p.locator('[data-hx-pick]').isVisible()) {
+    await p.locator('[data-hx-pick]').click();
+    // wait for the list to be open: clicking something that still moves makes Playwright scroll the page
+    await p.locator('#hero-tabs').evaluate((e) => Promise.all(e.getAnimations().map((x) => x.finished)));
+  }
+  await tab(p, i).click();
+};
 const active = (p) => p.locator('[data-slide].is-active');
 
 // One slide is current, everything that names the position agrees, and after the change nothing else is visible.
@@ -32,7 +41,7 @@ async function on(page, i) {
     count: document.querySelector('[data-hx-cur]').textContent,
     inert: [...document.querySelectorAll('[data-slide]:not(.is-active)')].every((s) => s.inert),
     header: document.querySelector('[data-nav]').dataset.over,
-  }))).toEqual({ active: 1, selected: [i], tabStops: [i], count: String(i + 1), inert: true, header: SLIDES[i][2] });
+  }))).toEqual({ active: 1, selected: [i], tabStops: [i], count: `0${i + 1}`, inert: true, header: SLIDES[i][2] });
 }
 
 // Runs in the page: what is cut off, covered or outside the screen on the current slide.
@@ -71,7 +80,7 @@ for (const [view, size] of [['phone', PHONE], ['desktop', DESKTOP]]) {
     for (let i = 0; i < N; i++) {
       const [id, name, , cat, head, text, one, two] = SLIDES[i];
       await test.step(`slide ${i + 1}: ${id}`, async () => {
-        await tab(page, i).click();
+        await choose(page, i);
         await on(page, i);
         const s = active(page);
         await expect(s).toHaveAccessibleName(`${i + 1} of ${N}: ${name}`);
@@ -203,7 +212,7 @@ test('K, L: nothing moves by itself, with or without reduced motion; the opening
   await open(page, '/');
   await page.waitForTimeout(400);
   for (let i = 0; i < N; i++) {
-    await tab(page, i).click();
+    await choose(page, i);
     const longest = await page.evaluate(() => Math.max(0, ...document.getAnimations().filter((a) => a.effect.target?.closest?.('[data-slide]')).map((a) => a.effect.getComputedTiming().endTime)));
     expect(longest, `slide ${i + 1}`).toBeLessThanOrEqual(3000);
   }
@@ -220,11 +229,12 @@ test('N, O: turning the device or resizing keeps the slide and its layout', asyn
   await open(page, '/');
   for (let i = 0; i < N; i++) {
     await page.setViewportSize(i % 2 ? PHONE : DESKTOP);
-    await tab(page, i).click();
+    await choose(page, i);
     await page.setViewportSize(i % 2 ? DESKTOP : PHONE);
     await on(page, i);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-    await expect(tab(page, i), 'the current category stays in sight').toBeInViewport({ ratio: 0.9 });
+    await expect(i % 2 ? tab(page, i) : page.locator('[data-hx-pick]'), 'the current category stays in sight').toBeInViewport({ ratio: 0.9 });
+    await expect(page.locator('[data-hx-name]')).toHaveText(SLIDES[i][1]);
     await expect(active(page).locator('.hs__acts a').first()).toBeInViewport({ ratio: 1 });
   }
 });
@@ -242,12 +252,12 @@ test('P: before any script or picture arrives the first slide already reads and 
 });
 
 test.describe('missing pictures', () => {
-  test.use({ allowErrors: /404|Failed to load resource|home-carousel|images\/app/ });
+  test.use({ allowErrors: /404|Failed to load resource|home-carousel|images\/app|business-user/ });
   test('Q: a slide whose pictures fail keeps its words, buttons and frame', async ({ page }) => {
-    await page.route(/home-carousel|images\/app/, (r) => r.fulfill({ status: 404, body: '' }));
+    await page.route(/home-carousel|images\/app|business-user/, (r) => r.fulfill({ status: 404, body: '' }));
     await open(page, '/');
     for (const i of [1, 3, 6]) {
-      await tab(page, i).click();
+      await choose(page, i);
       await on(page, i);
       await expect(active(page).locator('h2')).toBeInViewport();
       await expect(active(page).locator('a').first()).toBeVisible();
@@ -259,7 +269,7 @@ test.describe('missing pictures', () => {
 
 test('R: hidden slides cannot be tabbed to, clicked or read out', async ({ page, browserName }) => {
   await open(page, '/');
-  await tab(page, 3).click();
+  await choose(page, 3);
   await on(page, 3);
   await expect(page.locator('.hx').getByRole('tabpanel')).toHaveCount(1);
   await expect(active(page).locator('.hs__h')).toHaveAttribute('aria-level', '1'); // read as the page's main heading while slide 1 is hidden
@@ -283,7 +293,7 @@ test('S: every internal button opens its page, booking buttons keep the campaign
     const own = [SLIDES[i][6], SLIDES[i][7]].flatMap((c, k) => (c && typeof c[1] === 'string' ? [[k, c[1]]] : []));
     for (const [k, href] of own) {
       await open(page, `/?${UTM}`);
-      await tab(page, i).click();
+      await choose(page, i);
       await active(page).locator('.hs__acts a').nth(k).click();
       await expect(page).toHaveURL((u) => u.pathname === href);
       await expect(page.locator('#main h1').first()).toBeVisible();
@@ -293,7 +303,7 @@ test('S: every internal button opens its page, booking buttons keep the campaign
   await open(page, `/?${UTM}`);
   await page.evaluate(() => { window.open = () => null; document.addEventListener('click', (e) => e.target.closest('a[href*="cal.com"]') && e.preventDefault()); });
   for (const [i, k] of [[0, 0], [1, 1], [2, 1]]) {
-    await tab(page, i).click();
+    await choose(page, i);
     const a = active(page).locator('.hs__acts a').nth(k);
     await a.dispatchEvent('click');
     await expect(a).toHaveAttribute('href', /utm_campaign=pod_us_fleet/);
@@ -308,7 +318,7 @@ for (const size of [{ width: 320, height: 568 }, { width: 360, height: 740 }, { 
     await open(page, '/');
     for (let i = 0; i < N; i++) {
       await on(page, i);
-      for (const b of [prev(page), next(page), tab(page, i)]) {
+      for (const b of [prev(page), next(page), page.locator('[data-hx-pick]')]) {
         const box = await b.boundingBox();
         expect(box.y + box.height).toBeLessThanOrEqual(size.height + 0.5);
         expect(Math.min(box.height, box.width)).toBeGreaterThanOrEqual(44);
@@ -323,7 +333,7 @@ test('larger text (200%): nothing is cut off and the controls stay reachable', a
   await open(page, '/');
   await page.addStyleTag({ content: '.hs__h{font-size:60px!important}.hs__text{font-size:31px!important}.hs__cat,.hs__note{font-size:26px!important}.hs__acts .btn{font-size:28px!important}' });
   for (let i = 0; i < N; i++) {
-    await tab(page, i).click();
+    await choose(page, i);
     await on(page, i);
     expect(await active(page).evaluate((s) => {
       const end = document.querySelector('.hx__view').getBoundingClientRect().bottom;
@@ -356,12 +366,12 @@ test('loading: pictures of far-away slides wait, and no film is fetched', async 
   await page.waitForTimeout(800);
   const has = (re) => got.some((u) => re.test(u));
   expect(has(/\.mp4/)).toBe(false);
-  expect(has(/hero-ecommerce-(640|960|1280|1440|1920)|driver-stops/)).toBe(false);
+  expect(has(/hero-ecommerce-(640|960|1280|1440|1920)|business-user/)).toBe(false);
   expect(await page.locator('[data-slide="6"] img[data-src]').count()).toBeGreaterThan(0);
 });
 
-const SIZES = [[320, 568], [360, 740], [375, 812], [390, 844], [393, 852], [414, 896], [430, 932], [768, 1024], [820, 1180], [1024, 768], [1280, 720], [1366, 768], [1440, 900], [1536, 864], [1920, 1080], [2560, 1440]];
-for (const [k, group] of [SIZES.slice(0, 8), SIZES.slice(8)].entries()) {
+const SIZES = [[320, 568], [360, 740], [375, 812], [390, 844], [393, 852], [414, 896], [430, 932], [844, 390], [932, 430], [768, 1024], [820, 1180], [1024, 768], [1280, 720], [1366, 768], [1440, 900], [1536, 864], [1662, 1080], [1920, 1080], [2560, 1440]];
+for (const [k, group] of [SIZES.slice(0, 5), SIZES.slice(5, 10), SIZES.slice(10, 15), SIZES.slice(15)].entries()) {
   test(`every slide at ${group.map((s) => s.join('x')).join(', ')}: nothing cut off, covered or jumping`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await open(page, '/');
@@ -369,7 +379,7 @@ for (const [k, group] of [SIZES.slice(0, 8), SIZES.slice(8)].entries()) {
       await page.setViewportSize({ width, height });
       let hero;
       for (let i = 0; i < N; i++) {
-        await tab(page, i).evaluate((e) => e.click());
+        await page.locator(`[data-hx-go="${i}"]`).evaluate((e) => e.click());
         await page.evaluate(() => { scrollTo(0, 0); return document.fonts.ready; });
         const where = `${width}x${height} slide ${i + 1}`;
         // where the hero is taller than the screen the sticky bar floats over the picture, so measure at the hero's end

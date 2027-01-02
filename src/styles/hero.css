@@ -13,9 +13,10 @@ html:has(.hx) .consent { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); 
 .hs--light { --bg: #fff; --fg: var(--ink); --soft: #3d4759; --accent: var(--blue-ink); }
 .hs.is-active, .hs.is-under { visibility: visible; }
 .hs.is-warming:not(.is-active, .is-under) { visibility: visible; clip-path: inset(0 0 0 100%); z-index: 0; } /* laid out ahead of time, nothing shows */
-.hs.is-active { transition: clip-path var(--wipe) var(--ease-in-out); }
+.hs.is-active, .hs.is-under { transition: clip-path var(--wipe) var(--ease-in-out); } /* also under: a change that is overtaken finishes below the next */
+.hs.is-under.is-leaving { clip-path: var(--from); }
 .hs.is-entering { visibility: visible; clip-path: var(--from); transition: none; }
-.hs.is-active .hs__copy { transition: translate var(--wipe) var(--ease-out); }
+.hs:is(.is-active, .is-under) .hs__copy { transition: translate var(--wipe) var(--ease-out); }
 .hs.is-entering .hs__copy { translate: var(--nudge) 0; transition: none; }
 .hs__in { transition: translate .22s var(--ease-out); }
 .hs__in.is-dragged { transition: none; }
@@ -39,7 +40,7 @@ html:has(.hx) .consent { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); 
 /* ---------- category bar ---------- */
 /* sticky: where the hero is taller than the screen (small phones, zoom), the bar stays at the screen's bottom edge */
 .hx__bar { position: sticky; bottom: 0; z-index: 3; background: var(--navy); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); }
-.hx__row { display: flex; align-items: center; gap: 8px; height: var(--bar); max-width: 1400px; margin: 0 auto; padding: 0 12px; }
+.hx__row { display: flex; align-items: center; gap: 8px; min-height: var(--bar); max-width: 1400px; margin: 0 auto; padding: 0 12px; }
 .hx__btn { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; transition: background-color .16s ease, transform .16s var(--ease-out); }
 .hx__btn svg { width: 20px; height: 20px; }
 .hx__btn:active { transform: scale(var(--press)); }
@@ -51,7 +52,8 @@ html:has(.hx) .consent { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); 
 .hx__tab[aria-selected='true'] { color: #fff; }
 .hx__tab[aria-selected='true']::after { transform: none; }
 .hx__tab:focus-visible { outline-offset: -4px; border-radius: 10px; }
-.hx__count { flex: none; min-width: 42px; text-align: center; font-size: 14.5px; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.78); }
+.hx__pick { display: none; }
+.hx__count { flex: none; min-width: 54px; text-align: center; font-size: 14.5px; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.78); }
 .hx__count b { color: #fff; }
 @media (hover: hover) and (pointer: fine) {
   .hx__btn:hover { background: rgba(255,255,255,.12); }
@@ -59,7 +61,10 @@ html:has(.hx) .consent { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); 
 }
 
 /* ---------- header on the homepage: a solid enough bar that logo and links read on every slide, also mid-change ---------- */
-html:has(.hx) .nav__inner::before { border-radius: 99px; inset: 0 -20px; }
+/* Logo, links, menu button and the surface behind them change in the same frame: a fading surface would leave a
+   white logo on white for a moment. */
+html:has(.hx) .nav__inner::before { border-radius: 99px; inset: 0 -20px; transition: none; }
+html:has(.hx) .nav__link { transition: background-color .16s ease; }
 html:has(.hx) .nav[data-over='dark']:not(.is-scrolled) .nav__inner::before { background: rgba(7,24,47,.86); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
 html:has(.hx) .nav[data-over='light']:not(.is-scrolled) .nav__inner::before { background: rgba(255,255,255,.92); box-shadow: inset 0 0 0 1px rgba(7,24,47,.08); }
 html:has(.hx) .nav__cta { border-radius: 99px; padding: 5px 5px 5px 18px; min-height: 46px; gap: 10px; }
@@ -68,22 +73,41 @@ html:has(.hx) .nav__burger { border-radius: 50%; }
 @media (max-width: 1080px) { html:has(.hx) .nav__inner::before { inset: 0 -6px; } }
 
 @media (min-width: 1700px) {
-  .hs__h { font-size: clamp(60px, min(3.6vw, 6.8svh), 68px); }
+  .hs__h { font-size: clamp(60px, min(3.6vw, 6.8svh), 62px); }
 }
-@media (max-width: 1279px) { .hx__tabs { justify-content: flex-start; } }
 
 /* ---------- phones and tablets: words, buttons, one picture, category bar ---------- */
 @media (max-width: 1023px) {
-  .hx { --bar: 60px; }
   .hs { min-height: clamp(480px, calc(100svh - var(--bar)), 1100px); }
-  .hs__in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 20px; padding: 96px var(--gutter) 14px; }
+  .hs__in { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 20px; padding: 96px var(--gutter) 14px; }
   .hs__copy { align-self: start; }
   .hs__h { font-size: clamp(38px, 6.6vw, 56px); }
   .hs__text { max-width: 58ch; }
   .hs__vis { min-height: 420px; }
-  .hx__row { padding: 0 6px; gap: 2px; }
-  /* the strip fades out at both ends: there is more to the left and right */
-  .hx__tabs { mask-image: linear-gradient(90deg, transparent, #000 22px calc(100% - 22px), transparent); padding: 0 16px; }
+}
+@media (min-width: 1280px) and (max-width: 1365px) { .hx__row { gap: 4px; } .hx__tab { padding-inline: 5px; font-size: 14px; } }
+/* below 1280px the nine names do not fit beside each other */
+@media (max-width: 1279px) {
+  .hx { --bar: 60px; }
+  /* Previous, the whole name of the current category, Next. The name opens the same list of tabs, as a pop-up. */
+  .hx__row { padding: 0 8px; justify-content: space-between; }
+  .hx__count { display: none; }
+  .hx__pick { flex: 0 1 260px; min-width: 0; min-height: 48px; padding: 4px 8px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px; color: #fff; transition: background-color .16s ease; }
+  .hx__pick:active, .is-open .hx__pick { background: rgba(255,255,255,.1); }
+  .hx__pick svg { flex: none; width: 18px; height: 18px; transition: rotate .2s var(--ease-out); }
+  .is-open .hx__pick svg { rotate: 180deg; }
+  .hx__now { display: grid; justify-items: center; line-height: 1.25; }
+  .hx__now b { font-size: 16px; font-weight: 700; }
+  .hx__now small { font-size: 13px; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.78); }
+  .hx__bar.is-open { z-index: 460; } /* above the cookie question */
+  .hx__tabs { position: absolute; inset-inline: 0; margin-inline: auto; bottom: calc(100% + 8px); width: min(320px, calc(100vw - 24px)); max-height: calc(100svh - 150px); display: grid; justify-content: stretch; padding: 6px; border-radius: 16px;
+    background: var(--navy-3); box-shadow: 0 24px 60px -16px rgba(3,12,26,.75), 0 0 0 1px rgba(255,255,255,.16); overflow: hidden auto;
+    visibility: hidden; opacity: 0; translate: 0 8px; transition: opacity .16s var(--ease-out), translate .16s var(--ease-out), visibility 0s .16s; }
+  .is-open .hx__tabs { visibility: visible; opacity: 1; translate: 0 0; transition: opacity .2s var(--ease-out), translate .2s var(--ease-out), visibility 0s; }
+  .hx__tab { height: auto; min-height: 44px; padding: 6px 14px; border-radius: 10px; font-size: 16px; text-align: left; color: #fff; }
+  .hx__tab i { display: inline-block; min-width: 2em; }
+  .hx__tab::after { display: none; }
+  .hx__tab[aria-selected='true'] { background: #fff; color: var(--navy); }
 }
 @media (max-width: 767px) {
   .hs__in { padding: 80px var(--gutter) 10px; gap: 14px; }
@@ -93,7 +117,6 @@ html:has(.hx) .nav__burger { border-radius: 50%; }
   .hs__acts { margin-top: 14px; gap: 8px; }
   .hs__acts .btn { min-height: 48px; padding: 8px 12px; font-size: 14.25px; gap: 6px; }
   .hs__acts:has(.btn + .btn) .btn__ic { display: none; }
-  .hs__vis { min-height: 216px; }
   .hs__note { margin-top: 8px; font-size: 12px; text-align: left; }
 }
 /* shorter phones (up to about 780px tall) */
@@ -103,16 +126,22 @@ html:has(.hx) .nav__burger { border-radius: 50%; }
   .hs__text { font-size: 15px; margin-top: 8px; line-height: 1.4; }
   .hs__acts { margin-top: 10px; gap: 6px; }
   .hs__acts .btn { min-height: 44px; }
-  .hs__vis { min-height: 168px; }
   .hs__note { margin-top: 6px; }
 }
-/* phones held sideways and other very short windows: the picture gives way to the words */
+/* phones held sideways: words and button on the left, the phone version of the picture on the right */
 @media (max-height: 480px) and (max-width: 1023px) {
-  .hs { min-height: 0; }
-  .hs__in { grid-template: auto / minmax(0, 1.2fr) minmax(0, 1fr); padding-top: 76px; }
-  .hs__h { font-size: 28px; }
-  .hs__vis { min-height: 200px; }
+  .hx { --bar: 54px; }
+  .hs { min-height: calc(100svh - var(--bar)); }
+  .hs__in { grid-template: auto / minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; padding: 76px var(--gutter) 12px; }
+  .hs__cat { font-size: 13px; margin-bottom: 6px; }
+  .hs.hs .hs__h { font-size: clamp(22px, 3.3vw, 29px); }
+  .hs__text { margin-top: 8px; font-size: 15px; line-height: 1.4; }
+  .hs__acts { margin-top: 12px; gap: 8px; }
+  .hs__acts .btn { min-height: 44px; padding: 8px 12px; font-size: 14px; }
+  .hs__acts:has(.btn + .btn) .btn__ic { display: none; }
+  .hs__note { margin-top: 6px; font-size: 12px; text-align: left; }
 }
+@media (max-height: 520px) and (max-width: 1279px) { .hx__tabs { grid-template-columns: repeat(3, 1fr); width: min(620px, calc(100vw - 24px)); } }
 /* without JavaScript every slide is simply shown, one after the other */
 @media (scripting: none) {
   .hs { grid-area: auto; visibility: visible; }

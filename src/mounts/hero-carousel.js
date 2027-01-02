@@ -2,11 +2,11 @@
 // slides never change on their own. Content: src/components/hero/slides.js. Tracking: ./hero-tracking.js.
 //
 // A change is a class change plus one interruptible CSS transition (styles/hero.css), so any number of fast
-// clicks ends on the right slide: the state is set at once and the picture catches up.
+// clicks ends on the right slide: the state is set at once and the picture catches up. The slides underneath stay
+// until that transition has really finished (never a timer: a slow phone starts late, and would show a bare frame).
 import { signal } from '../motion/common.js';
 import { mountHeroTracking } from './hero-tracking.js';
 
-const WIPE = 420; // ms, same as --wipe in hero.css
 const SWIPE = 45; // px
 
 export function mountHeroCarousel(root) {
@@ -17,7 +17,11 @@ export function mountHeroCarousel(root) {
   const slides = all('[data-slide]');
   const tabs = all('[data-hx-go]');
   const strip = one('[data-hx-tabs]');
-  const count = one('[data-hx-cur]');
+  const counts = all('[data-hx-cur]');
+  const bar = one('[data-hx-ctl]');
+  const pick = one('[data-hx-pick]');
+  const pickName = one('[data-hx-name]');
+  const compact = matchMedia('(max-width: 1279px)'); // the categories are a pop-up list, see hero.css
   const status = one('[data-hx-status]');
   const nav = document.querySelector('[data-nav]');
   const n = slides.length;
@@ -27,12 +31,13 @@ export function mountHeroCarousel(root) {
   const tracking = mountHeroTracking(rp, sig);
   let cur = 0;
   let top = 1;
-  let warm = 0;
+  let run = 0; // number of the newest change; anything older that reports back is ignored
 
   // a slide's images load when it, or its neighbour, is opened
   const load = (i) => slides[(i + n) % n].querySelectorAll('img[data-src]').forEach((im) => {
     if (im.dataset.srcset) im.srcset = im.dataset.srcset;
     im.src = im.dataset.src;
+    im.decode?.().catch(() => {}); // ready to paint before the slide is opened
     delete im.dataset.src;
     delete im.dataset.srcset;
   });
@@ -47,7 +52,7 @@ export function mountHeroCarousel(root) {
     if (!ready.has(j)) {
       ready.add(j);
       const s = slides[j];
-      if (j !== cur) { s.classList.add('is-warming', 'is-live'); void s.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => { s.classList.remove('is-warming'); if (j !== cur) s.classList.remove('is-live'); })); }
+      if (j !== cur) { s.classList.add('is-warming'); if (!calm.matches) s.classList.add('is-live'); void s.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => { s.classList.remove('is-warming'); if (j !== cur) s.classList.remove('is-live'); })); }
     }
     then?.();
   });
@@ -55,13 +60,35 @@ export function mountHeroCarousel(root) {
   on(rp, 'error', (e) => e.target.matches?.('.hx__view img') && e.target.classList.add('is-missing'), { capture: true });
 
   const header = () => { if (nav) nav.dataset.over = slides[cur].dataset.theme; }; // used at the top of the page; once scrolled the header is always white
-  const center = (smooth) => strip.scrollTo({ left: tabs[cur].offsetLeft - (strip.clientWidth - tabs[cur].offsetWidth) / 2, behavior: smooth && !calm.matches ? 'smooth' : 'auto' });
+  const center = (smooth) => !compact.matches && strip.scrollTo({ left: tabs[cur].offsetLeft - (strip.clientWidth - tabs[cur].offsetWidth) / 2, behavior: smooth && !calm.matches ? 'smooth' : 'auto' });
 
   function play(slide) {
     slide.classList.remove('is-live');
     if (calm.matches) return;
     void slide.offsetWidth; // start the slide's short animation from the beginning
     slide.classList.add('is-live');
+  }
+
+  // Follows the change that was just started. The header takes the new slide's colors when the edge passes the
+  // middle of the screen, in one step; the other slides are put away when nothing moves any more.
+  function finish(inc, dir) {
+    const id = ++run;
+    const wipes = slides.flatMap((s) => s.getAnimations?.().filter((a) => a.transitionProperty === 'clip-path') || []);
+    const wipe = wipes.find((a) => a.effect.target === inc) || wipes[0];
+    const done = () => {
+      if (id !== run || sig.aborted) return;
+      slides.forEach((s) => s !== inc && s.classList.remove('is-under', 'is-leaving', 'is-live'));
+      header();
+      prepare(cur + dir, () => prepare(cur - dir));
+    };
+    if (!wipe) return done();
+    const half = () => {
+      if (id !== run) return;
+      if ((wipe.effect.getComputedTiming().progress ?? 1) >= 0.5) header();
+      else requestAnimationFrame(half);
+    };
+    requestAnimationFrame(half);
+    Promise.allSettled(wipes.map((a) => a.finished)).then(done);
   }
 
   function go(to, dir, { announce = true } = {}) {
@@ -72,48 +99,66 @@ export function mountHeroCarousel(root) {
     cur = i;
     load(i);
     ready.add(i);
-    clearTimeout(warm);
-    warm = setTimeout(() => prepare(i + dir, () => prepare(i - dir)), WIPE + 60);
 
-    // the new slide is drawn over the old one, from the side the visitor is heading to
-    inc.style.setProperty('--from', dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)');
-    inc.style.setProperty('--nudge', `${dir * 48}px`);
-    inc.style.zIndex = ++top;
-    inc.classList.add('is-entering');
-    void inc.offsetWidth;
+    // The new slide is drawn over the old one, from the side the visitor is heading to. If it is still on screen (the
+    // visitor turned back halfway), it stays where it is and whatever lies above it withdraws the way it came.
+    const back = inc.matches('.is-under, .is-leaving');
+    if (!back) {
+      inc.style.setProperty('--from', dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)');
+      inc.style.setProperty('--nudge', `${dir * 48}px`);
+      inc.style.zIndex = ++top;
+      inc.classList.add('is-entering');
+      void inc.offsetWidth;
+    }
     slides.forEach((s) => {
       s.classList.toggle('is-active', s === inc);
       s.inert = s !== inc;
-      if (s !== inc) s.classList.remove('is-live');
     });
     // the page's h1 is on slide 1 and hidden with it, so the slide being read takes over as the main heading
     const h = inc.querySelector('.hs__h');
     h.setAttribute('role', 'heading');
     h.setAttribute('aria-level', '1');
-    clearTimeout(out._off);
-    clearTimeout(inc._off);
     out.classList.add('is-under');
-    inc.classList.remove('is-entering', 'is-under');
-    out._off = setTimeout(() => out.classList.remove('is-under'), calm.matches ? 0 : WIPE);
+    inc.classList.remove('is-entering', 'is-under', 'is-leaving');
+    if (back) slides.forEach((s) => s !== inc && s.matches('.is-under') && +s.style.zIndex > +inc.style.zIndex && s.classList.add('is-leaving'));
     play(inc);
+    finish(inc, dir);
 
     tabs.forEach((t, j) => {
       t.setAttribute('aria-selected', String(j === i));
       t.tabIndex = j === i ? 0 : -1;
     });
-    count.textContent = i + 1;
+    counts.forEach((c) => { c.textContent = String(i + 1).padStart(2, '0'); });
+    pickName.textContent = tabs[i].dataset.name;
     if (announce) status.textContent = slides[i].getAttribute('aria-label'); // a focused tab already says this itself
     center(true);
-    header();
     tracking.shown(slides[i], i);
   }
+
+  /* phones and tablets: the current category opens the list of all nine */
+  const isOpen = () => bar.classList.contains('is-open');
+  function menu(open, back) {
+    if (open === isOpen()) return;
+    bar.classList.toggle('is-open', open);
+    pick.setAttribute('aria-expanded', String(open));
+    if (open) tabs[cur].focus({ preventScroll: true });
+    else if (back) pick.focus({ preventScroll: true });
+  }
+  const orient = () => { menu(false); strip.setAttribute('aria-orientation', compact.matches ? 'vertical' : 'horizontal'); };
+  orient();
+  on(compact, 'change', () => { orient(); center(false); });
+  on(pick, 'click', () => menu(!isOpen()));
+  on(document, 'pointerdown', (e) => { if (isOpen() && !bar.contains(e.target)) menu(false); });
+  on(bar, 'focusout', (e) => { if (isOpen() && e.relatedTarget && !bar.contains(e.relatedTarget)) menu(false); });
 
   /* controls */
   on(one('[data-hx-prev]'), 'click', () => go(cur - 1, -1));
   on(one('[data-hx-next]'), 'click', () => go(cur + 1, 1));
-  tabs.forEach((t, i) => on(t, 'click', () => go(i, i > cur ? 1 : -1, { announce: false })));
-  on(one('[data-hx-ctl]'), 'keydown', (e) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  tabs.forEach((t, i) => on(t, 'click', () => { go(i, i > cur ? 1 : -1, { announce: false }); menu(false, true); }));
+  on(bar, 'keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) { e.stopPropagation(); return menu(false, true); }
+    if (e.target === pick && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); return menu(true); }
+    const step = { ArrowRight: 1, ArrowLeft: -1, ...(isOpen() && { ArrowDown: 1, ArrowUp: -1 }) }[e.key];
     const end = { Home: 0, End: n - 1 }[e.key];
     if (e.altKey || e.ctrlKey || e.metaKey || (!step && end === undefined)) return;
     e.preventDefault();
@@ -129,7 +174,8 @@ export function mountHeroCarousel(root) {
   const view = one('.hx__view');
   const settle = () => { if (drag) { drag.el.style.translate = ''; drag.el.classList.remove('is-dragged'); drag = null; } };
   on(view, 'pointerdown', (e) => {
-    if (e.pointerType === 'mouse' || !e.isPrimary) return;
+    if (!e.isPrimary) return settle(); // a second finger: the visitor is zooming, not swiping
+    if (e.pointerType === 'mouse') return;
     drag = { x: e.clientX, y: e.clientY, t: e.timeStamp, el: slides[cur].querySelector('.hs__in') };
   });
   on(view, 'pointermove', (e) => {
@@ -156,7 +202,7 @@ export function mountHeroCarousel(root) {
   /* hold the animation while nobody can see it */
   const io = new IntersectionObserver(([en]) => rp.classList.toggle('is-away', !en.isIntersecting));
   io.observe(rp);
-  sig.addEventListener('abort', () => { io.disconnect(); clearTimeout(warm); });
+  sig.addEventListener('abort', () => { io.disconnect(); run++; });
   on(document, 'visibilitychange', () => rp.classList.toggle('is-hidden-tab', document.hidden));
   on(window, 'resize', () => center(false), { passive: true });
 
