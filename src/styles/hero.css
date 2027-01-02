@@ -1,5 +1,7 @@
 /* Homepage carousel: the frame every slide shares. Compositions: hero-slides.css. Animation: hero-motion.css. */
-.hx { --wipe: .42s; --bar: 64px; position: relative; background: var(--navy); color: #fff; }
+.hx { --wipe: .54s; /* the edge between two slides leans like the strokes of the logo; the last corner of each shape stands outside the slide */
+  --whole: polygon(0 0, 145% 0, 100% 100%, -45% 100%); --gone-r: polygon(145% 0, 145% 0, 100% 100%, 100% 100%); --gone-l: polygon(0 0, 0 0, -45% 100%, -45% 100%);
+  --bar: 64px; position: relative; background: var(--navy); color: #fff; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* the cookie question stays clear of the carousel controls */
@@ -7,12 +9,12 @@ html:has(.hx) .consent { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); 
 
 /* All slides share one grid cell: the hero is as tall as the tallest one, so the controls stay put. */
 .hx__view { display: grid; isolation: isolate; overflow: clip; touch-action: pan-y; }
-.hs { grid-area: 1 / 1; min-width: 0; display: grid; position: relative; visibility: hidden; clip-path: inset(0);
+.hs { grid-area: 1 / 1; min-width: 0; display: grid; position: relative; visibility: hidden; clip-path: var(--whole);
   min-height: clamp(540px, calc(100svh - var(--bar)), 1040px); background: var(--bg); color: var(--fg); }
 .hs--dark { --bg: var(--navy); --fg: #fff; --soft: rgba(255,255,255,.84); --accent: var(--cyan); }
-.hs--light { --bg: #fff; --fg: var(--ink); --soft: #3d4759; --accent: var(--blue-ink); }
+.hs--light { --bg: #fff; --fg: var(--ink); --soft: #464646; --accent: var(--blue-ink); }
 .hs.is-active, .hs.is-under { visibility: visible; }
-.hs.is-warming:not(.is-active, .is-under) { visibility: visible; clip-path: inset(0 0 0 100%); z-index: 0; } /* laid out ahead of time, nothing shows */
+.hs.is-warming:not(.is-active, .is-under) { visibility: visible; clip-path: var(--gone-r); z-index: 0; } /* laid out ahead of time, nothing shows */
 .hs.is-active, .hs.is-under { transition: clip-path var(--wipe) var(--ease-in-out); } /* also under: a change that is overtaken finishes below the next */
 .hs.is-under.is-leaving { clip-path: var(--from); }
 .hs.is-entering { visibility: visible; clip-path: var(--from); transition: none; }
@@ -51,7 +53,7 @@ html:has(.hx) .consent { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); 
 .hx__tab::after { content: ''; position: absolute; inset: auto 9px 6px; height: 3px; border-radius: 2px; background: var(--cyan); transform: scaleX(0); transform-origin: 0 50%; transition: transform .22s var(--ease-out); }
 .hx__tab[aria-selected='true'] { color: #fff; }
 .hx__tab[aria-selected='true']::after { transform: none; }
-.hx__tab:focus-visible { outline-offset: -4px; border-radius: 10px; }
+.hx__tab:focus-visible { outline-offset: -4px; border-radius: 0; }
 .hx__pick { display: none; }
 .hx__count { flex: none; min-width: 54px; text-align: center; font-size: 14.5px; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.78); }
 .hx__count b { color: #fff; }
@@ -63,11 +65,11 @@ html:has(.hx) .consent { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); 
 /* ---------- header on the homepage: a solid enough bar that logo and links read on every slide, also mid-change ---------- */
 /* Logo, links, menu button and the surface behind them change in the same frame: a fading surface would leave a
    white logo on white for a moment. */
-html:has(.hx) .nav__inner::before { border-radius: 99px; inset: 0 -20px; transition: none; }
+html:has(.hx) .nav__inner::before { border-radius: 0; inset: 0 -20px; transition: none; }
 html:has(.hx) .nav__link { transition: background-color .16s ease; }
-html:has(.hx) .nav[data-over='dark']:not(.is-scrolled) .nav__inner::before { background: rgba(7,24,47,.86); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
-html:has(.hx) .nav[data-over='light']:not(.is-scrolled) .nav__inner::before { background: rgba(255,255,255,.92); box-shadow: inset 0 0 0 1px rgba(7,24,47,.08); }
-html:has(.hx) .nav__cta { border-radius: 99px; padding: 5px 5px 5px 18px; min-height: 46px; gap: 10px; }
+html:has(.hx) .nav[data-over='dark']:not(.is-scrolled) .nav__inner::before { background: rgba(0,0,0,.86); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+html:has(.hx) .nav[data-over='light']:not(.is-scrolled) .nav__inner::before { background: rgba(255,255,255,.92); box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+html:has(.hx) .nav__cta { border-radius: 0; padding: 5px 5px 5px 18px; min-height: 46px; gap: 10px; }
 html:has(.hx) .nav__cta .btn__ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.18); }
 html:has(.hx) .nav__burger { border-radius: 50%; }
 @media (max-width: 1080px) { html:has(.hx) .nav__inner::before { inset: 0 -6px; } }
@@ -92,7 +94,7 @@ html:has(.hx) .nav__burger { border-radius: 50%; }
   /* Previous, the whole name of the current category, Next. The name opens the same list of tabs, as a pop-up. */
   .hx__row { padding: 0 8px; justify-content: space-between; }
   .hx__count { display: none; }
-  .hx__pick { flex: 0 1 260px; min-width: 0; min-height: 48px; padding: 4px 8px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px; color: #fff; transition: background-color .16s ease; }
+  .hx__pick { flex: 0 1 260px; min-width: 0; min-height: 48px; padding: 4px 8px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 0; color: #fff; transition: background-color .16s ease; }
   .hx__pick:active, .is-open .hx__pick { background: rgba(255,255,255,.1); }
   .hx__pick svg { flex: none; width: 18px; height: 18px; transition: rotate .2s var(--ease-out); }
   .is-open .hx__pick svg { rotate: 180deg; }
@@ -100,11 +102,11 @@ html:has(.hx) .nav__burger { border-radius: 50%; }
   .hx__now b { font-size: 16px; font-weight: 700; }
   .hx__now small { font-size: 13px; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.78); }
   .hx__bar.is-open { z-index: 460; } /* above the cookie question */
-  .hx__tabs { position: absolute; inset-inline: 0; margin-inline: auto; bottom: calc(100% + 8px); width: min(320px, calc(100vw - 24px)); max-height: calc(100svh - 150px); display: grid; justify-content: stretch; padding: 6px; border-radius: 16px;
-    background: var(--navy-3); box-shadow: 0 24px 60px -16px rgba(3,12,26,.75), 0 0 0 1px rgba(255,255,255,.16); overflow: hidden auto;
+  .hx__tabs { position: absolute; inset-inline: 0; margin-inline: auto; bottom: calc(100% + 8px); width: min(320px, calc(100vw - 24px)); max-height: calc(100svh - 150px); display: grid; justify-content: stretch; padding: 6px; border-radius: 0;
+    background: var(--navy-3); box-shadow: 0 24px 60px -16px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.16); overflow: hidden auto;
     visibility: hidden; opacity: 0; translate: 0 8px; transition: opacity .16s var(--ease-out), translate .16s var(--ease-out), visibility 0s .16s; }
   .is-open .hx__tabs { visibility: visible; opacity: 1; translate: 0 0; transition: opacity .2s var(--ease-out), translate .2s var(--ease-out), visibility 0s; }
-  .hx__tab { height: auto; min-height: 44px; padding: 6px 14px; border-radius: 10px; font-size: 16px; text-align: left; color: #fff; }
+  .hx__tab { height: auto; min-height: 44px; padding: 6px 14px; border-radius: 0; font-size: 16px; text-align: left; color: #fff; }
   .hx__tab i { display: inline-block; min-width: 2em; }
   .hx__tab::after { display: none; }
   .hx__tab[aria-selected='true'] { background: #fff; color: var(--navy); }

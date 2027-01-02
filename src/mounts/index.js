@@ -1,5 +1,6 @@
 // Page behaviour, loaded per page so a visitor only downloads what the page they are on needs.
 import { stepper } from './steps.js';
+import { scrollSteps } from './scroll-steps.js';
 import { signal } from '../motion/common.js';
 import { POD_STATES } from '../data/pod-states.js';
 
@@ -10,7 +11,8 @@ const $$ = (r, s) => Array.from(r.querySelectorAll(s));
 export function steps(root, extras = {}) {
   $$(root, '[data-steps]').forEach((el) => {
     const name = el.dataset.steps;
-    stepper(el, { captions: name === 'pod' ? POD_STATES : undefined, onStep: extras[name]?.(el) });
+    const s = stepper(el, { captions: name === 'pod' ? POD_STATES : undefined, onStep: extras[name]?.(el) });
+    if (el.hasAttribute('data-scroll-steps')) scrollSteps(el, s);
   });
 }
 

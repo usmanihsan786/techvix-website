@@ -48,9 +48,9 @@
 .avid__text { border-block: 1px solid var(--line-2); }
 .avid__text summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 700; color: var(--blue-ink); }
 .avid__text ol { display: grid; gap: 10px; padding-bottom: 18px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
-.avid__frame { aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: #e9eefc; box-shadow: 0 0 0 1px var(--line-2); }
+.avid__frame { aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden; background: #eeeeee; box-shadow: 0 0 0 1px var(--line-2); }
 .avid__frame > * { width: 100%; height: 100%; }
-.avid__frame video { background: #07182f; object-fit: contain; }
+.avid__frame video { background: #0c0c0c; object-fit: contain; }
 .avid__play { position: relative; display: block; }
 .avid__play img { width: 100%; height: 100%; object-fit: cover; }
 .avid__tall { display: none; }
@@ -80,7 +80,7 @@
 
 /* ---------- forms: shared details ---------- */
 .form__grid { align-items: start; gap: 18px 16px; }
-.fld input, .fld select, .fld textarea { min-height: 52px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px rgba(7,24,47,.5); background: #fff; transition: box-shadow .16s ease; }
+.fld input, .fld select, .fld textarea { min-height: 52px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px rgba(0,0,0,.5); background: #fff; transition: box-shadow .16s ease; }
 .fld :is(input, select, textarea):focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
 .fld.is-error :is(input, select, textarea) { box-shadow: inset 0 0 0 2px #b3261e; }
 .fld ::placeholder { color: var(--muted); opacity: 1; }

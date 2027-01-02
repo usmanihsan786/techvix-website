@@ -62,8 +62,9 @@ test('phone homepage prioritizes trucking, founder and POD with every service an
   await page.setViewportSize(PHONE);
   await open(page, '/');
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
-  expect(height).toBeLessThanOrEqual(9 * PHONE.height);
-  await expect(page.locator('[data-rp] + .tms + .fdr .fdr__photo img')).toHaveAttribute('src', /founder-?\d*\.webp/);
+  // the phone version has its own full-width pictures, founder photo and logo mark, so it is allowed about 11 screens
+  expect(height).toBeLessThanOrEqual(11.2 * PHONE.height);
+  await expect(page.locator('[data-rp] + .tms + .fdr .fdr__photo img')).toHaveAttribute('src', /usman-ihsan-?\d*\.webp/);
   await expect(page.locator('.fdr a[href^="https://www.linkedin.com/in/"]')).toBeVisible();
   await expect(page.locator('.fdr a[href="mailto:hello@techvix.us"]')).toBeVisible();
   await expect(page.locator('.wwb a[href^="/services/"]:visible')).toHaveCount(10);

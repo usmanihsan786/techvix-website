@@ -17,7 +17,7 @@ export const SITE = {
   // founder's personal profile (the company pages are in social-links.js)
   linkedinUrl: 'https://www.linkedin.com/in/usmanihsan786',
   // founder headshot; until it is provided a neutral placeholder is shown
-  founderPhoto: '/brand/founder.webp',
+  founderPhoto: '/brand/usman-ihsan.webp',
   founderPhotoFallback: '/brand/founder-placeholder.svg',
 };
 

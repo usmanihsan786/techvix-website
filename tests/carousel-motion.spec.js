@@ -7,7 +7,7 @@ const IDS = ['overview', 'trucking', 'documents', 'websites', 'webapps', 'custom
 const active = (p) => p.locator('[data-slide].is-active');
 const settled = async (p, i) => {
   await expect(active(p)).toHaveAttribute('data-id', IDS[i]);
-  await expect.poll(() => p.evaluate(() => document.querySelectorAll('.is-under').length || getComputedStyle(document.querySelector('[data-slide].is-active')).clipPath)).toBe('inset(0px)');
+  await expect.poll(() => p.evaluate(() => document.querySelectorAll('.is-under').length + document.querySelector('[data-slide].is-active').getAnimations().filter((a) => a.transitionProperty === 'clip-path').length)).toBe(0);
 };
 
 // Runs in the page: performs `presses` ('next' / 'prev', some milliseconds apart) and looks at every frame until all is
@@ -20,16 +20,19 @@ const watch = ({ presses, gap = 0, block = 0, resize = false }) => new Promise((
   let frames = 0, quiet = 0, left = presses.length, height;
   const look = () => {
     frames++;
-    // every slide that is visible covers a strip of the hero, given by its clip-path; together they must cover all of it
+    // every slide that is visible covers a leaning strip of the hero (top left, top right, bottom right, bottom left of its
+    // clip-path); together they must cover the whole top edge and the whole bottom edge
     const w = slides[0].offsetWidth;
-    const strips = slides.filter((s) => getComputedStyle(s).visibility !== 'hidden').map((s) => {
-      const v = (getComputedStyle(s).clipPath.match(/[\d.]+(%|px)?/g) || ['0']).map((x) => (x.endsWith('%') ? (parseFloat(x) / 100) * w : parseFloat(x)));
-      const [, r, , l] = v.length === 1 ? [v[0], v[0], v[0], v[0]] : v.length === 2 ? [v[0], v[1], v[0], v[1]] : v.length === 3 ? [v[0], v[1], v[2], v[1]] : v;
-      return [l, w - r];
-    }).sort((a, b) => a[0] - b[0]);
-    let to = 0;
-    for (const [a, b] of strips) if (a <= to + 1) to = Math.max(to, b);
-    if (to < w - 1) bad.add(`bare from ${Math.round(to)} to ${w}`);
+    const shapes = slides.filter((s) => getComputedStyle(s).visibility !== 'hidden').map((s) => {
+      const v = getComputedStyle(s).clipPath.match(/polygon\((.*)\)/)[1].split(',').map((p) => { const x = p.trim().split(' ')[0]; return x.endsWith('%') ? (parseFloat(x) / 100) * w : parseFloat(x); });
+      if (v.length !== 4 || v.some(Number.isNaN)) bad.add('unknown shape');
+      return v;
+    });
+    for (const [edge, l, r] of [['top', 0, 1], ['bottom', 3, 2]]) {
+      let to = 0;
+      for (const [a, b] of shapes.map((v) => [v[l], v[r]]).sort((a, b) => a[0] - b[0])) if (a <= to + 1) to = Math.max(to, b);
+      if (to < w - 1) bad.add(`bare ${edge} from ${Math.round(to)} to ${w}`);
+    }
     // the logo and the surface behind it always belong together
     const over = nav.dataset.over;
     const dark = shown(nav.querySelector('.nav__logo--dark'));
@@ -100,11 +103,11 @@ test('resizing in the middle of a change finishes it properly', async ({ page })
 test('the header reads at the top, after scrolling down and back, and after coming back to the page', async ({ page }) => {
   await page.setViewportSize(PHONE);
   await open(page, '/');
-  const head = () => page.evaluate(() => { const n = document.querySelector('[data-nav]'); return [getComputedStyle(n.querySelector('.nav__logo--dark')).display !== 'none', getComputedStyle(n.querySelector('.nav__inner'), '::before').backgroundColor]; });
+  const head = () => page.evaluate(() => { const n = document.querySelector('[data-nav]'); return [getComputedStyle(n.querySelector('.nav__logo--dark')).display !== 'none', getComputedStyle(n).backgroundColor]; });
   for (let i = 0; i < 9; i++) {
-    const dark = ![0, 1, 4, 6, 8].includes(i);
+    const dark = true; // every slide is light now
     await settled(page, i);
-    expect(await head(), NAMES[i]).toEqual([dark, dark ? 'rgba(255, 255, 255, 0.92)' : 'rgba(7, 24, 47, 0.86)']);
+    await expect.poll(head, NAMES[i]).toEqual([dark, dark ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)']);
     await page.evaluate(() => scrollTo(0, 500));
     await expect.poll(head).toEqual([true, 'rgb(255, 255, 255)']);
     await page.evaluate(() => scrollTo(0, 0));
@@ -113,7 +116,7 @@ test('the header reads at the top, after scrolling down and back, and after comi
   }
   await page.goto('/work');
   await page.goBack();
-  await expect.poll(async () => (await head())[0]).toBe(false);
+  await expect.poll(head).toEqual([true, 'rgb(255, 255, 255)']);
 });
 
 for (const [width, height] of [[320, 568], [360, 740], [390, 844], [768, 1024], [844, 390], [1024, 768]]) {

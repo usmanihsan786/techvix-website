@@ -1,38 +1,40 @@
 :root {
-  --navy: #07182f;
-  --navy-2: #0c2140;
-  --navy-3: #122a4d;
-  --navy-4: #1b375f;
-  --blue: #2f6bff;
-  --blue-fill: #2a63f0; /* brand blue, a touch deeper so white text on it passes 4.5:1 */
-  --blue-d: #1f53cf;
-  --blue-ink: #1f53cf; /* blue for text on white and grey */
-  --blue-l: #e8efff;
-  --cyan: #38d8ff;
+/* Black and white, like the logo. Color comes only from photos, product screens and status signals.
+     The token names are older than the palette: "navy" is the dark surface, "blue" the action color. */
+  --navy: #000;
+  --navy-2: #111;
+  --navy-3: #1a1a1a;
+  --navy-4: #333;
+  --blue: #000;
+  --blue-fill: #000;
+  --blue-d: #333;
+  --blue-ink: #000;
+  --blue-l: #ececec;
+  --cyan: #fff; /* accent on dark surfaces */
   --white: #ffffff;
-  --grey: #f5f7fa;
-  --grey-2: #eaeef4;
-  --grey-3: #dde3ec;
-  --muted: #545e70;
-  --ink: #07182f;
-  --ink-2: #2a3142;
-  --line: rgba(7,24,47, 0.1);
-  --line-2: rgba(7,24,47, 0.16);
+  --grey: #f3f3f3;
+  --grey-2: #e8e8e8;
+  --grey-3: #dadada;
+  --muted: #555;
+  --ink: #000;
+  --ink-2: #222;
+  --line: rgba(0,0,0,.1);
+  --line-2: rgba(0,0,0,.16);
   --line-d: rgba(255, 255, 255, 0.1);
   --line-d2: rgba(255, 255, 255, 0.18);
   --text-d: rgba(255, 255, 255, 0.76);
 
-  --font: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Figtree Variable', 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
-  --r-xl: 20px;
-  --r-lg: 16px;
-  --r-md: 12px;
-  --r-sm: 8px;
+  --r-xl: 0px;
+  --r-lg: 0px;
+  --r-md: 0px;
+  --r-sm: 0px;
   --gutter: clamp(16px, 4vw, 56px);
   --maxw: 1360px;
   --sec: clamp(72px, 8vw, 124px);
-  --shadow: 0 1px 2px rgba(7, 24, 47, 0.06), 0 12px 32px -12px rgba(7, 24, 47, 0.2);
+  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 32px -12px rgba(0,0,0,.2);
   --shadow-d: 0 2px 6px rgba(0, 0, 0, 0.3), 0 24px 48px -20px rgba(0, 0, 0, 0.55);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -74,7 +76,7 @@ ol, ul { list-style: none; }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 
-.skip { position: fixed; left: 12px; top: -60px; z-index: 1000; background: var(--blue-fill); color: #fff; padding: 10px 16px; border-radius: 10px; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 1000; background: var(--blue-fill); color: #fff; padding: 10px 16px; border-radius: 0; }
 .skip:focus { top: 12px; }
 
 .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding-inline: var(--gutter); }

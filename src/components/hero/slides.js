@@ -22,7 +22,7 @@ const CONCEPT = 'Concept preview · sample data';
 
 export const HERO_SLIDES = [
   {
-    id: 'overview', nav: 'Overview', tone: 'dark', story: 1.4, visual: overview,
+    id: 'overview', nav: 'Overview', tone: 'light', story: 1.4, visual: overview,
     category: 'Custom software &amp; AI automation',
     heading: ['Software Built', 'Around Your Business.'],
     text: 'We build custom software, websites, mobile apps and AI automation for businesses that want to simplify operations and grow.',
@@ -31,7 +31,7 @@ export const HERO_SLIDES = [
     note: 'Techvix TMS screens with demo data',
   },
   {
-    id: 'trucking', nav: 'Trucking', tone: 'dark', story: 2.6, visual: trucking,
+    id: 'trucking', nav: 'Trucking', tone: 'light', story: 2.6, visual: trucking,
     category: 'Trucking &amp; freight · Techvix TMS AI',
     heading: ['From Dispatch to Delivery.', 'One Connected System.'],
     text: 'Manage loads, coordinate drivers and collect delivery documents through one connected trucking management system.',
@@ -57,7 +57,7 @@ export const HERO_SLIDES = [
     note: `${CONCEPT} · designed by Techvix`,
   },
   {
-    id: 'webapps', nav: 'Web Apps', tone: 'dark', story: 2.8, visual: webapps,
+    id: 'webapps', nav: 'Web Apps', tone: 'light', story: 2.8, visual: webapps,
     category: 'Web applications · Dashboards · Portals',
     heading: ['Your Entire Operation.', 'One Dashboard.'],
     text: 'Give your team a central place to manage customers, requests, records and daily operations with a web application built around your workflow.',
@@ -73,7 +73,7 @@ export const HERO_SLIDES = [
     note: CONCEPT,
   },
   {
-    id: 'mobile', nav: 'Mobile Apps', tone: 'dark', story: 2.4, visual: mobile,
+    id: 'mobile', nav: 'Mobile Apps', tone: 'light', story: 2.4, visual: mobile,
     category: 'iOS &amp; Android applications',
     heading: ['Put Your Business', 'in Their Hands.'],
     text: 'Build mobile apps that help customers book services, technicians complete jobs and drivers stay connected with the office.',
@@ -89,7 +89,7 @@ export const HERO_SLIDES = [
     note: CONCEPT,
   },
   {
-    id: 'integrations', nav: 'Integrations', tone: 'dark', story: 2.6, visual: integrations,
+    id: 'integrations', nav: 'Integrations', tone: 'light', story: 2.6, visual: integrations,
     category: 'API integrations · Software modernization',
     heading: ['Connect Your Systems.', 'Modernize Your Software.'],
     text: 'Connect your existing tools, reduce duplicate data entry and modernize outdated software without disrupting the work your business depends on.',

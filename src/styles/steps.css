@@ -8,7 +8,7 @@
 .rail button.is-done { border-color: var(--blue); }
 .rail button[aria-current] { color: var(--ink); border-color: var(--blue); }
 [data-theme='dark'] .rail button { color: var(--text-d); border-color: var(--line-d2); }
-[data-theme='dark'] .rail button.is-done { border-color: #7ea5ff; }
+[data-theme='dark'] .rail button.is-done { border-color: #a3a3a3; }
 [data-theme='dark'] .rail button[aria-current] { color: #fff; border-color: #fff; }
 @media (hover: hover) and (pointer: fine) {
   .rail button:hover { color: var(--ink); }
@@ -104,5 +104,5 @@
 .wat__in > p { font-weight: 700; }
 .wat__in ul { display: flex; flex-wrap: wrap; gap: 10px 26px; }
 .wat__tile { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 0; background: none; box-shadow: none; font-weight: 600; color: var(--ink-2); font-size: 15px; }
-.wat__tile .eco__logo, .wat__tile .eco__logo .tsym { width: 26px; height: 26px; border-radius: 6px; }
+.wat__tile .eco__logo, .wat__tile .eco__logo .tsym { width: 26px; height: 26px; border-radius: 0; }
 .wat__tile .eco__logo img { width: 24px; height: 24px; object-fit: contain; }

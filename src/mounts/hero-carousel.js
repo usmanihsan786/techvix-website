@@ -82,9 +82,10 @@ export function mountHeroCarousel(root) {
       prepare(cur + dir, () => prepare(cur - dir));
     };
     if (!wipe) return done();
+    const pass = dir > 0 ? 0.66 : 0.34; // the edge leans: along the top, under the header, it passes the middle at this point
     const half = () => {
       if (id !== run) return;
-      if ((wipe.effect.getComputedTiming().progress ?? 1) >= 0.5) header();
+      if ((wipe.effect.getComputedTiming().progress ?? 1) >= pass) header();
       else requestAnimationFrame(half);
     };
     requestAnimationFrame(half);
@@ -104,7 +105,7 @@ export function mountHeroCarousel(root) {
     // visitor turned back halfway), it stays where it is and whatever lies above it withdraws the way it came.
     const back = inc.matches('.is-under, .is-leaving');
     if (!back) {
-      inc.style.setProperty('--from', dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)');
+      inc.style.setProperty('--from', dir > 0 ? 'var(--gone-r)' : 'var(--gone-l)');
       inc.style.setProperty('--nudge', `${dir * 48}px`);
       inc.style.zIndex = ++top;
       inc.classList.add('is-entering');

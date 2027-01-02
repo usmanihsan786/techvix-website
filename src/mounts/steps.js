@@ -35,7 +35,7 @@ export function stepper(root, { captions, onStep } = {}) {
       b.classList.toggle('is-done', i < cur && !(root.hasAttribute('data-as-is') && i > 2));
       b.closest('li')?.classList.toggle('on', i === cur);
     });
-    panels.forEach((p) => { p.inert = !inStep(p, cur); p.classList.toggle('on', !p.inert); });
+    panels.forEach((p) => { p.inert = !inStep(p, cur); p.classList.toggle('on', !p.inert); p.classList.toggle('is-past', Math.max(...(p.dataset.in ?? p.dataset.panel).split(' ')) < cur); });
     if (caption && captions) {
       const [t, d] = captions[cur];
       caption.innerHTML = `<b>${cur + 1} of ${captions.length}: ${t}</b> <span>${d}</span>`;
@@ -80,5 +80,7 @@ export function stepper(root, { captions, onStep } = {}) {
   signal().addEventListener('abort', () => clearInterval(timer));
   paint();
   label();
-  return { go };
+  // follows the page's scroll position: not the visitor's own click, so nothing is counted
+  const show = (i) => { if (i !== cur) { cur = i; paint(); label(); } };
+  return { go, show };
 }

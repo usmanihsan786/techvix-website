@@ -11,11 +11,11 @@
 .probs__stage { position: relative; }
 .probs__panel { display: grid; gap: 22px; }
 .probs__panel[hidden] { display: none; }
-.probs__vis .ba { aspect-ratio: 16 / 10.4; background: linear-gradient(135deg, #e7ecf4, #f6f8fb); box-shadow: inset 0 0 0 1px var(--line); }
+.probs__vis .ba { aspect-ratio: 16 / 10.4; background: linear-gradient(135deg, #e7ecf4, #f8f8f8); box-shadow: inset 0 0 0 1px var(--line); }
 .probs__scene { position: absolute; inset: 0; display: grid; place-items: center; padding: 5%; --ui: clamp(7px, 0.78vw, 11px); }
 .probs__scene > * { width: 100%; max-width: 64em; }
-.ba__before .probs__scene { background: linear-gradient(135deg, #eceff4, #f6f7f9); }
-.ba__after .probs__scene { background: radial-gradient(ellipse at 70% 30%, rgba(47,107,255,.25), transparent 60%), linear-gradient(135deg, #0f1a33, #07182f); }
+.ba__before .probs__scene { background: linear-gradient(135deg, #eceff4, #f7f7f7); }
+.ba__after .probs__scene { background: radial-gradient(ellipse at 70% 30%, rgba(0,0,0,.125), transparent 60%), linear-gradient(135deg, #0f1a33, #0c0c0c); }
 .probs__scene .hub { width: auto; height: 94%; max-width: none; }
 .probs__scene .brk { min-height: 0; aspect-ratio: 16 / 9; }
 .probs__scene .old { border-radius: 1.2em; overflow: hidden; box-shadow: var(--shadow); }
@@ -67,10 +67,10 @@
 .gal__rail.is-drag { cursor: grabbing; scroll-snap-type: none; }
 .gal__rail.is-drag * { pointer-events: none; }
 .gal__item { flex: none; scroll-snap-align: start; display: grid; gap: 14px; }
-.gal__vis { height: 480px; border-radius: var(--r-lg); background: linear-gradient(145deg, #eef2f8, #e3e9f2); display: grid; place-items: center; padding: 36px; overflow: hidden; --ui: 8.4px; }
+.gal__vis { height: 480px; border-radius: var(--r-lg); background: linear-gradient(145deg, #eef2f8, #e8e8e8); display: grid; place-items: center; padding: 36px; overflow: hidden; --ui: 8.4px; }
 .gal__item--wide .gal__vis { width: 700px; --ui: 7.2px; }
 .gal__item--wide .gal__vis .bw { width: 100%; }
-.gal__item--phone .gal__vis { width: 340px; --ui: 7.4px; background: linear-gradient(145deg, #0f1a33, #07182f); }
+.gal__item--phone .gal__vis { width: 340px; --ui: 7.4px; background: linear-gradient(145deg, #0f1a33, #0c0c0c); }
 .gal__item--std .gal__vis { width: 470px; }
 .gal__item--std .gal__vis > * { width: 100%; }
 .gal figcaption { display: flex; gap: 12px; align-items: baseline; font-weight: 600; padding-left: 4px; }

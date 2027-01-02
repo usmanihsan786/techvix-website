@@ -95,7 +95,7 @@ export const syncLog = () => `
 
 export const designSystem = () => `
 <div class="ui ds">
-  <div class="ds__row"><b>Color</b>${['#07182f', '#2F6BFF', '#38D8FF', '#F5F7FA', '#5F6673'].map((c) => `<i style="background:${c}"></i>`).join('')}</div>
+  <div class="ds__row"><b>Color</b>${['#000000', '#333333', '#8a8a8a', '#F3F3F3', '#555555'].map((c) => `<i style="background:${c}"></i>`).join('')}</div>
   <div class="ds__row"><b>Type</b><span class="ds__h">Aa</span><span class="ds__m">Heading</span><span class="ds__s">Body text</span></div>
   <div class="ds__row"><b>Buttons</b><span class="ds__btn">Primary</span><span class="ds__btn ds__btn--g">Secondary</span></div>
   <div class="ds__row"><b>Status</b><i class="st st--blue">In transit</i><i class="st st--green">Delivered</i><i class="st st--grey">Assigned</i></div>

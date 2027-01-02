@@ -16,7 +16,7 @@ const { preloadTag } = await import('../src/components/image-slot.js');
 const dist = path.resolve('dist');
 const shell = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 // The text font is needed for the first paint; its built file name carries a hash.
-const font = fs.readdirSync(path.join(dist, 'assets')).find((f) => /^manrope-latin-wght.*\.woff2$/.test(f));
+const font = fs.readdirSync(path.join(dist, 'assets')).find((f) => /^figtree-latin-wght.*\.woff2$/.test(f));
 const fontTag = font ? `<link rel="preload" as="font" type="font/woff2" href="/assets/${font}" crossorigin>` : '';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 

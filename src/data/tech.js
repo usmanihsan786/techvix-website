@@ -4,7 +4,7 @@
 const sym = (inner) =>
   // The blue tile is a CSS background, not an SVG gradient: the same symbol appears many times per page, and a
   // shared gradient id resolved to a copy inside the hidden desktop menu on phones, leaving the tile blank.
-  `<svg viewBox="0 0 32 32" aria-hidden="true" class="tsym" style="background:linear-gradient(135deg,#2F6BFF,#1B3FA8);border-radius:25%"><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
+  `<svg viewBox="0 0 32 32" aria-hidden="true" class="tsym" style="background:linear-gradient(135deg,#000000,#1B3FA8);border-radius:25%"><g fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner}</g></svg>`;
 
 export const SYMBOLS = {
   rest: sym('<path d="M11 9c-2 0-2.5 1-2.5 2.6v1.6c0 1.2-.6 1.8-1.8 1.8 1.2 0 1.8.6 1.8 1.8v1.6c0 1.6.5 2.6 2.5 2.6"/><path d="M21 9c2 0 2.5 1 2.5 2.6v1.6c0 1.2.6 1.8 1.8 1.8-1.2 0-1.8.6-1.8 1.8v1.6c0 1.6-.5 2.6-2.5 2.6"/><path d="M13.5 16h5M16.5 13.5 19 16l-2.5 2.5"/>'),

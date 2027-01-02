@@ -900,6 +900,12 @@ export const IMAGE_VARIANTS = {
     960,
     1200
   ],
+  "/brand/techvix-mark-dark-large.webp": [
+    480,
+    960,
+    1440,
+    2048
+  ],
   "/brand/techvix-mark-dark.png": [
     480
   ],
@@ -918,5 +924,9 @@ export const IMAGE_VARIANTS = {
   "/brand/techvix-wordmark-light.png": [
     480,
     900
+  ],
+  "/brand/usman-ihsan.webp": [
+    480,
+    800
   ]
 };

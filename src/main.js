@@ -1,4 +1,4 @@
-import '@fontsource-variable/manrope/wght.css';
+import '@fontsource-variable/figtree/wght.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import './styles/base.css';
 import './styles/components.css';
@@ -23,11 +23,14 @@ import './styles/hero-slides.css';
 import './styles/hero-motion.css';
 import './styles/selected-work.css';
 import './styles/trust.css';
+import './styles/bold.css';
+import './styles/motion.css';
 
 import { mountCommon } from './motion/common.js';
 import { mountPageBehaviour } from './mounts/index.js';
 import { captureUtm, withAttribution } from './lib/attribution.js';
 import { BOOKINGS, bookAttrs, bookingType } from './config/booking.js';
+import { pageTransition } from './motion/page-transition.js';
 import { scrubBookingUrl } from './mounts/booked.js';
 import { initAnalytics, trackPage, track, adsConsent } from './analytics.js';
 
@@ -251,7 +254,7 @@ const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? '
 let visit = 0;
 let shown = location.pathname; // the page on screen, which can lag behind the address while a new one loads
 const scrolls = new Map(); // where the visitor was on each page, for the back button
-async function navigate(url, { push = true } = {}) {
+async function navigate(url, { push = true, from } = {}) {
   const u = new URL(url, location.href);
   if (u.pathname === location.pathname && u.hash) {
     if (push) history.pushState({}, '', u);
@@ -259,16 +262,19 @@ async function navigate(url, { push = true } = {}) {
     return;
   }
   const mine = ++visit;
+  const plain = !push || menuOpen(); // going back stays instant; WebKit crashes when a View Transition starts while the phone menu is open
   scrolls.set(shown, window.scrollY);
   shown = u.pathname;
   if (push) history.pushState({}, '', u);
   let next;
   try { next = await renderPage(u.pathname); } catch { location.assign(u); return; } // offline or a new deploy: let the browser load it
   if (mine !== visit) return; // a newer click won
-  // No View Transition here: WebKit crashes when one starts while the phone menu is open.
-  next.apply();
-  mountPage(next.page);
-  window.scrollTo({ top: push ? 0 : scrolls.get(u.pathname) || 0, behavior: 'instant' });
+  await pageTransition({ plain, from }, () => {
+    next.apply();
+    mountPage(next.page);
+    window.scrollTo({ top: push ? 0 : scrolls.get(u.pathname) || 0, behavior: 'instant' });
+  });
+  if (mine !== visit) return;
   trackPage();
   // tell screen readers and keyboard users that a new page is here
   const main = $('#main');
@@ -296,7 +302,7 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   const href = a.getAttribute('href');
   if (href.startsWith('#')) { history.pushState({}, '', href); scrollToHash(href); return; }
-  navigate(a.href);
+  navigate(a.href, { from: a });
 });
 // start fetching the templates as soon as a click looks likely
 document.addEventListener('pointerover', (e) => { if (isInternal(e.target.closest?.('a[href]'))) loadSite(); }, { passive: true });

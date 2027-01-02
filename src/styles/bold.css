@@ -1,0 +1,176 @@
+/* The black and white look: what the palette in base.css cannot say by itself.
+   Sharp corners and the mark's shape come from the logo; big heavy headings carry the page. Loaded last. */
+
+/* ---------- on black: actions are white, quiet fills are grey ---------- */
+[data-theme='dark'], .footer, .mmenu, .mega__panel, .hs--dark, .faqs__card { --blue-fill: #4a4a4a; --blue: #8c8c8c; }
+.ui, .bw, .ph { --blue: #000; --blue-fill: #000; }
+:is([data-theme='dark'], .footer, .mmenu, .hs--dark, .faqs__card, .cta) .btn--primary { --bg: #fff; --fg: #000; --bg-h: #d9d9d9; }
+
+/* ---------- type and buttons ---------- */
+h1, .shead__title, .start__t, .tms__t, .cta__title, .hs__h { font-weight: 800; letter-spacing: -.035em; }
+.btn { border-radius: 0; }
+.btn .btn__ic { display: none; }
+.hs__h span { color: inherit !important; font-weight: inherit !important; }
+
+/* ---------- header: one flat bar, white on light and black on dark ---------- */
+.nav { padding-block: 6px; background: #fff; border-bottom: 1px solid #d9d9d9; }
+.nav .nav__inner::before, html:has(.hx) .nav .nav__inner::before { display: none; }
+.nav[data-over='dark']:not(.is-scrolled), .menu-open .nav { background: #000; border-color: #333; }
+.nav[data-over='dark']:not(.is-scrolled) .nav__cta { --bg: #fff; --fg: #000; --bg-h: #d9d9d9; }
+.nav .nav__link, .nav .nav__burger, html:has(.hx) .nav__burger { border-radius: 0; }
+html:has(.hx) .nav__cta, .nav__cta { border-radius: 0; padding: 10px 20px; min-height: 46px; }
+
+/* ---------- carousel ---------- */
+.hx__pick, .hx__tab, .hx__tabs { border-radius: 0 !important; }
+.hs--overview { --bg: #fff; --fg: #000; --soft: #333; --accent: #000; }
+.hs--overview > .mk { display: none; }
+.hs--overview .btn--ghost-light { --fg: #000; --bg: #fff; --bg-h: #e8e8e8; box-shadow: inset 0 0 0 1.5px #000; }
+.hs--overview .btn--primary { --bg: #000; --fg: #fff; --bg-h: #333; }
+@media (min-width: 1024px) {
+  .hs--overview > .mk { display: block; width: clamp(780px, 77vw, 1420px); left: max(50vw, calc(50% - 10px)); top: 84px; }
+  .hs--overview .hs__h { font-size: clamp(54px, min(5.8vw, 10.4svh), 88px); line-height: .97; letter-spacing: -.045em; }
+  .hs--overview .hs__in { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); gap: 32px; }
+  .hs--overview .hs__text { max-width: 27em; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hs--overview::before { content: ''; position: absolute; z-index: 0; background: #000; inset: 0; clip-path: polygon(0 78%, 100% 52%, 100% 100%, 0 100%); }
+  .hs--overview .hs__note { color: #fff; }
+}
+
+/* ---------- Techvix TMS: black, with the office screen running off the edge ---------- */
+.tms { overflow: clip; }
+.tms .tms__vis { background: none; }
+@media (min-width: 1024px) {
+  .tms__wrap { grid-template-columns: minmax(0, 430px) minmax(0, 1fr); gap: clamp(36px, 5vw, 76px); }
+  .tms__t { font-size: clamp(40px, 4.2vw, 62px); line-height: 1; }
+  .tms__vis { padding: 0; overflow: visible; }
+  .tms__v { --ui: clamp(8px, .9vw, 13px); place-items: center start; }
+  .tms__v > .bw { width: max(100%, calc(50vw + 90px)); max-width: 1180px; }
+}
+
+/* ---------- founder: the photo stands on the section's edge ---------- */
+.home .fdr, .tms ~ .fdr { background: #f3f3f3; }
+.fdr__photo img { background: none; box-shadow: none; mix-blend-mode: multiply; }
+@media (min-width: 900px) {
+  .tms ~ .fdr { padding-bottom: 0; }
+  .tms ~ .fdr .fdr__wrap { grid-template-columns: minmax(0, 580px) minmax(0, 1fr); align-items: end; gap: clamp(32px, 5vw, 80px); }
+  .tms ~ .fdr .fdr__photo { display: block; max-width: none; }
+  .tms ~ .fdr .fdr__photo img { display: block; width: 100%; height: auto; max-width: none; }
+  .tms ~ .fdr .fdr__photo figcaption { display: none; }
+  .tms ~ .fdr .fdr__copy { padding-bottom: clamp(48px, 7vw, 100px); }
+  .tms ~ .fdr .fdr__t { font-size: clamp(44px, 5.3vw, 80px); line-height: 1; letter-spacing: -.04em; }
+}
+
+/* ---------- what you can count on: promises in large type ---------- */
+.fdr + .assurance { padding-block: clamp(56px, 8vw, 116px); }
+.fdr + .assurance .assurance__in > div { grid-template-columns: 1fr; gap: clamp(24px, 3vw, 44px); }
+.fdr + .assurance h2 { font-size: var(--big); line-height: 1; letter-spacing: -.04em; }
+.fdr + .assurance ul { gap: 0; }
+.fdr + .assurance li { padding: clamp(13px, 1.5vw, 21px) 0; border-top: 2px solid #000; color: #000; font-size: clamp(21px, 2.5vw, 36px); font-weight: 700; line-height: 1.16; letter-spacing: -.02em; }
+.fdr + .assurance li .ic { display: none; }
+
+/* ---------- the other homepage sections ---------- */
+:root { --big: clamp(38px, 5.3vw, 76px); }
+:is(.probs, .wsel, .wwb, .who, .start, .faqs) :is(.shead__title, .start__t) { font-size: var(--big); line-height: 1; letter-spacing: -.04em; }
+.wsel, .wwb { background: #fff; }
+.wwb__l a, .wwb__l li:last-child a { border-color: #000; }
+@media (min-width: 900px) {
+  .wwb__l a { grid-template-columns: minmax(0, 1fr) 250px 20px; }
+  .wwb__l figure { order: 1; }
+  .wwb__l .wwb__go { order: 2; }
+  .wwb__l h3 { font-size: clamp(30px, 3.3vw, 48px); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; }
+}
+.tms ~ .who { background: #000; color: #fff; }
+.tms ~ .who :is(b, .ic, .link, .who__ic, .shead__title) { color: #fff; }
+.tms ~ .who :focus-visible { outline-color: #fff; }
+.tms ~ .who .who__list a { border-color: #555; }
+@media (min-width: 900px) { .tms ~ .who .who__list b { font-size: clamp(22px, 2vw, 29px); letter-spacing: -.02em; } }
+
+/* before and after: a flat black side */
+:is(.ba__after .probs__scene, .spx__scene--after) { background: #000; }
+.ba__lbl--b { background: #fff; color: #000; }
+
+/* ---------- closing call to action on the homepage: the mark itself ---------- */
+.tms ~ .cta { background: #fff; color: #000; }
+.tms ~ .cta .cta__bg { display: none; }
+.cta__mk { display: none; }
+.tms ~ .cta .cta__mk { display: block; }
+.tms ~ .cta .cta__inner { position: relative; z-index: 1; }
+.tms ~ .cta .cta__lead { color: #333; }
+.tms ~ .cta .btn--primary { --bg: #000; --fg: #fff; --bg-h: #333; }
+.tms ~ .cta .btn--ghost-light { --fg: #000; --bg: #fff; --bg-h: #e8e8e8; box-shadow: inset 0 0 0 1.5px #000; }
+.tms ~ .cta :focus-visible { outline-color: #000; }
+@media (min-width: 900px) {
+  .tms ~ .cta .cta__title { font-size: clamp(50px, 5.9vw, 88px); line-height: .98; max-width: 11ch; }
+  .tms ~ .cta .cta__mk { width: 58vw; max-width: 1040px; left: 54%; top: 50%; translate: 0 -50%; }
+}
+@media (max-width: 899px) {
+  .tms ~ .cta.cta { padding-bottom: calc(64vw + 24px) !important; }
+  .tms ~ .cta .cta__mk { width: 104vw; left: 18%; bottom: 0; }
+}
+html:has(.hx) .nav__cta .btn__ic { display: none; }
+.fdr__t, .assurance h2, .faqs h2, #main h2:not(.sr-only) { font-weight: 800; }
+form .btn--primary { --bg: #000 !important; --fg: #fff !important; --bg-h: #333 !important; }
+.ba, .ba__before .probs__scene { background: #ededed; }
+.v8__acts .on { background: #fff; color: #000; }
+@media (min-width: 1024px) { .tms__v > .bw { width: calc(50vw + 140px); max-width: 1400px; } }
+@media (max-width: 899px) {
+  .tms ~ .fdr { padding-top: 40px; }
+  .tms ~ .fdr .fdr__photo { display: grid; gap: 14px; max-width: 480px; }
+  .tms ~ .fdr .fdr__photo img { width: 100%; height: auto; max-width: none; border-bottom: 2px solid #000; }
+}
+#main h1 { font-weight: 800; letter-spacing: -.035em; }
+@media (min-width: 1024px) and (min-height: 760px) { .hs--overview .hs__vis { top: 4vh; } }
+@media (min-width: 1024px) and (max-height: 720px) { .hs--overview .vb { --max: 62; scale: .9; } }
+@media (min-width: 768px) and (max-width: 1023px) and (min-height: 900px) { .hs--overview .hs__h { font-size: 7.4vw; line-height: 1; } }
+
+/* ---------- phones: their own composition, not the desktop made small ---------- */
+@media (max-width: 767px) {
+  :root { --big: clamp(33px, 10.4vw, 50px); }
+  /* first screen: the mark, the driver app in front of it running under the controls, one status beside it */
+  .hs--overview .hs__in { padding-bottom: 0; }
+  .hs.hs--overview .hs__h { font-size: clamp(33px, 10.8vw, 48px); line-height: .98; letter-spacing: -.045em; }
+  .hs.hs--overview .hs__vis { max-height: none; }
+  .hs.hs--overview .vb { overflow: visible; border-radius: 0; }
+  .hs--overview .v1__mk { display: block; left: 1.5em; top: .6em; width: 38em; }
+  .hs--overview .v1__dash { display: none; }
+  .hs--overview .v1__phone { left: auto; right: .2em; top: 1.6em; --ui: .78em; }
+  .hs--overview .v1__status { left: 0; bottom: auto; top: 11.4em; border-radius: 0; padding: .9em .7em; }
+  .hs--overview .hs__note { order: -1; margin: 0 0 8px; color: #333; }
+  .hs--overview .v1__status b { font-size: 1.3em; } .hs--overview .v1__status p { font-size: 1.22em; gap: .35em; }
+
+  .tms .tms__t { font-size: var(--big); }
+  .tms .tms__vis { border-radius: 0; margin-right: calc(var(--gutter) * -1); }
+
+  .tms ~ .fdr.fdr { padding-top: 28px !important; }
+  .tms ~ .fdr .fdr__photo { display: block; max-width: none; }
+  .tms ~ .fdr .fdr__photo img { width: 100%; max-width: 420px; height: auto; margin-inline: auto; display: block; }
+  .tms ~ .fdr .fdr__photo figcaption { border-top: 2px solid #000; padding-top: 12px; }
+  .tms ~ .fdr .fdr__t { font-size: var(--big); line-height: 1; letter-spacing: -.04em; }
+
+  .fdr + .assurance li { font-size: 22px; padding: 13px 0; }
+  #main > .faqs h2 { font-size: var(--big); line-height: 1; letter-spacing: -.04em; }
+
+  /* concepts: full-width pictures */
+  .tms ~ .wsel .wsel__l { gap: 32px; }
+  .tms ~ .wsel .wsel__l a { grid-template-columns: 1fr; row-gap: 4px; }
+  .tms ~ .wsel .wsel__l figure { grid-row: auto; aspect-ratio: 16 / 10; margin-bottom: 10px; }
+  .tms ~ .wsel .wsel__l h3 { font-size: 27px; font-weight: 800; letter-spacing: -.03em; }
+  .tms ~ .wsel .wsel__l p { font-size: 16px; }
+
+  .tms ~ .wwb .wwb__l a { grid-template-columns: minmax(0, 1fr) 104px; align-items: center; }
+  .tms ~ .wwb .wwb__l figure { order: 1; aspect-ratio: 1; }
+  .tms ~ .wwb .wwb__l h3 { font-size: 24px; line-height: 1.08; letter-spacing: -.03em; font-weight: 800; }
+  .tms ~ .who .who__list a { padding: 16px 0; }
+  .tms ~ .who .who__list b { font-size: 20px; }
+
+  .tms ~ .cta .cta__title { font-size: clamp(40px, 12.4vw, 56px); line-height: .98; letter-spacing: -.045em; }
+  .tms ~ :is(.fdr, .start, .cta) .btn, .tms .btn { width: 100%; justify-content: center; }
+  .start__options > :first-child { flex: 1 0 100%; }
+}
+@media (max-width: 767px) {
+  :root { --h2: clamp(31px, 9vw, 44px); --h1: clamp(36px, 10.2vw, 48px); }
+  .abh__glow { display: none; } /* it sat behind the words on phones */
+  .spl__vis { width: calc(100% - 84px); }
+}
+@media (max-width: 389px) { .hs--overview .hs__acts .btn { padding-inline: 7px; font-size: 13.5px; flex: 1 1 auto; } }

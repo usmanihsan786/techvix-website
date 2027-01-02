@@ -4,8 +4,8 @@ import { test, expect, PHONE, DESKTOP, open } from './helpers.js';
 import { ALL_PATHS } from './paths.js';
 
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
-// Known false report: on /services axe takes the page colour from behind the navy section under the fixed menu.
-// On screen the menu is white (#fff) on navy (#07182f), a contrast of about 17 to 1.
+// Known false report: on /services axe takes the page colour from behind the black section under the fixed menu.
+// On screen the menu is white on black, a contrast of 21 to 1.
 const FALSE_REPORT = (page, v) => v.id === 'color-contrast' && /\/services$/.test(page.url()) && v.nodes.every((n) => /nav-link|\.active/.test(n.target.join(' ')));
 const scan = async (page, { skip = [] } = {}) => {
   // colours and hidden parts are only settled once a fade has started and finished

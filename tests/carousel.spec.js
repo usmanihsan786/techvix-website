@@ -4,15 +4,15 @@ import { test, expect, PHONE, DESKTOP, open, events, UTM } from './helpers.js';
 
 const CAL = /^https:\/\/cal\.com\//;
 const SLIDES = [
-  ['overview', 'Overview', 'dark', 'Custom software & AI automation', 'Software Built Around Your Business.', 'We build custom software, websites, mobile apps and AI automation for businesses that want to simplify operations and grow.', ['Book a Free 15-Minute Call', CAL, 'call'], ['Explore Our Work', '/work']],
-  ['trucking', 'Trucking', 'dark', 'Trucking & freight · Techvix TMS AI', 'From Dispatch to Delivery. One Connected System.', 'Manage loads, coordinate drivers and collect delivery documents through one connected trucking management system.', ['Explore Techvix TMS', '/work/techvix-tms'], ['Book a Fleet Demo', CAL, 'tms']],
+  ['overview', 'Overview', 'light', 'Custom software & AI automation', 'Software Built Around Your Business.', 'We build custom software, websites, mobile apps and AI automation for businesses that want to simplify operations and grow.', ['Book a Free 15-Minute Call', CAL, 'call'], ['Explore Our Work', '/work']],
+  ['trucking', 'Trucking', 'light', 'Trucking & freight · Techvix TMS AI', 'From Dispatch to Delivery. One Connected System.', 'Manage loads, coordinate drivers and collect delivery documents through one connected trucking management system.', ['Explore Techvix TMS', '/work/techvix-tms'], ['Book a Fleet Demo', CAL, 'tms']],
   ['documents', 'Document AI', 'light', 'AI document processing · Proof of delivery', 'Catch Document Problems Before They Become Delays.', 'AI checks delivery documents for blurry photos and missing information. Your office reviews flagged documents and requests corrections while the driver is still on site.', ['See How POD Verification Works', '/pod-verification'], ['Book a Demo', CAL, 'pod']],
   ['websites', 'Websites', 'light', 'Websites & ecommerce', 'Websites That Turn Visitors Into Customers.', 'From service business websites to online stores, we build fast, responsive experiences that make it easier to inquire, book and buy.', ['Explore Websites & Ecommerce', '/services/websites-ecommerce']],
-  ['webapps', 'Web Apps', 'dark', 'Web applications · Dashboards · Portals', 'Your Entire Operation. One Dashboard.', 'Give your team a central place to manage customers, requests, records and daily operations with a web application built around your workflow.', ['Explore Web Applications', '/services/web-app-development']],
+  ['webapps', 'Web Apps', 'light', 'Web applications · Dashboards · Portals', 'Your Entire Operation. One Dashboard.', 'Give your team a central place to manage customers, requests, records and daily operations with a web application built around your workflow.', ['Explore Web Applications', '/services/web-app-development']],
   ['custom', 'Custom Software', 'light', 'Custom business software', 'Your Business Deserves More Than a Spreadsheet.', 'Replace scattered spreadsheets, email chains and manual processes with software designed around how your team actually works.', ['Explore Custom Software', '/services/custom-software']],
-  ['mobile', 'Mobile Apps', 'dark', 'iOS & Android applications', 'Put Your Business in Their Hands.', 'Build mobile apps that help customers book services, technicians complete jobs and drivers stay connected with the office.', ['Explore Mobile App Development', '/services/mobile-app-development']],
+  ['mobile', 'Mobile Apps', 'light', 'iOS & Android applications', 'Put Your Business in Their Hands.', 'Build mobile apps that help customers book services, technicians complete jobs and drivers stay connected with the office.', ['Explore Mobile App Development', '/services/mobile-app-development']],
   ['automation', 'AI Automation', 'light', 'AI agents & automation', 'Give Repetitive Work to AI. Keep People in Control.', 'Automate document checks, inquiry routing, follow-ups and routine tasks while keeping important decisions with your team.', ['Explore AI & Automation', '/services/ai-automation']],
-  ['integrations', 'Integrations', 'dark', 'API integrations · Software modernization', 'Connect Your Systems. Modernize Your Software.', 'Connect your existing tools, reduce duplicate data entry and modernize outdated software without disrupting the work your business depends on.', ['Explore Integrations', '/services/api-integration'], ['Discuss Your Existing Software', '/contact']],
+  ['integrations', 'Integrations', 'light', 'API integrations · Software modernization', 'Connect Your Systems. Modernize Your Software.', 'Connect your existing tools, reduce duplicate data entry and modernize outdated software without disrupting the work your business depends on.', ['Explore Integrations', '/services/api-integration'], ['Discuss Your Existing Software', '/contact']],
 ];
 const N = SLIDES.length;
 const next = (p) => p.locator('[data-hx-next]');
@@ -33,7 +33,7 @@ const active = (p) => p.locator('[data-slide].is-active');
 async function on(page, i) {
   await expect(active(page)).toHaveAttribute('data-id', SLIDES[i][0]);
   await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('[data-slide]')].filter((s) => getComputedStyle(s).visibility !== 'hidden').length), 'only one slide is visible').toBe(1);
-  await expect.poll(() => active(page).evaluate((e) => getComputedStyle(e).clipPath), 'the change has finished').toBe('inset(0px)');
+  await expect.poll(() => active(page).evaluate((e) => e.getAnimations().filter((a) => a.transitionProperty === 'clip-path').length), 'the change has finished').toBe(0);
   expect(await page.evaluate(() => ({
     active: document.querySelectorAll('[data-slide].is-active').length,
     selected: [...document.querySelectorAll('.hx [role=tab]')].flatMap((t, j) => (t.getAttribute('aria-selected') === 'true' ? [j] : [])),

@@ -3,7 +3,7 @@
 //
 // All slides are stacked in one grid cell, so the hero is as tall as the tallest slide at every size and the
 // controls never move. Hidden slides are inert and invisible; their images wait until the slide is near.
-import { btn, bookBtn } from '../ui.js';
+import { btn, bookBtn, markPieces } from '../ui.js';
 import { srcAttrs } from '../image-slot.js';
 import { HERO_SLIDES } from './slides.js';
 
@@ -29,13 +29,13 @@ function slide(s, i) {
   const vis = picture(s);
   return `
 <div class="hs hs--${s.id} hs--${s.tone}${i === 0 ? ' is-active' : ''}" data-slide="${i}" data-id="${s.id}" data-theme="${s.tone}" id="hero-${s.id}" role="tabpanel" aria-label="${i + 1} of ${N}: ${s.nav}"${i === 0 ? '' : ' inert'}>
-  ${i === 0 ? `<div class="hs__bg" aria-hidden="true"><img ${srcAttrs('/images/architecture-glass.jpg')} alt="" width="1600" height="1067" fetchpriority="high" decoding="async"></div>` : ''}
+  ${i === 0 ? markPieces('hs__mk') : ''}
   <div class="hs__in">
     <div class="hs__copy">
       <p class="hs__cat">${s.category}</p>
       <${H} class="hs__h">${s.heading[0]} <span>${s.heading[1]}</span></${H}>
       <p class="hs__text">${s.text}</p>
-      <div class="hs__acts">${action(s.primary, s.id === 'mobile' ? 'light' : PRIMARY[s.tone], 'primary')}${s.secondary ? action(s.secondary, SECONDARY[s.tone], 'secondary') : ''}</div>
+      <div class="hs__acts">${action(s.primary, PRIMARY[s.tone], 'primary')}${s.secondary ? action(s.secondary, SECONDARY[s.tone], 'secondary') : ''}</div>
     </div>
     <div class="hs__pic">
       <div class="hs__vis" aria-hidden="true">${i === 0 ? vis : hold(vis)}</div>

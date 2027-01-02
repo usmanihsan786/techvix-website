@@ -11,7 +11,7 @@
 .indm::before { content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
 .nav__drop--ind.is-open .indm { opacity: 1; visibility: visible; transform: none; transition: opacity .25s var(--ease), transform .35s var(--ease), visibility 0s; }
 .indm ul { background: #fff; color: var(--ink); border-radius: var(--r-lg); padding: 10px; box-shadow: var(--shadow); display: grid; gap: 2px; }
-.indm a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: 12px; font-weight: 600; font-size: 15px; transition: background .2s, color .2s; }
+.indm a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: 0; font-weight: 600; font-size: 15px; transition: background .2s, color .2s; }
 .indm a:hover, .indm a:focus-visible { background: var(--blue-l); color: var(--blue-d); }
 .indm__all { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; }
 .indm__all a { color: var(--blue-ink); }
@@ -114,7 +114,7 @@ a.bld__c:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--
 .wfl__steps p { color: rgba(255,255,255,.86); font-size: 16.5px; line-height: 1.5; }
 
 .sbox { padding-block: clamp(56px, 6vw, 96px); background: #fff; }
-.sbox__card { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 28px 48px; align-items: center; padding: clamp(28px, 4vw, 56px); border-radius: var(--r-xl); background: var(--blue-l); box-shadow: inset 0 0 0 1px rgba(47,107,255,.2); }
+.sbox__card { display: grid; grid-template-columns: minmax(0, 1.4fr) auto; gap: 28px 48px; align-items: center; padding: clamp(28px, 4vw, 56px); border-radius: var(--r-xl); background: var(--blue-l); box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
 .sbox__card > div:first-child { display: grid; gap: 16px; justify-items: start; }
 .sbox__t { font-size: clamp(20px, 2vw, 28px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.3; max-width: 720px; }
 .sbox__actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -122,7 +122,7 @@ a.bld__c:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--
 
 /* ---------------- /problems ---------------- */
 .prb__tabs { display: flex; gap: 8px; flex-wrap: wrap; position: relative; z-index: 5; margin-top: -28px; }
-.prb__tabs a { padding: 12px 20px; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; box-shadow: var(--shadow); transition: background .2s, color .2s; }
+.prb__tabs a { padding: 12px 20px; border-radius: 0; background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; box-shadow: var(--shadow); transition: background .2s, color .2s; }
 .prb__tabs a:hover, .prb__tabs a:focus-visible { background: var(--blue-fill); color: #fff; }
 .prb { background: #fff; }
 .prb--ind { background: var(--grey); }
@@ -268,13 +268,13 @@ a.bld__c:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px var(--
 /* Photos that are already dark: show them at (nearly) full strength, or the page overlay hides them. */
 img[data-image-slot='industry-home-services-hero'] { opacity: .95; }
 img[data-image-slot='contact-hero'] { opacity: 1; filter: brightness(1.7); }
-.ct__bg:has(img[data-image-slot='contact-hero'])::after { background: linear-gradient(90deg, rgba(7,24,47,.72) 25%, rgba(7,24,47,.2)); }
+.ct__bg:has(img[data-image-slot='contact-hero'])::after { background: linear-gradient(90deg, rgba(0,0,0,.72) 25%, rgba(0,0,0,.2)); }
 
 /* Real driver app screens inside the phone frame */
 .ph__shot { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; }
 .ph__frame:has(.ph__shot) .ph__status { color: #fff; }
 .ph__frame:has(.ph__shot) .ph__sig i { background: #fff; }
-.ph__frame:has(.ph__shot) .ph__screen { background: #06182d; aspect-ratio: 827 / 1840; }
+.ph__frame:has(.ph__shot) .ph__screen { background: #0c0c0c; aspect-ratio: 827 / 1840; }
 .ph__frame:has(.ph__shot) .ph__island { top: 3.7%; width: 30%; height: auto; aspect-ratio: 3.6; margin-left: -15%; }
 
 /* Real Techvix TMS office screens inside the browser frame */
@@ -287,7 +287,7 @@ img[data-image-slot='contact-hero'] { opacity: 1; filter: brightness(1.7); }
 
 /* Closing sections: keep the text side dark and let the photo show on the right (was the other way round) */
 @media (min-width: 1024px) {
-  .cta__bg:has(img[data-image-slot])::after { background: linear-gradient(90deg, rgba(7,24,47,.84), rgba(7,24,47,.72) 42%, rgba(7,24,47,.24) 85%), linear-gradient(180deg, rgba(7,24,47,.35), rgba(7,24,47,0) 30%, rgba(7,24,47,0) 65%, rgba(7,24,47,.9)); }
+  .cta__bg:has(img[data-image-slot])::after { background: linear-gradient(90deg, rgba(0,0,0,.84), rgba(0,0,0,.72) 42%, rgba(0,0,0,.24) 85%), linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0) 30%, rgba(0,0,0,0) 65%, rgba(0,0,0,.9)); }
 }
 
 /* ---------- who we help ---------- */

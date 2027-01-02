@@ -8,10 +8,10 @@ export const analytics = () => appShell('Overview', `
   <div class="an__row">
     <div class="an__chart"><div class="an__hd"><b>Requests this month</b><span class="an__tabs"><i class="on">30d</i><i>90d</i></span></div>
       <svg viewBox="0 0 400 140" preserveAspectRatio="none" class="an__svg" aria-hidden="true">
-        <defs><linearGradient id="an-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F6BFF" stop-opacity=".35"/><stop offset="1" stop-color="#2F6BFF" stop-opacity="0"/></linearGradient></defs>
+        <defs><linearGradient id="an-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000000" stop-opacity=".35"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></linearGradient></defs>
         <path d="M0 110 C40 100 60 70 100 76 S160 40 200 52 S270 90 310 60 S370 24 400 30 V140 H0Z" fill="url(#an-g)"/>
-        <path d="M0 110 C40 100 60 70 100 76 S160 40 200 52 S270 90 310 60 S370 24 400 30" fill="none" stroke="#2F6BFF" stroke-width="2.5" data-an-line/>
-        <path d="M0 120 C60 118 120 104 200 100 S320 92 400 80" fill="none" stroke="#38D8FF" stroke-width="2" stroke-dasharray="4 5"/>
+        <path d="M0 110 C40 100 60 70 100 76 S160 40 200 52 S270 90 310 60 S370 24 400 30" fill="none" stroke="#000000" stroke-width="2.5" data-an-line/>
+        <path d="M0 120 C60 118 120 104 200 100 S320 92 400 80" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="4 5"/>
       </svg>
     </div>
     <div class="an__split"><b>By team</b>${[['Operations', 46], ['Billing', 28], ['Support', 18], ['Sales', 8]].map(([t, v]) => `<div class="an__bar"><span>${t}</span><i style="--w:${v}%"></i></div>`).join('')}</div>

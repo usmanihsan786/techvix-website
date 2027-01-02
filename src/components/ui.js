@@ -140,7 +140,7 @@ export function footer({ booking = 'call' } = {}) {
       </div>
     </div>
   </div>
-  <div class="footer__giant" aria-hidden="true">${mark('light', 'footer__mark')}<span>Less manual work.<br>More time to grow.</span></div>
+  <div class="footer__giant" aria-hidden="true">${markPieces('footer__mk')}<span>Less manual work.<br>More time to grow.</span></div>
   <div class="footer__bottom wrap">
     <span>© <span data-year>2026</span> Techvix. All rights reserved.</span>
      <span class="footer__legal"><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/apps">App Privacy</a> · <a href="/credits">Image credits</a></span>
@@ -160,10 +160,14 @@ export function faq(items, tone = '') {
     .join('')}</div>`;
 }
 
+// The mark as its three separate pieces (styles/motion.css), so they can come together. Every piece is the real logo file.
+export const markPieces = (cls) => `<i class="mk ${cls}" data-mk aria-hidden="true"><i></i><i></i><i></i></i>`;
+
 // Final call to action (closing band on every page). slot: the image slot for its background.
 export function ctaBand({ type = 'call', title = 'What’s slowing your business down?', lead = 'Tell us in plain words. You’ll get an honest answer, even if the answer is that you don’t need us.', slot, primary = '', secondary } = {}) {
   return `
 <section class="cta" data-theme="dark" data-final-cta>
+  ${markPieces('cta__mk')}
   <div class="cta__bg">${slotImg(slot, { attrs: 'loading="lazy"' })}</div>
   <div class="cta__inner wrap">
     <h2 class="cta__title">${title}</h2>

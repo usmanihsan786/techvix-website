@@ -12,6 +12,19 @@ export function mountCommon(root) {
   ac = new AbortController();
   beforeAfter(root);
   dragRails(root);
+  marks();
+}
+
+/* ---------- the logo's three pieces come together when the closing section arrives ---------- */
+function marks() {
+  const all = $$(document, '[data-mk]:not(.hs__mk, .v1__mk)');
+  all.forEach((m) => m.classList.remove('is-apart'));
+  const m = all.find((x) => x.checkVisibility?.()); // one per page: the call to action's, else the footer's
+  if (!m || reduceMotion() || m.getBoundingClientRect().top < innerHeight) return;
+  m.classList.add('is-apart');
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { m.classList.remove('is-apart'); io.disconnect(); } }, { threshold: 0.4 });
+  io.observe(m);
+  ac.signal.addEventListener('abort', () => io.disconnect());
 }
 
 /* ---------- before / after comparison ---------- */

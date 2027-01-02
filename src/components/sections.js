@@ -72,7 +72,7 @@ const TMS_VIEWS = [
 export function tmsBlock() {
   return `
 <section class="tms section" id="product" data-theme="dark">
-  <div class="wrap tms__wrap" data-steps="tms_screens" data-step="0">
+  <div class="wrap tms__wrap" data-steps="tms_screens" data-step="0" data-scroll-steps>
     <div class="tms__copy">
       <h2 class="tms__t">Our trucking software, Techvix TMS&nbsp;AI</h2>
       <p class="tms__p">Drivers upload proof of delivery (POD). AI flags blurry photos and missing information. Your office decides.</p>

@@ -1,0 +1,79 @@
+/* Movement shared by the whole site. One idea: edges lean like the strokes of the logo, and its three pieces meet.
+   Everything stands finished by default; with reduced motion nothing here moves. Slides: hero.css, hero-motion.css. */
+
+/* ---------- the mark in its three pieces: each shows its own part of the real file ---------- */
+.mk { position: absolute; z-index: 0; display: none; aspect-ratio: 512 / 307; pointer-events: none; }
+.mk i { position: absolute; inset: 0; background: url('/brand/techvix-mark-dark-large.webp') no-repeat 0 0 / 100% 100%; }
+.mk i:nth-child(1) { --x: -10.4%; --y: -24%; clip-path: polygon(0 0, 62.5% 0, 58.6% 26.2%, 44.7% 52%, 33.5% 28.2%, 0 28.2%); }
+.mk i:nth-child(2) { --x: -12.5%; --y: 24%; clip-path: polygon(0 28.2%, 33.5% 28.2%, 44.7% 52%, 58.6% 26.2%, 62.5% 0, 100% 0, 100% 4.9%, 72.3% 53.7%, 57.6% 79.3%, 45.9% 100%, 0 100%); }
+.mk i:nth-child(3) { --x: 16%; --y: 37%; clip-path: polygon(72.3% 53.7%, 57.6% 79.3%, 45.9% 100%, 100% 100%, 100% 91.2%); }
+@media (max-width: 767px) { .v1__mk i:nth-child(1) { --x: -34%; --y: 0%; } } /* there are words right above it */
+.footer__mk { position: relative; display: block; flex: none; width: clamp(70px, 12vw, 190px); }
+.footer__mk i { background: #fff; mask: url('/brand/techvix-mark-dark-large.webp') no-repeat 0 0 / 100% 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hs--overview.is-active .mk i { animation: mk-meet .8s var(--ease-out) backwards; }
+  .hs--overview.is-active .mk i:nth-child(1) { animation-delay: .06s; }
+  .hs--overview.is-active .mk i:nth-child(3) { animation-delay: .12s; }
+  @keyframes mk-meet { from { translate: var(--x) var(--y); } }
+  [data-mk] i { transition: translate .8s var(--ease-out); }
+  [data-mk] i:nth-child(1) { transition-delay: .06s; }
+  [data-mk] i:nth-child(3) { transition-delay: .12s; }
+  [data-mk].is-apart i { translate: var(--x) var(--y); transition: none; }
+
+  /* ---------- buttons: the hover color comes in behind the same edge ---------- */
+  @media (hover: hover) and (pointer: fine) {
+    .btn { background-image: linear-gradient(122deg, var(--bg-h) 50%, transparent 50.2%); background-size: 260% 100%; background-position: 100% 0; background-repeat: no-repeat;
+      transition: background-position .32s var(--ease-out), background-color .16s ease, color .16s ease, box-shadow .16s ease, transform .16s var(--ease-out); }
+    .btn:hover { background-color: var(--bg); background-position: 0 0; }
+  }
+
+  /* ---------- menus ---------- */
+  .nav__drop.is-open :is(.mega, .indm) { transition: transform .38s var(--ease-out); }
+  .nav__drop.is-open :is(.mega__panel, .indm ul) { animation: menu-open .38s var(--ease-out); }
+  @keyframes menu-open { from { clip-path: polygon(-10% -5%, 30% -5%, 0 110%, -40% 110%); } to { clip-path: polygon(-10% -5%, 150% -5%, 120% 110%, -40% 110%); } }
+  .mmenu { clip-path: polygon(145% 0, 145% 0, 100% 100%, 100% 100%); opacity: 1; transition: clip-path .22s var(--ease-in-out), visibility 0s .22s; }
+  .menu-open .mmenu { clip-path: polygon(0 0, 145% 0, 100% 100%, -45% 100%); transition: clip-path .42s var(--ease-out), visibility 0s; }
+  .menu-open .mmenu__links > * { animation: menu-row .34s var(--ease-out) backwards; animation-delay: calc(min(var(--i, 0), 6) * 28ms + 40ms); }
+  .mmenu__links > :nth-child(2) { --i: 1; } .mmenu__links > :nth-child(3) { --i: 2; } .mmenu__links > :nth-child(4) { --i: 3; }
+  .mmenu__links > :nth-child(5) { --i: 4; } .mmenu__links > :nth-child(6) { --i: 5; } .mmenu__links > :nth-child(n + 7) { --i: 6; }
+  @keyframes menu-row { from { translate: 28px 0; } }
+
+  /* ---------- questions open and close softly where the browser can do it ---------- */
+  @supports selector(::details-content) {
+    .faq__item { interpolate-size: allow-keywords; }
+    .faq__item::details-content { height: 0; overflow: clip; transition: height .28s var(--ease-out), content-visibility .28s allow-discrete; }
+    .faq__item[open]::details-content { height: auto; }
+  }
+
+  /* ---------- Techvix TMS: one screen gives way to the next along the same edge ---------- */
+  .js .tms [data-steps] .tms__v { opacity: 1; clip-path: polygon(170% -20%, 170% -20%, 125% 120%, 125% 120%); transition: clip-path .5s var(--ease-in-out), visibility 0s .5s; }
+  .js .tms [data-steps] .tms__v.is-past { clip-path: polygon(-10% -20%, -10% -20%, -55% 120%, -55% 120%); }
+  .js .tms [data-steps] .tms__v.on { clip-path: polygon(-10% -20%, 170% -20%, 125% 120%, -55% 120%); transition: clip-path .5s var(--ease-in-out), visibility 0s; }
+
+  /* On desktop the section is held while the page scrolls through the four screens (mounts/scroll-steps.js) */
+  @media (min-width: 1024px) and (min-height: 620px) {
+    .js .tms.tms { padding-block: 0; height: calc(100svh + 165vh); }
+    .js .tms .tms__wrap { position: sticky; top: 0; height: 100svh; align-content: center; }
+    .js .tms .tms__v > .ph { width: min(360px, 37svh); justify-self: center; }
+    .js .tms .tms__list li.on { position: relative; box-shadow: none; border-color: var(--line-d2); }
+    .js .tms .tms__list li.on::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: #fff; transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
+  }
+  @media (min-width: 1024px) and (min-height: 620px) and (max-height: 820px) {
+    .js .tms .tms__copy { gap: 10px; }
+    .js .tms .tms__t { font-size: clamp(34px, 6.4vh, 52px); }
+    .js .tms .tms__list button { min-height: 44px; padding-block: 8px; }
+    .js .tms .tms__list p { padding-bottom: 10px; margin-top: -2px; }
+  }
+
+  /* ---------- moving to another page (motion/page-transition.js) ---------- */
+  .nav { view-transition-name: nav; }
+  ::view-transition { pointer-events: none; }
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: page-in .5s var(--ease-in-out); mix-blend-mode: normal; }
+  @keyframes page-in { from { clip-path: polygon(145% 0, 145% 0, 100% 100%, 100% 100%); } to { clip-path: polygon(0 0, 145% 0, 100% 100%, -45% 100%); } }
+  ::view-transition-group(page-picture) { animation-duration: .5s; animation-timing-function: var(--ease-in-out); }
+  ::view-transition-old(page-picture), ::view-transition-new(page-picture) { width: 100%; height: 100%; object-fit: cover; overflow: clip; animation-duration: .5s; }
+  ::view-transition-new(page-words) { animation: words-in .3s .25s var(--ease-out) backwards; }
+  @keyframes words-in { from { opacity: 0; } }
+}
