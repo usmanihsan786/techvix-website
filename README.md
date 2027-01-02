@@ -19,7 +19,7 @@ npm test           # build + Playwright in Chromium, Firefox and WebKit (first t
 | `VITE_WEB3FORMS_KEY` | Overrides the contact form key in `src/config/site.js`. Use a throwaway value when testing. |
 | `VITE_GA4_ID`, `VITE_META_PIXEL_ID`, `VITE_CLARITY_ID` | Analytics. Each stays off until it is set, and loads only after the visitor accepts. See `docs/META_TRACKING_SETUP.md`. |
 | `VITE_CAL_TMS_URL`, `VITE_CAL_POD_URL`, `VITE_CAL_CUSTOM_URL` | Optional calendars per kind of conversation. |
-| Server only: `META_CAPI_TOKEN`, `CAL_WEBHOOK_SECRET`, `RESEND_API_KEY`, … | Used by the functions in `/api`. All optional; see `.env.example`. |
+| Server only: `CAL_WEBHOOK_SECRET`, `RESEND_API_KEY`, … | Used by the functions in `/api`. All optional; see `.env.example`. |
 | `SITE_URL` | Production origin, e.g. `https://techvix.com`. Used for `dist/sitemap.xml` and `dist/robots.txt` (defaults to `https://techvix.us`). |
 
 ## Contact values and placeholders

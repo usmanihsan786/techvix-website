@@ -25,7 +25,7 @@ export function mountStickyCta(root) {
     paint();
   });
   io.observe(hero);
-  [...root.querySelectorAll('[data-lead-section], [data-final-cta], [data-steps="pod"]'), document.querySelector('.footer')].forEach((el) => el && io.observe(el));
+  [...root.querySelectorAll('[data-lead-section], .assurance, .pod-film, [data-final-cta], [data-steps="pod"]'), document.querySelector('.footer')].forEach((el) => el && io.observe(el));
   sig.addEventListener('abort', () => io.disconnect());
   document.addEventListener('focusin', paint, { signal: sig });
   document.addEventListener('focusout', () => setTimeout(paint, 0), { signal: sig });

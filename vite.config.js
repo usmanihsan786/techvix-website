@@ -1,3 +1,5 @@
+import { testimonials } from './src/data/testimonials.js';
+import { approved } from './src/lib/proof.js';
 import path from 'node:path';
 import { defineConfig } from 'vite';
 import { writeImageManifest, fixImageFormats, REPLACEABLE_DIRS } from './scripts/image-manifest.mjs';
@@ -43,7 +45,14 @@ function imageManifest() {
 
 export default defineConfig({
   appType: 'spa',
-  plugins: [imageManifest()],
+  plugins: [imageManifest(), {
+    // Never bundle unconfirmed quotes, even for client-side navigation.
+    name: 'approved-testimonials',
+    enforce: 'pre',
+    load(id) {
+      if (id.endsWith('/src/data/testimonials.js')) return `export const testimonials = ${JSON.stringify(approved(testimonials))};`;
+    },
+  }],
   server: { port: 5173, host: true },
   preview: { port: 4173 },
   build: { target: 'es2020', cssCodeSplit: false, assetsInlineLimit: 0 },

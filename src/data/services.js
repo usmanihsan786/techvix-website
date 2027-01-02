@@ -225,13 +225,13 @@ export const SERVICES = [
     builds: [
       ['AI Agents', 'Agents that classify, look up, draft and act inside your tools, with limits you define.'],
       ['RAG', 'Retrieval-augmented answers grounded in your documents, with citations.'],
-      ['Customer Support Automation', 'Suggested and approved replies, triage and self-service answers.'],
+      ['Customer Support Automation', 'Sort requests and draft replies for a person to approve.'],
       ['Email Automation', 'Inbox classification, extraction, routing and drafted responses.'],
-      ['Voice Agents', 'Phone assistants for booking, qualification and simple requests, with handoff to people.'],
+      ['Voice Agents', 'Collect call details and draft booking requests for staff to review.'],
       ['Document Processing', 'Extract, validate and file data from invoices, forms and contracts.'],
       ['Lead Automation', 'Instant capture, enrichment, qualification and routing of new leads.'],
       ['Workflow Automation', 'Multi-step processes triggered by events across your systems.'],
-      ['Approval Automation', 'Rules-based approvals with escalation, reminders and audit.'],
+      ['Approval Automation', 'Route work to a person for approval and record the decision.'],
       ['Business Process Automation', 'End-to-end redesign of manual processes with automation where it earns its place.'],
     ],
     when: [
@@ -249,7 +249,7 @@ export const SERVICES = [
       ['Scale with audit', 'Expand coverage with monitoring, confidence thresholds and a full audit history.'],
     ],
     faqs: [
-      ['Will AI send things to customers on its own?', 'Only if you decide it should. Most deployments start with drafts that a person approves, then selectively allow automation for high-confidence, low-risk cases.'],
+      ['Will AI send things to customers on its own?', 'No. AI drafts a reply. A person reviews and approves it before it goes to a customer.'],
       ['How do you stop the AI making things up?', 'Answers are grounded in retrieved sources, cite them, and fall back to a person when confidence is low or sources are missing.'],
       ['Where does our data go?', 'We design around your data policies, including which model providers and regions are acceptable, and what is logged and retained.'],
     ],

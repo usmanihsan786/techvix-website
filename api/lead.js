@@ -5,7 +5,6 @@
 // Without them it answers delivered: false and the browser passes the message to Web3Forms (see
 // src/lib/lead-form.js). Nothing is stored here.
 import { validateLead } from '../src/lib/lead-rules.js';
-import { sendMetaEvent } from './_meta.js';
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const MAX_BODY = 20000;
@@ -71,9 +70,6 @@ export async function POST(request) {
   let delivered = false;
   try { delivered = await deliver({ kind: body.kind, id: body.id, data, attr }); } catch (e) { console.error('Lead email failed', e.name); }
 
-  // Reported to Meta only once the message is really on its way, and only with the visitor's consent.
-  if (delivered && body.consent === true) {
-    await sendMetaEvent({ name: 'Lead', id: body.id, item: body.kind, url: `https://${request.headers.get('host')}${attr.page || '/'}`, email: data.email, phone: data.phone, fbclid: attr.fbclid, clickedAt: Number(body.attribution?.landed_at) || undefined, ip, ua: request.headers.get('user-agent') || undefined });
-  }
+  // Only the consenting browser reports a Lead. Never forward form or network details to ad services.
   return json(200, { ok: true, delivered });
 }

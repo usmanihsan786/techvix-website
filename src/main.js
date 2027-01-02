@@ -22,6 +22,7 @@ import './styles/hero.css';
 import './styles/hero-slides.css';
 import './styles/hero-motion.css';
 import './styles/selected-work.css';
+import './styles/trust.css';
 
 import { mountCommon } from './motion/common.js';
 import { mountPageBehaviour } from './mounts/index.js';
@@ -36,8 +37,22 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 // Every page is prerendered, so the page content and templates are only downloaded when the visitor
 // moves to another page (or right away in development, where nothing is prerendered).
+// Load the complete styles in parallel with the route templates.
+function loadFullStyles() {
+  const subset = $('link[data-full-css]');
+  if (!subset) return;
+  return new Promise((resolve, reject) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.crossOrigin = 'anonymous';
+    link.href = subset.dataset.fullCss;
+    link.onload = () => { subset.remove(); resolve(); };
+    link.onerror = reject;
+    document.head.append(link);
+  });
+}
 let site;
-const loadSite = () => (site ??= Promise.all([import('./routes.js'), import('./components/ui.js')]).then(([r, u]) => ({ ...r, ...u })));
+const loadSite = () => (site ??= Promise.all([import('./routes.js'), import('./components/ui.js'), loadFullStyles()]).then(([r, u]) => ({ ...r, ...u })));
 
 function setMeta(page, url) {
   document.title = page.title;
@@ -73,7 +88,8 @@ async function renderPage(pathname) {
   return { page, apply: () => { $('#main').innerHTML = page.html; setMeta(page, SITE_URL + page.path); } };
 }
 
-function mountPage({ theme, chrome, mount, path, booking }) {
+function mountPage({ theme, chrome, mount, path, booking, status }) {
+  document.documentElement.toggleAttribute('data-unknown-page', status === 404);
   const main = $('#main');
   main.dataset.pageTheme = theme;
   updateNavState({ theme, chrome, path });
@@ -299,7 +315,7 @@ scrubBookingUrl();
   // reuse the prerendered page when it was generated for this address (or is the prerendered 404)
   if (d.prerendered === here || d.prerendered === '404') {
     setupNav();
-    mountPage({ theme: d.pageTheme, chrome: d.pageChrome, mount: d.pageMount, path: here, booking: d.pageBooking });
+    mountPage({ status: d.prerendered === '404' ? 404 : 200, theme: d.pageTheme, chrome: d.pageChrome, mount: d.pageMount, path: here, booking: d.pageBooking });
   } else {
     const { nav, footer } = await loadSite();
     app.innerHTML = `${nav()}<main id="main"></main>${footer()}`;

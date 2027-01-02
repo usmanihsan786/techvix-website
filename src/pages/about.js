@@ -16,7 +16,7 @@ const PRINCIPLES = [
   ['Honest scope', 'We say what we know, what we do not, and what it will take. No invented certainty.'],
   ['Working software early', 'You see and use real software early, not just documents and mockups.'],
   ['Built to last', 'Clean architecture, tests and documentation, so the platform stays easy to change.'],
-  ['People in control', 'Automation and AI serve your team. Humans approve what matters.'],
+  ['People in control', 'Automation and AI serve your team. People approve every reply and make the final decision on documents.'],
   ['Long-term partnership', 'Launch is the beginning. We maintain, support and improve what we build.'],
 ];
 

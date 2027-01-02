@@ -26,33 +26,34 @@ function project(w, i) {
 <section class="wk ${i % 2 ? 'wk--rev' : ''}" data-wk>
   <div class="wrap">
     <div class="wk__intro">
-      <p class="wk__type">${w.label} for ${w.industry.toLowerCase()}</p>
-      <h2 class="wk__name">${w.name}</h2>
+      <p class="wk__type">${w.slug === 'techvix-tms' ? 'Our product' : 'Concepts'}</p>
+      <h2 class="wk__name">${w.slug === 'techvix-tms' ? 'Techvix TMS AI' : w.name}</h2>
       <p class="wk__title">${w.title}</p>
     </div>
     <div class="wk__vis">${bigVisual(w)}</div>
+    <p class="wk__caption">${w.slug === 'techvix-tms' ? 'Product screens with demo data' : 'Concept preview · sample data'}</p>
     <div class="wk__cols">
       <div class="wk__col"><p class="wk__k">Problem</p><h3>${w.challenge.title}</h3><ul class="checks checks--x">${w.challenge.points.slice(0, 4).map((p) => `<li>${check()}${p}</li>`).join('')}</ul></div>
-      <div class="wk__col"><p class="wk__k">Solution</p><h3>One connected product</h3><p>${w.summary}</p></div>
+      <div class="wk__col"><p class="wk__k">Solution</p><h3>${w.slug === 'techvix-tms' ? 'One connected product' : 'How the concept works'}</h3><p>${w.summary}</p></div>
       <div class="wk__col"><p class="wk__k">Technology</p><div class="wk__tech">${w.tech.map((k) => techChip(k, 'tech--sm')).join('')}</div></div>
     </div>
     <div class="wk__flow"><p class="wk__k">Workflow</p>${flowLine(w.flow)}</div>
-    <div class="wk__cta">${btn(`Read the ${w.name} case study`, `/work/${w.slug}`, 'dark')}${btn('Discuss a Project', '/contact', 'ghost')}</div>
+    <div class="wk__cta">${btn(`Explore ${w.name}`, `/work/${w.slug}`, 'dark')}${btn('Discuss a Project', '/contact', 'ghost')}</div>
   </div>
 </section>`;
 }
 
 export function workIndex() {
   return {
-    title: 'Case Studies: TMS & AI Automation | Techvix',
-    description: 'Techvix products and case studies: Techvix TMS for trucking operations and an AI Operations Platform for grounded, human-approved automation.',
+    title: 'Trucking Software and Design Concepts | Techvix',
+    description: 'See Techvix TMS AI for dispatch and proof of delivery. Explore two software concepts for office teams and home service businesses.',
     theme: 'dark',
     mount: 'work',
     html: `
 ${pageHero({
   label: 'Work',
-  title: 'Problems we have turned into products.',
-  lead: 'Techvix product and concept case studies, each told from the operational problem, through the workflow, to the system that solves it.',
+  title: 'Our product and concepts.',
+  lead: 'We build Techvix TMS AI for trucking companies. The two concepts below show how we would approach other workflows.',
   slot: 'work-hero',
 })}
 <section class="wkx">${WORK.map(project).join('')}</section>
@@ -60,6 +61,7 @@ ${pageHero({
   <div class="wrap">
     <div class="sbox__card">
       <div>
+        <p class="wk__type">Techvix concept</p>
         <h2 class="sbox__t">Field Owner OS</h2>
         <p class="sbox__sub">One system for service-business owners who do the work and run the office: inquiries, scheduling, technicians, notifications and job completion.</p>
       </div>
@@ -70,10 +72,10 @@ ${pageHero({
 <section class="wknext section">
   <div class="wrap wknext__wrap">
     <div>
-      <h2 class="wknext__t">The next case study could be your problem.</h2>
+      <h2 class="wknext__t">What would you like to change?</h2>
     </div>
     <div class="wknext__txt">
-      <p>We are deliberately selective about what we show here: only work Techvix can legitimately present. If your problem looks like fragmented operations, repetitive communication, disconnected systems or a website that no longer fits, let's talk about it.</p>
+      <p>Tell us where work slows down. We’ll talk through it with you.</p>
       ${btn('Discuss a Project', '/contact')}
     </div>
   </div>
@@ -95,7 +97,7 @@ export function caseStudy({ slug }) {
     ['Audit log', `<div class="ui gl__pad">${auditLog()}</div>`, ''],
   ];
   return {
-    title: `${w.name} case study | Techvix`,
+    title: `${w.name} concept | Techvix`,
     crumb: w.name,
     description: w.seoDesc,
     theme: 'dark',
@@ -159,7 +161,7 @@ ${productStory(w)}
 
 <section class="csnext">
   <a class="csnext__a wrap" href="/work/${other.slug}">
-    <span class="csnext__k">Next case study</span>
+    <span class="csnext__k">Our product</span>
     <span class="csnext__t">${other.name} ${arrowRight()}</span>
   </a>
 </section>

@@ -52,11 +52,11 @@ export const INDUSTRIES = [
     icon: 'wrench',
     fallbackSlot: 'mobile-business-user', // used until industry-home-services-hero has a photo
     card: 'Missed calls, scheduling by phone, and invoices sent days late, fixed with one simple system.',
-    aiCard: 'Missed calls answered, booked and followed up.',
+    aiCard: 'Missed-call replies drafted for approval.',
     title: 'Never miss a job because you were on a job.',
-    lead: 'Call answering, scheduling, technician apps and invoicing for HVAC, plumbing, electrical, roofing and cleaning companies.',
-    seoTitle: 'Home Services Software & AI Call Answering | Techvix',
-    seoDesc: 'Software and AI for US home service companies: missed-call answering, booking, technician schedules and invoicing for HVAC, plumbing, electrical and more.',
+    lead: 'Missed-call follow-up, scheduling, technician apps and invoicing for HVAC, plumbing, electrical, roofing and cleaning companies.',
+    seoTitle: 'Home Services Software & Missed Calls | Techvix',
+    seoDesc: 'Software and AI for US home service companies: missed-call follow-up, booking, technician schedules and invoicing for HVAC, plumbing, electrical and more.',
     secondary: ['See Field Owner OS', '/solutions/field-owner-os'],
     pains: [
       'Calls go to voicemail while you’re on site, and the customer rings the next company.',
@@ -66,20 +66,20 @@ export const INDUSTRIES = [
       'Invoices go out days after the job is done.',
     ],
     builds: [
-      ['AI call & text answering', 'Missed calls get an instant reply that takes the details and offers a time, with urgent jobs passed straight to you.', '/services/ai-automation'],
+      ['Missed-call reply drafts', 'AI drafts a text right away. You approve it before it goes to the caller.', '/services/ai-automation'],
       ['Shared schedule', 'Jobs, open slots and technicians on one screen the whole office can see.', '/services/web-app-development'],
       ['Technician app', 'Today’s jobs with address, notes and photos, and one tap to mark the work done.', '/services/mobile-app-development'],
-      ['Automatic customer texts', 'Booking confirmations, reminders and “on my way” messages sent without anyone typing them.', '/services/api-integration'],
+      ['Customer text drafts', 'Your team approves confirmations, reminders and “on my way” messages before sending.', '/services/api-integration'],
       ['Review requests', 'A polite request after each finished job, with replies drafted for you to approve.', '/services/ai-automation'],
       ['Invoice on completion', 'The invoice is created from the finished job, ready to send, and connected to your accounting software.', '/services/api-integration'],
     ],
     workflow: {
       title: 'How a job flows with Techvix',
       steps: [
-        'A customer calls while you’re working. They get an instant text and choose a time.',
+        'A customer calls while you’re working. You approve a text offering a time.',
         'The job lands on the shared schedule for you or the office to approve.',
         'The technician sees the address, notes and photos in the app.',
-        'The job is marked done; the invoice and the review request go out.',
+        'The job is marked done; you send the invoice and review request.',
       ],
     },
     faqs: [
@@ -87,7 +87,7 @@ export const INDUSTRIES = [
       ['Is this only for big companies?', 'No. It suits owner-operators and small crews best, because that is where one person is doing the work and running the office.'],
       ['Can it work with the software I already use?', 'Often, yes. If your scheduling or accounting tool lets other software connect to it, we can link to it. If it does not, we will tell you before you spend anything.'],
     ],
-    startSmall: 'We’ll set up missed-call text-back and booking, and run it for one week on your real number.',
+    startSmall: 'We’ll set up missed-call text drafts and booking, and run it for one week on your real number.',
   },
   {
     slug: 'accounting-bookkeeping',
@@ -113,7 +113,7 @@ export const INDUSTRIES = [
     ],
     builds: [
       ['Document intake', 'Bank statements, receipts and invoices read by AI and turned into clean transactions for QuickBooks or Xero, for your team to check.', '/services/ai-automation'],
-      ['Client document chaser', 'Automatic text, email or WhatsApp reminders listing exactly what’s missing; clients upload by phone photo; you see who’s ready to close.', '/services/ai-automation'],
+      ['Client document chaser', 'Approve a draft that lists missing items. Clients can upload photos by phone.', '/services/ai-automation'],
       ['Books review assistant', 'Flags duplicates, unusual amounts, odd categories and missing receipts before review.', '/services/ai-automation'],
       ['Client portal', 'One secure place for uploads, requests and reports.', '/services/web-app-development'],
       ['Reporting dashboards', 'Live numbers for your clients, without building spreadsheets by hand.', '/services/custom-software'],
@@ -146,7 +146,7 @@ export const INDUSTRIES = [
     builds: [
       ['Maintenance triage', 'Tenants report issues by text or web form with photos; urgent ones go straight to the on-call vendor, and the rest become work orders.', '/services/ai-automation'],
       ['Vendor invoice automation', 'Invoices read by AI, matched to the property, unit and work order, ready for approval in AppFolio, Buildium or your accounting system.', '/services/ai-automation'],
-      ['Tenant assistant', 'Answers common questions from your own policies, and hands anything else to your team.', '/services/ai-automation'],
+      ['Tenant assistant', 'Drafts replies from your policies for your team to approve.', '/services/ai-automation'],
       ['Move-out photo comparison', 'Move-in and move-out photos compared room by room, with a deposit deduction letter drafted with photo evidence.', '/services/ai-automation'],
       ['Rental application document checks', 'AI review of pay stubs and bank statements (math, formatting, consistency), with flags for a person to confirm.', '/services/ai-automation'],
       ['Owner reports & portals', 'Monthly reports and a portal built from your live data.', '/services/web-app-development'],
@@ -178,7 +178,7 @@ export const INDUSTRIES = [
     ],
     builds: [
       ['Resume screening & shortlists', 'AI reads applications against the role’s must-haves and gives your recruiters a ranked shortlist with reasons.', '/services/ai-automation'],
-      ['First-round screening', 'Applicants get questions by text or voice within minutes, and recruiters get a scored summary.', '/services/ai-automation'],
+      ['First-round screening', 'Recruiters approve the questions and review a summary of the answers.', '/services/ai-automation'],
       ['Credential tracking', 'Licenses and certifications read from documents, expiry dates tracked, and renewals requested before they lapse.', '/services/ai-automation'],
       ['Onboarding automation', 'Forms, documents and e-signatures collected and checked automatically.', '/services/ai-automation'],
       ['Client & candidate portals', 'Live status for clients, and one place for candidates to upload and track.', '/services/web-app-development'],

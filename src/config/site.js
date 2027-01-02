@@ -14,13 +14,6 @@ export const SITE = {
   // Web3Forms access key for the contact form. Create it free at https://web3forms.com with
   // hello@techvix.us; submissions are emailed to that address. Safe to keep in public code.
   formAccessKey: 'cfe42c73-be54-4255-9c06-5c21246bdbeb',
-  // Visitor analytics. Set VITE_GA4_ID, VITE_META_PIXEL_ID and VITE_CLARITY_ID at build
-  // time (see .env.example) or replace the placeholders here. Until then nothing loads and no cookie is set.
-  analytics: {
-    ga4Id: '{{GA4_ID}}', // G-…
-    metaPixelId: '{{META_PIXEL_ID}}', // digits only
-    clarityId: '{{CLARITY_ID}}',
-  },
   // founder's personal profile (the company pages are in social-links.js)
   linkedinUrl: 'https://www.linkedin.com/in/usmanihsan786',
   // founder headshot; until it is provided a neutral placeholder is shown
@@ -40,14 +33,16 @@ export const founderPhotoSrc = () => (isPlaceholder(SITE.founderPhoto) ? SITE.fo
 // Attributes for links that leave the site (booking, WhatsApp, LinkedIn).
 export const EXT = 'target="_blank" rel="noopener noreferrer"';
 
-// Analytics IDs that are really configured (build-time variables win over the values above). The prerender runs
-// in Node, so it reads the same variables from process.env; otherwise the privacy policy would not match.
+// Both the prerender and browser use only the build environment.
 const env = import.meta.env || (typeof process !== 'undefined' && process.env) || {};
-const id = (v, fallback) => v || (isPlaceholder(fallback) ? '' : fallback);
+const id = (value, pattern) => {
+  const v = value?.trim() || '';
+  return !isPlaceholder(v) && pattern.test(v) ? v : '';
+};
 export const ANALYTICS = {
-  ga4Id: id(env.VITE_GA4_ID, SITE.analytics.ga4Id),
-  metaPixelId: id(env.VITE_META_PIXEL_ID, SITE.analytics.metaPixelId),
-  clarityId: id(env.VITE_CLARITY_ID, SITE.analytics.clarityId),
+  ga4Id: id(env.VITE_GA4_ID, /^G-[A-Z0-9]+$/),
+  metaPixelId: id(env.VITE_META_PIXEL_ID, /^\d+$/),
+  clarityId: id(env.VITE_CLARITY_ID, /^[a-z0-9]+$/i),
 };
 export const analyticsConfigured = () => Object.values(ANALYTICS).some(Boolean);
 

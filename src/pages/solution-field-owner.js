@@ -11,7 +11,7 @@ function hero() {
 <section class="ag-hero ag-hero--solution" data-theme="dark">
   ${lineArt(false)}
   <div class="ag-hero__copy">
-    <p class="ag-kicker">Solution · Field service businesses</p>
+    <p class="ag-kicker">Concept · Field service businesses</p>
     <h1 class="ag-hero__t ag-hero__t--solution">Field Owner Operating System</h1>
     <p class="ag-hero__p">One connected system for service-business owners who do the work and run the office.</p>
     <div class="ag-btns">${button('Discuss Your Workflow', '/contact')}${button('See How It Works', '#how-it-works', 'ghost')}</div>
@@ -87,7 +87,7 @@ function demo() {
     ['Incoming inquiry', `${D.customer} calls while the owner is working. The system captures the request and prepares a draft job for review.`],
     ['Office scheduling', `The office approves ${D.job} and books it for ${D.when} on the shared schedule.`],
     ['Technician assignment', `The job appears in ${D.tech}’s app with the address, time and notes.`],
-    ['Customer notification', `${D.customer} receives a confirmation text automatically, with a link to the job status.`],
+    ['Customer notification', `The office approves a confirmation text for ${D.customer} with a link to the job status.`],
     ['Job completion', 'Jake records the work, photos and notes on site, and the office sees the finished job immediately.'],
   ];
   return `
@@ -110,7 +110,7 @@ function services() {
     { ic: 'ai', title: 'AI & Automation', text: 'Captures incoming calls and messages, identifies the request and prepares a draft job for the office to review.', link: 'Explore AI & Automation', href: '/services/ai-automation' },
     { ic: 'app', title: 'Web Application Development', text: 'The office schedule: jobs, open slots, technician assignments and customer communication on one screen.', link: 'Explore Web Applications', href: '/services/web-app-development' },
     { ic: 'mobile', title: 'Mobile Application Development', text: 'The technician app: assigned jobs, directions and notes in the field, plus photos and completion from site.', link: 'Explore Mobile Apps', href: '/services/mobile-app-development' },
-    { ic: 'api', title: 'API Development & Integration', text: 'Sends customer notifications and connects the system to your existing phone, calendar and accounting tools.', link: 'Explore API Integration', href: '/services/api-integration' },
+    { ic: 'api', title: 'API Development & Integration', text: 'Sends office-approved notifications and connects the system to your existing phone, calendar and accounting tools.', link: 'Explore API Integration', href: '/services/api-integration' },
   ];
   return `
 <section class="ag-sec">
@@ -128,8 +128,8 @@ function services() {
 
 export default function fieldOwner() {
   return {
-    title: 'Field Owner OS for Home Service Businesses | Techvix',
-    description: 'One system for service-business owners who do the work and run the office: inquiries, scheduling, technicians, customer texts and job completion.',
+    title: 'Field Owner OS Concept for Home Services | Techvix',
+    description: 'A Techvix concept for one system for service-business owners who do the work and run the office: inquiries, scheduling, technicians, customer texts and job completion.',
     theme: 'dark',
     mount: 'agency',
     html: `<div class="ag">${hero()}${problem()}${demo()}${services()}${closing('Discuss Your Workflow')}</div>`,

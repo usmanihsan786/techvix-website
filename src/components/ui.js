@@ -19,7 +19,7 @@ export const plus = (cls = '') =>
 export const logo = (tone = 'light', cls = '') =>
   `<img class="logo ${cls}" ${srcAttrs(`/brand/techvix-wordmark-${tone}.png`, '240px')} alt="Techvix" width="900" height="${tone === 'light' ? 199 : 207}">`;
 export const mark = (tone = 'light', cls = '') =>
-  `<img class="mark ${cls}" ${srcAttrs(`/brand/techvix-mark-${tone}.png`, '96px')} alt="" aria-hidden="true" width="512" height="${tone === 'light' ? 320 : 307}">`;
+  `<img ${cls === 'footer__mark' ? 'loading="lazy" ' : ''}class="mark ${cls}" ${srcAttrs(`/brand/techvix-mark-${tone}.png`, '96px')} alt="" aria-hidden="true" width="512" height="${tone === 'light' ? 320 : 307}">`;
 
 export const btn = (label, href, variant = 'primary', extra = '') =>
   `<a class="btn btn--${variant}" href="${href}" ${extra}><span class="btn__label">${label}</span><span class="btn__ic">${arrow()}</span></a>`;

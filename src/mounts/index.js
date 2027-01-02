@@ -72,6 +72,7 @@ function product(root) {
 export const MOUNTS = {
   home: (root) => {
     problems(root);
+    steps(root);
     return import('./hero-carousel.js').then((m) => root.querySelector('[data-rp]') && m.mountHeroCarousel(root));
   },
   insights,

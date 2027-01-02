@@ -83,13 +83,13 @@ export const INSIGHTS = [
 <li><strong>Verification.</strong> It checks whether the sources actually answer the question. If not, it says so.</li>
 <li><strong>Generation.</strong> It drafts a response or action, citing its sources.</li>
 <li><strong>Confidence.</strong> It scores how sure it is, based on the request type and the evidence it found.</li>
-<li><strong>Approval.</strong> A person reviews anything that matters, or anything below a confidence threshold.</li>
+<li><strong>Approval.</strong> A person reviews each draft and decides whether to send it.</li>
 <li><strong>Action and audit.</strong> The approved action happens, and every step is logged.</li>
 </ol>
 <h2>Why grounding matters</h2>
 <p>Language models are fluent, and fluency is not accuracy. An agent answering from its general training will occasionally invent a policy, a price or a date. Grounding answers in your own retrieved documents, and requiring citations, turns a confident guesser into a well-read assistant.</p>
 <h2>Why human control matters</h2>
-<p>The fastest way to lose trust in AI is to let it send one wrong message to one important customer. Starting with drafts that people approve lets the business see how the agent behaves on real work. Over time, specific low-risk, high-confidence cases can be allowed to run automatically, and that is a decision you make with evidence.</p>
+<p>AI can draft a reply. Before it goes out, a person checks the sources, edits the draft if needed and approves it. The same rule applies even when the software reports high confidence.</p>
 <h2>Why audit history matters</h2>
 <p>When someone asks "why did we tell this customer that?", you need an answer: what came in, what sources were used, what was drafted, who approved it. An audit log is not optional in a real business. It is how you debug, improve and defend the system.</p>
 <h2>Where agents earn their keep</h2>

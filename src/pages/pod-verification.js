@@ -2,6 +2,9 @@
 // footer. Every claim describes the workflow itself; add numbers or quotes only once they are real.
 import { btn, bookBtn, faq, check } from '../components/ui.js';
 import { faqLd } from '../components/sections.js';
+import { bookingTrust, customerProof } from '../components/trust.js';
+import { podFilm } from '../components/app-video.js';
+import { podVideo } from '../config/pod-video.js';
 import { podDemo } from '../components/pod-demo.js';
 import { demoRequest } from '../components/lead-form.js';
 import { stickyCta } from '../components/sticky-cta.js';
@@ -57,7 +60,7 @@ export default function podVerification() {
       <p class="hero__body">Techvix checks proof-of-delivery documents for blurry images and missing information. Your office reviews flagged documents and can request a new photo while the driver is still on site.</p>
       <div class="hero__actions" data-hero-cta>${book()}${btn('See How It Works', '#how-it-works', 'ghost-light')}</div>
     </div>
-    <div class="hero__demo">${podDemo({ id: 'pod-demo', size: 'compact' })}</div>
+    <div class="hero__demo">${podFilm(podVideo) || podDemo({ id: 'pod-demo', size: 'compact' })}</div>
     <ul class="hero__trust">
       <li>${check()}Your team makes every decision</li>
       <li>${check()}Live demo with the founder</li>
@@ -111,6 +114,8 @@ export default function podVerification() {
   </div>
 </section>
 
+${customerProof()}
+${bookingTrust('pod')}
 ${demoRequest()}
 
 <section class="podp podp--end section" data-theme="dark" data-final-cta>

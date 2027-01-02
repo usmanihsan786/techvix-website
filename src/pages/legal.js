@@ -136,7 +136,7 @@ export function privacy() {
   // described only while the tool is really switched on (src/config/site.js)
   const tools = [
     ANALYTICS.ga4Id && '<b>Google Analytics</b>, to see which pages are visited and how people find us',
-    ANALYTICS.metaPixelId && '<b>Meta Pixel</b>, to measure our Facebook and Instagram ads. If you accept, Meta may also be told that a form was sent or a call was booked; any email or phone number is scrambled (hashed) first',
+    ANALYTICS.metaPixelId && '<b>Meta Pixel</b>, to measure our Facebook and Instagram ads. If you accept, we report accepted forms and calendar confirmations without sending the form contents or contact details',
     ANALYTICS.clarityId && '<b>Microsoft Clarity</b>, to see how pages are used (clicks and scrolling)',
   ].filter(Boolean);
   return page({
@@ -159,7 +159,7 @@ export function privacy() {
   <p>We use your details to reply to you and to prepare the work you ask about. We do not sell or rent personal information, and we do not add you to a mailing list because you used the form.</p>
 
   <h2>3. Cookies and analytics</h2>
-  ${tools.length ? `<p>With your permission, we use these tools, which may set cookies:</p>${list(tools)}<p>Nothing loads until you accept. To change your mind, clear this site’s data in your browser and you will be asked again. We never load them if your browser sends a Global Privacy Control or Do Not Track signal.</p>` : '<p>This website does not use analytics or advertising cookies.</p>'}
+  ${tools.length ? `<p>With your permission, we use these tools to measure visits. They receive network information such as your IP address and browser type. They may set cookies.</p>${list(tools)}<p>Nothing loads until you accept. To change your mind, clear this site’s data in your browser and you will be asked again. We never load them if your browser sends a Global Privacy Control or Do Not Track signal.</p>` : '<p>This website does not use analytics or advertising cookies.</p>'}
 
   <h2>4. Who processes it</h2>
   ${list([

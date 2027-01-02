@@ -1,27 +1,19 @@
 // Sections shared across pages: Who we help, Start small, Techvix TMS, founder, plus structured data.
 import { btn, bookBtn, sectionHead, arrowRight } from './ui.js';
-import { slotImg, srcAttrs, industrySlot } from './image-slot.js';
+import { srcAttrs } from './image-slot.js';
 import { browser, phone, adminScreen, driverScreen } from './visuals.js';
 import { INDUSTRIES, industryIcon } from '../data/industries.js';
 import { SITE, EXT, mailto, founderPhotoSrc } from '../config/site.js';
 
 /* ---------------- Who we help: trucking first, the other industries as a plain list ---------------- */
 export function whoWeHelp() {
-  const [lead, ...rest] = INDUSTRIES;
   return `
 <section class="who section" id="who-we-help">
   <div class="wrap">
-    ${sectionHead({ title: 'Built for teams that run on operations', lead: 'Different industries, same problem: good people stuck doing work software should do.' })}
-    <div class="who__in">
-      <a class="who__lead" href="/industries/${lead.slug}">
-        <figure>${slotImg(industrySlot(lead), { attrs: 'loading="lazy"', sizes: '(max-width: 900px) 92vw, 52vw' })}</figure>
-        <div><h3>${lead.name}</h3><p>${lead.card}</p><span class="who__go">See trucking software ${arrowRight()}</span></div>
-      </a>
-      <ul class="who__list">
-        ${rest.map((i) => `<li><a href="/industries/${i.slug}"><span class="who__ic">${industryIcon(i.icon)}</span><span><b>${i.name}</b><span>${i.card}</span></span>${arrowRight()}</a></li>`).join('')}
-        <li><a href="/contact"><span class="who__ic">${industryIcon('spark')}</span><span><b>Something else</b><span>If the work is repetitive, it can usually be automated. We’ll tell you if it can’t.</span></span>${arrowRight()}</a></li>
-      </ul>
-    </div>
+    ${sectionHead({ title: 'Industries we serve' })}
+    <ul class="who__list">
+      ${INDUSTRIES.map((i) => `<li><a href="/industries/${i.slug}"><span class="who__ic">${industryIcon(i.icon)}</span><span><b>${i.name}</b></span>${arrowRight()}</a></li>`).join('')}
+    </ul>
     <p class="who__more"><a class="link" href="/problems">See all problems we solve ${arrowRight()}</a></p>
   </div>
 </section>`;
@@ -34,7 +26,18 @@ const STEPS = [
   ['Pilot project', 'We build one automation on your real work, for example 10–20 of your real documents or one workflow, so you see it working before you commit.', 'Small fixed price, agreed up front', ['Discuss a Pilot', '/contact?start=pilot']],
 ];
 
-export function startSmall({ compact = false, id = 'start-small' } = {}) {
+export function startSmall({ compact = false, brief = false, id = 'start-small' } = {}) {
+  if (brief) return `
+<section class="start section" id="${id}">
+  <div class="wrap">
+    ${sectionHead({ title: 'Where to start' })}
+    <ul class="start__options">
+      <li>${bookBtn({ label: 'Free 15-minute call' })}</li>
+      <li><a class="link" href="/contact?start=audit">Automation Audit from $300 ${arrowRight()}</a></li>
+      <li><a class="link" href="/contact?start=pilot">Discuss a fixed-price pilot ${arrowRight()}</a></li>
+    </ul>
+  </div>
+</section>`;
   return `
 <section class="start ${compact ? 'start--compact' : ''} section" id="${id}">
   <div class="wrap">
@@ -71,12 +74,14 @@ export function tmsBlock() {
 <section class="tms section" id="product" data-theme="dark">
   <div class="wrap tms__wrap" data-steps="tms_screens" data-step="0">
     <div class="tms__copy">
-      <h2 class="tms__t">Techvix TMS&nbsp;AI, our own trucking software</h2>
-      <p class="tms__p">A Trucking Management System for the office and an app for the driver, working from the same load. These are its screens, with demo data.</p>
+      <h2 class="tms__t">Our trucking software, Techvix TMS&nbsp;AI</h2>
+      <p class="tms__p">Drivers upload proof of delivery (POD). AI flags blurry photos and missing information. Your office decides.</p>
+      <div class="tms__actions">${btn('See POD verification', '/pod-verification', 'light')}<a class="link" href="/work/techvix-tms">Explore Techvix TMS AI ${arrowRight()}</a></div>
+      <p class="concept">Product screens with demo data</p>
       <ol class="tms__list" data-rail>
         ${TMS_VIEWS.map(([t, d], i) => `<li class="${i ? '' : 'on'}"><button type="button" data-go="${i}"${i ? '' : ' aria-current="step"'}>${t}</button><p>${d}</p></li>`).join('')}
       </ol>
-      <div class="tms__actions">${btn('See Techvix TMS', '/work/techvix-tms', 'light')}<a class="link" href="/pod-verification">How POD checks work ${arrowRight()}</a></div>
+
     </div>
     <div class="tms__vis">
       ${TMS_VIEWS.map(([, , v], i) => `<div class="tms__v ${i ? '' : 'on'}" data-panel="${i}" aria-hidden="true">${v()}</div>`).join('')}
@@ -93,13 +98,11 @@ export function founder({ headingLevel = 2, id = 'founder' } = {}) {
   <div class="wrap fdr__wrap">
     <figure class="fdr__photo"><img ${srcAttrs(founderPhotoSrc(), '(max-width: 760px) 240px, 400px')} alt="Usman Ihsan, founder of Techvix" width="400" height="400" loading="lazy" decoding="async"><figcaption><b>Usman Ihsan</b>Founder, Techvix</figcaption></figure>
     <div class="fdr__copy">
-      <${h} class="fdr__t">Work directly with the people building your software.</${h}>
+      <${h} class="fdr__t">Meet your developer.</${h}>
       <div class="fdr__txt">
-        <p>I’m a full-stack .NET and AI developer. I started Techvix after building software for logistics and ecommerce businesses and seeing the same thing everywhere: talented people losing hours to work a computer should do.</p>
-        <p>You talk to me from the first call, get a plain-English update every week, and see working software early.</p>
-        <p>Our engineers are in Pakistan and plan their hours to overlap with your business day, so you get answers from the people doing the work, at offshore rates.</p>
+        <p>I’m Usman Ihsan, founder of Techvix and a full-stack .NET and AI developer. On our first call, I’ll walk you through how the office and driver app work together.</p>
+        <p>Our engineers are in Pakistan. Our hours overlap with the US business day.</p>
       </div>
-      <p class="fdr__facts">.NET · Angular · Flutter · AI integration · Azure &amp; AWS · Builder of Techvix TMS</p>
       <div class="fdr__actions">
         ${bookBtn({ variant: 'dark' })}
         <a class="link" href="${SITE.linkedinUrl}" ${EXT}>Connect on LinkedIn ${arrowRight()}</a>

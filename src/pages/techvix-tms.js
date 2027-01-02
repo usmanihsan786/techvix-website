@@ -4,6 +4,7 @@ import { btn, bookBtn, sectionHead, arrowRight, check, ctaBand } from '../compon
 import { browser, phone, adminScreen, driverScreen } from '../components/visuals.js';
 import { productStory } from '../components/story.js';
 import { podDemo } from '../components/pod-demo.js';
+import { bookingTrust, customerProof } from '../components/trust.js';
 import { appVideo } from '../components/app-video.js';
 import { demoRequest } from '../components/lead-form.js';
 import { stickyCta } from '../components/sticky-cta.js';
@@ -34,6 +35,8 @@ export function tmsPage(w) {
     theme: 'dark',
     mount: 'product',
     booking: 'tms',
+    preload: '/images/app/driver-jobs.png',
+    preloadSizes: '(max-width: 640px) 250px, 270px',
     ogImage: '/brand/og-tms.jpg',
     jsonLd: [{
       '@context': 'https://schema.org',
@@ -55,7 +58,7 @@ export function tmsPage(w) {
     </div>
     <div class="tmsp__stage">
       ${shot('The Techvix TMS dashboard: fleet map, active loads and recent shipments', browser('Techvix TMS · Dashboard', adminScreen()), 'tmsp__web')}
-      ${shot('The Techvix TMS Driver app: My Jobs', phone(driverScreen('jobs')), 'tmsp__phone')}
+      ${shot('The Techvix TMS Driver app: My Jobs', phone(driverScreen('jobs', { priority: true })), 'tmsp__phone')}
     </div>
     <p class="concept">Product screens with demo data</p>
   </div>
@@ -95,6 +98,8 @@ ${appVideo()}
   </div>
 </section>
 
+${customerProof()}
+${bookingTrust('tms')}
 ${demoRequest()}
 ${ctaBand({ title: 'See it with your own loads in mind.', lead: 'Tell us how dispatch works today. We’ll show you the office and driver side, and talk about pricing for your fleet.', slot: 'work-truxpilot-cta', type: 'tms', secondary: btn('Ask a Question', '/contact', 'ghost-light') })}
 ${stickyCta('tms')}`,

@@ -200,8 +200,8 @@ const DRIVER_SCREENS = {
 };
 // eager: for the one screen that is visible as soon as the page opens
 const LAZY = 'loading="lazy" decoding="async"';
-export const driverScreen = (name = 'jobs', { eager } = {}) =>
-  `<img class="ph__shot" ${srcAttrs(`/images/app/driver-${name}.png`, '(max-width: 640px) 250px, 270px')} alt="${DRIVER_SCREENS[name]}" width="827" height="1840" ${eager ? 'decoding="async"' : LAZY}>`;
+export const driverScreen = (name = 'jobs', { eager, priority } = {}) =>
+  `<img class="ph__shot" ${srcAttrs(`/images/app/driver-${name}.png`, '(max-width: 640px) 250px, 270px')} alt="${DRIVER_SCREENS[name]}" width="827" height="1840" ${priority ? 'fetchpriority="high"' : eager ? 'decoding="async"' : LAZY}>`;
 
 // Real screens of the Techvix TMS office app, same rule: demo names, contacts and load numbers only.
 const ADMIN_SCREENS = {

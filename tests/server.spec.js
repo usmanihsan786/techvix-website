@@ -1,5 +1,5 @@
 // The functions in /api, called directly with made-up keys. fetch is replaced, so nothing leaves this machine.
-import { createHmac, createHash } from 'node:crypto';
+import { createHmac } from 'node:crypto';
 import { test, expect } from '@playwright/test';
 import { POST as lead } from '../api/lead.js';
 import { POST as webhook } from '../api/cal-webhook.js';
@@ -39,16 +39,13 @@ test('lead: without keys it checks, sends nothing and says it did not deliver', 
   expect(calls).toEqual([]);
 });
 
-test('lead: with keys it emails, then reports to Meta with hashed details and the same ID', async () => {
+test('lead: even with legacy Meta keys it emails only and keeps the event reference', async () => {
   withKeys();
   expect((await (await send(good())).json()).delivered).toBe(true);
-  expect(calls.map((c) => new URL(c.url).host)).toEqual(['api.resend.com', 'graph.facebook.com']);
-  const e = calls[1].body.data[0];
-  expect(e).toMatchObject({ event_name: 'Lead', event_id: 'lead-0001-test', action_source: 'website' });
-  expect(e.user_data.em).toEqual([createHash('sha256').update('test@example.com').digest('hex')]);
-  expect(e.user_data.fbc).toBe('fb.1.1750000000000.abc');
-  expect(JSON.stringify(calls[1].body)).not.toMatch(/@example/i);
-  expect(calls[1].url).not.toContain('fake-token');
+  expect(calls.map((c) => new URL(c.url).host)).toEqual(['api.resend.com']);
+  expect(calls[0].headers['Idempotency-Key']).toBe('lead-0001-test');
+  expect(calls[0].body.text).toContain('reference: lead-0001-test');
+  expect(calls[0].url).not.toContain('fake-key');
 });
 
 test('lead: no consent, or a failed email, means no Meta event', async () => {
@@ -82,14 +79,11 @@ test('calendar webhook: off without a secret; wrong or missing signature refused
   expect(calls).toEqual([]);
 });
 
-test('calendar webhook: a real booking becomes one Schedule; others and no-consent do not', async () => {
+test('calendar webhook: verify signed bookings without forwarding attendees, even with legacy keys', async () => {
   process.env.CAL_WEBHOOK_SECRET = 'fake-secret';
   withKeys();
-  expect((await hook(booking())).status).toBe(200);
-  expect(calls.length).toBe(1);
-  expect(calls[0].body.data[0]).toMatchObject({ event_name: 'Schedule', event_id: 'schedule_realBooking123', event_source_url: 'https://techvix.us/pod-verification' });
-  expect(JSON.stringify(calls[0].body)).not.toContain('jane');
-  await hook(booking({ page: '/' }));
-  await hook(booking(undefined, 'BOOKING_CANCELLED'));
-  expect(calls.length).toBe(1);
+  expect(await (await hook(booking())).json()).toEqual({ ok: true, meta: 'off' });
+  expect(await (await hook(booking({ page: '/' }))).json()).toEqual({ ok: true, meta: 'no_consent' });
+  expect(await (await hook(booking(undefined, 'BOOKING_CANCELLED'))).json()).toEqual({ ok: true, ignored: true });
+  expect(calls).toEqual([]);
 });

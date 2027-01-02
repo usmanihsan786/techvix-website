@@ -32,7 +32,7 @@ function featured() {
   const items = [
     { ic: 'app', title: 'Web & Custom Software', text: 'Internal tools, portals and dashboards that replace spreadsheets and workarounds with one system your team can trust.', detail: 'Portals · Dashboards · Internal tools', link: 'Explore Web Applications', href: '/services/web-app-development' },
     { ic: 'mobile', title: 'Mobile Applications', text: 'iOS and Android apps for customers, drivers and field teams, connected to the systems in your office.', detail: 'Driver apps · Field apps · Customer apps', link: 'Explore Mobile Apps', href: '/services/mobile-app-development' },
-    { ic: 'ai', title: 'AI & Automation', text: 'Classify incoming messages, draft replies from approved sources and automate repetitive steps, with a person approving anything that matters.', detail: 'Email triage · Document extraction · Approval workflows', link: 'Explore AI & Automation', href: '/services/ai-automation' },
+    { ic: 'ai', title: 'AI & Automation', text: 'Classify incoming messages, draft replies from approved sources and automate repetitive steps, with a person approving every reply.', detail: 'Email triage · Document extraction · Approval workflows', link: 'Explore AI & Automation', href: '/services/ai-automation' },
     { ic: 'api', title: 'API Development & Integration', text: 'Connect your CRM, accounting, ecommerce and operational systems so information moves between them without being typed twice.', detail: 'REST APIs · System sync · Webhooks', link: 'Explore API Integration', href: '/services/api-integration' },
     { ic: 'web', title: 'Websites & Ecommerce', text: 'Fast, clear websites and online stores that explain what you do and turn visitors into inquiries, bookings and orders.', detail: 'Business websites · Online stores · Booking', link: 'Explore Websites & Ecommerce', href: '/services/websites-ecommerce' },
     { ic: 'cloud', title: 'Cloud & DevOps', text: 'Secure hosting, automated releases and monitoring that keep your software reliable as your business grows.', detail: 'Azure · AWS · CI/CD · Monitoring', link: 'Explore Cloud & DevOps', href: '/services/devops-cloud' },
@@ -78,8 +78,8 @@ function work() {
 function examples() {
   const items = [
     ['Solution concept', 'Field Owner OS', 'Field service', '/solutions/field-owner-os', 'A connected system for service owners who do the work and run the office: inquiries, scheduling, technicians, notifications and job completion in one workflow.'],
-    ['Product case study', 'Techvix TMS', 'Trucking & logistics', '/work/techvix-tms', 'Dispatch, driver app and proof of delivery in one platform, replacing spreadsheets, calls and driver text threads.'],
-    ['Product case study', 'AI Operations Platform', 'Operations', '/work/ai-operations-platform', 'Reads incoming email, classifies it, retrieves answers from approved sources and drafts replies that a person reviews before sending.'],
+    ['Our product', 'Techvix TMS', 'Trucking & logistics', '/work/techvix-tms', 'Dispatch, driver app and proof of delivery in one platform, replacing spreadsheets, calls and driver text threads.'],
+    ['Solution concept', 'AI Operations Platform', 'Operations', '/work/ai-operations-platform', 'Reads incoming email, classifies it, retrieves answers from approved sources and drafts replies that a person reviews before sending.'],
   ];
   return `
 <section class="ag-sec ag-sec--rule">
@@ -94,7 +94,7 @@ function examples() {
         <span class="ag-ex__foot"><span>${ind}</span><span class="ag-ex__go">View</span></span>
       </a>`).join('')}
     </div>
-    <p class="ag-note">Solution concepts are designs Techvix builds for each business. Product case studies are Techvix product work, not client claims.</p>
+    <p class="ag-note">Techvix TMS AI is our product. The other examples are design concepts.</p>
   </div>
 </section>`;
 }

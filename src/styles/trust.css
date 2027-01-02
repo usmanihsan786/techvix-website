@@ -1,0 +1,35 @@
+.assurance, .proof { background: #fff; border-top: 1px solid var(--line); }
+.assurance { padding-block: clamp(36px, 5vw, 76px); }
+.assurance__in, .proof__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: clamp(32px, 6vw, 96px); }
+.assurance h2 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2; letter-spacing: -.02em; }
+.assurance ul, .assurance ol { display: grid; margin-top: 20px; gap: 12px; color: var(--ink-2); }
+.assurance ul li { display: flex; gap: 10px; }
+.assurance li .ic { flex: none; color: var(--blue-ink); margin-top: 3px; width: 20px; height: 20px; }
+.assurance ol { list-style: decimal; padding-left: 22px; margin-bottom: 24px; }
+.assurance ol li { padding-left: 6px; }
+.assurance li::marker { color: var(--blue-ink); font-weight: 800; }
+.fdr + .assurance .assurance__in > div { display: grid; gap: 18px 40px; grid-template-columns: 1fr 2fr; }
+.fdr + .assurance ul { margin: 0; }
+.proof figure { overflow-wrap: anywhere; }
+.proof blockquote { font-size: var(--h3); line-height: 1.4; max-width: 54ch; }
+.proof figcaption { display: flex; align-items: center; gap: 16px; margin-top: 20px; color: var(--ink-2); }
+.proof img { width: 56px; height: 56px; object-fit: cover; border-radius: 50%; }
+.proof p { color: var(--blue-ink); margin-top: 16px; font-weight: 700; }
+.wk__type { font-size: 20px; font-weight: 700; color: var(--blue-ink); }
+.wk__vis { margin-bottom: 12px; }
+.wk__caption { color: var(--muted); margin-bottom: 36px; }
+.pod-film .avid__frame { aspect-ratio: 16 / 9; width: 100%; }
+.pod-film .avid__text { border-color: var(--line-d2); }
+.pod-film summary { color: white; }
+.pod-film .concept { margin-block: 14px; }
+.pod-film details p { white-space: pre-line; overflow-wrap: anywhere; padding-bottom: 16px; }
+.pod-film .avid__err { color: var(--ink); }
+.pod-film .avid__btn { padding-inline: 16px; }
+@media (max-width: 767px) {
+  .fdr + .assurance .assurance__in > div { grid-template-columns: 1fr; }
+  .assurance .btn { white-space: normal; }
+}
+
+@media (max-width: 420px) {
+  .wk__name { font-size: clamp(40px, 13vw, 54px); line-height: 1.02; }
+}

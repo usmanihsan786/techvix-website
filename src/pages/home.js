@@ -1,4 +1,5 @@
-import { btn, bookBtn, arrowRight, faq, check, sectionHead, ctaBand } from '../components/ui.js';
+import { bookingTrust, customerProof } from '../components/trust.js';
+import { bookBtn, arrowRight, faq, sectionHead, ctaBand } from '../components/ui.js';
 import { faqLd, whoWeHelp, startSmall, tmsBlock, founder } from '../components/sections.js';
 import { slotImg, srcAttrs, industrySlot } from '../components/image-slot.js';
 import { INDUSTRIES } from '../data/industries.js';
@@ -20,7 +21,7 @@ function problems() {
   return `
 <section class="probs section" id="problems" data-problems>
   <div class="wrap">
-    ${sectionHead({ title: 'What is slowing your business down?', lead: 'Pick the one that sounds familiar, then drag the handle to compare before and after.' })}
+    ${sectionHead({ title: 'Where does work slow down?', lead: 'Pick a problem. Drag the handle to compare.' })}
     <div class="probs__wrap">
       <div class="probs__list" role="tablist" aria-label="Business problems">
         ${PROBLEMS.map(
@@ -47,12 +48,12 @@ function problems() {
 
 /* ---------- What we build: one row per kind of work, with the service page behind it ---------- */
 const BUILDS = [
-  ['ai', 'AI and automation', 'AI drafts replies and reads documents using your approved information. Your team reviews and sends.', 'Teams handling a lot of email and documents', '/services/ai-automation'],
-  ['custom', 'Custom business software', 'One system built around how your team works, instead of spreadsheets, email and scattered tools.', 'Firms running key work through spreadsheets', '/services/custom-software'],
-  ['webapp', 'Web apps, dashboards and portals', 'One place in the browser for your team, your customers or your employees to handle requests, records and approvals.', 'Operations teams and their customers', '/services/web-app-development'],
-  ['mobile', 'Mobile apps', 'iOS and Android apps for your customers and your team, on a reliable backend.', 'Field teams, customers and members', '/services/mobile-app-development'],
-  ['connected', 'Connected systems', 'Your store, CRM, accounting and payments sharing the same data, so nobody types it twice.', 'Businesses whose apps don’t work together', '/services/api-integration'],
-  ['ecom', 'Websites and online stores', 'Fast sites and stores that make it easier for customers to find products and buy.', 'Retailers and businesses moving online', '/services/websites-ecommerce'],
+  ['ai', 'AI and automation', 'Your team approves AI drafts.', 'Teams handling a lot of email and documents', '/services/ai-automation'],
+  ['custom', 'Custom business software', 'Replace shared spreadsheets.', 'Firms running key work through spreadsheets', '/services/custom-software'],
+  ['webapp', 'Web apps, dashboards and portals', 'Track requests and approvals.', 'Operations teams and their customers', '/services/web-app-development'],
+  ['mobile', 'Mobile apps', 'Work on site with iOS or Android.', 'Field teams, customers and members', '/services/mobile-app-development'],
+  ['connected', 'Connected systems', 'Sync sales and accounting.', 'Businesses whose apps don’t work together', '/services/api-integration'],
+  ['ecom', 'Websites and online stores', 'Help shoppers find and buy products.', 'Retailers and businesses moving online', '/services/websites-ecommerce'],
 ];
 const BUILD_PHOTO = {
   ai: ['hero-ai-automation', 'A support specialist reviewing a drafted reply'],
@@ -65,7 +66,7 @@ function builds() {
   return `
 <section class="wwb section" id="what-we-build">
   <div class="wrap">
-    ${sectionHead({ title: 'What we build', lead: 'Most projects start as one of these. Many end up joining two or three together.' })}
+    ${sectionHead({ title: 'What we build' })}
     <ul class="wwb__l">
       ${BUILDS.map(([key, t, d, who, href]) => `<li><a href="${href}">
         <figure>${key === 'webapp' ? slotImg('webapp-operations-team', { attrs: 'loading="lazy"', sizes: '(max-width: 760px) 92vw, 34vw' }) : `<img ${srcAttrs(`/images/home-carousel/${BUILD_PHOTO[key][0]}.webp`, '(max-width: 760px) 92vw, 34vw')} alt="${BUILD_PHOTO[key][1]}" loading="lazy" decoding="async">`}</figure>
@@ -74,7 +75,7 @@ function builds() {
       </a></li>`).join('')}
     </ul>
     <div class="wwb__all">
-      <p>From interface design and development to testing, deployment and ongoing support, we handle the complete software lifecycle.</p>
+      <p>From design to support, we handle the complete software lifecycle.</p>
       <ul>${[['UI/UX design', 'ui-ux'], ['Testing and QA', 'testing-qa'], ['DevOps and cloud', 'devops-cloud'], ['Support and maintenance', 'support-maintenance']].map(([t, s]) => `<li><a class="link" href="/services/${s}">${t} ${arrowRight()}</a></li>`).join('')}</ul>
     </div>
   </div>
@@ -83,14 +84,14 @@ function builds() {
 
 /* ---------- Selected work: the two projects besides Techvix TMS, which has its own section above ---------- */
 const WORKS = [
-  ['work-ai-operations-platform-overview', 'AI Operations Platform', 'Techvix concept', 'Reads incoming email and documents, finds the answer in your own files and drafts a reply for a person to approve.', '/work/ai-operations-platform'],
-  [industrySlot(INDUSTRIES.find((i) => i.slug === 'home-services')), 'Field Owner OS', 'Techvix concept', 'One system for service-business owners: inquiries, scheduling, technicians and job completion.', '/solutions/field-owner-os'],
+  ['work-ai-operations-platform-overview', 'AI Operations Platform', 'Techvix concept', 'Drafts replies from your files for you to approve.', '/work/ai-operations-platform'],
+  [industrySlot(INDUSTRIES.find((i) => i.slug === 'home-services')), 'Field Owner OS', 'Techvix concept', 'Track a service job from inquiry to completion.', '/solutions/field-owner-os'],
 ];
 function selectedWork() {
   return `
 <section class="wsel section" id="work">
   <div class="wrap">
-    ${sectionHead({ title: 'Selected work', lead: 'Besides Techvix TMS AI, two concepts that show how we approach a problem.' })}
+    ${sectionHead({ title: 'Software concepts' })}
     <ul class="wsel__l">
       ${WORKS.map(([slot, t, k, d, href]) => `<li><a href="${href}"><figure>${slotImg(slot, { attrs: 'loading="lazy"', sizes: '(max-width: 767px) 92vw, 50vw' })}</figure><p class="wsel__k">${k}</p><h3>${t}</h3><p>${d}</p></a></li>`).join('')}
     </ul>
@@ -108,20 +109,6 @@ export function insightCard(a, cls = '') {
   <p class="ins__d">${a.dek}</p>
   <span class="link">Read article ${arrowRight()}</span>
 </a>`;
-}
-
-// Facts a visitor can hold us to. Replace with client quotes once there are real ones.
-function trust() {
-  const facts = [
-    ['Reply in 1 business day', 'From a person, every time.'],
-    ['Working software early', 'You use it before you commit to more.'],
-    ['Weekly written update', 'In plain English, from the founder.'],
-    ['Support after launch', 'Fixes, updates and improvements.'],
-  ];
-  return `
-<section class="trst" aria-label="What you can count on">
-  <ul class="wrap trst__l">${facts.map(([t, d]) => `<li>${check()}<p><b>${t}</b><span>${d}</span></p></li>`).join('')}</ul>
-</section>`;
 }
 
 function faqSection() {
@@ -149,8 +136,9 @@ export default function home() {
     mount: 'home',
     jsonLd: [faqLd(HOME_FAQ), { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: `${SITE.url}/`, inLanguage: 'en-US' }],
     html: [
-      heroCarousel(), trust(), tmsBlock(), problems(), selectedWork(), builds(), whoWeHelp(),
-      startSmall(), founder(), faqSection(), ctaBand({ slot: 'home-cta' }),
+      heroCarousel(), tmsBlock(), founder(), bookingTrust(), customerProof(),
+      problems(), selectedWork(), builds(), whoWeHelp(), startSmall({ brief: true }),
+      faqSection(), ctaBand({ slot: 'home-cta', type: 'tms', title: 'See Techvix TMS&nbsp;AI with Usman.', lead: 'Bring a question about dispatch or proof of delivery.' }),
     ].join(''),
   };
 }

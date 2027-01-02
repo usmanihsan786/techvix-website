@@ -1,4 +1,4 @@
-// Techvix portfolio. Only Techvix-owned concept / product case studies are presented.
+// Techvix portfolio. Our own product and concept.
 // Outcomes are written as design goals ("built to"), not measured client results.
 
 export const WORK = [
@@ -80,7 +80,7 @@ export const WORK = [
     ],
     modules: [
       ['Email UI', 'A classified inbox with intent, priority and ownership on every message.'],
-      ['Chat UI', 'The same grounded answers available to customers or staff in chat.'],
+      ['Chat UI', 'Staff review suggested answers before sending them in chat.'],
       ['Document sources', 'Approved knowledge sources indexed and searchable, with version control.'],
       ['Approval UI', 'Draft, sources and confidence side by side, with approve, edit and reject.'],
       ['Workflow graph', 'Configurable steps, thresholds and routing rules per request type.'],
@@ -90,7 +90,7 @@ export const WORK = [
     outcomes: [
       'Repetitive messages drafted for review instead of written from scratch',
       'Answers grounded in approved sources, with citations',
-      'People approve what matters; nothing sensitive is sent unreviewed',
+      'A person approves every reply before it goes out',
       'A full audit trail for every automated decision',
     ],
   },

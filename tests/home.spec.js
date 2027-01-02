@@ -14,7 +14,7 @@ test('the hero shows its message and both buttons go somewhere real', async ({ p
 
 test('sections come in the agreed order', async ({ page }) => {
   await open(page, '/');
-  const tops = await page.evaluate(() => ['[data-rp]', '.tms', '.probs', '.wsel', '.wwb', '.who', '.start', '.fdr', '.faqs', '[data-final-cta]', '.footer'].map((s) => document.querySelector(s)?.getBoundingClientRect().top));
+  const tops = await page.evaluate(() => ['[data-rp]', '.tms', '.fdr', '.assurance', '.probs', '.wsel', '.wwb', '.who', '.start', '.faqs', '[data-final-cta]', '.footer'].map((s) => document.querySelector(s)?.getBoundingClientRect().top));
   expect(tops.every((t) => typeof t === 'number')).toBe(true);
   expect(tops).toEqual([...tops].sort((a, b) => a - b));
 });
